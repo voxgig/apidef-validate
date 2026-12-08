@@ -1265,3 +1265,24 @@ pin flows or `info`.
   comparing 789 distinct goldens strictly with none skipped.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.33.0 requires what v0.32.0 did.
+
+## 2026-12-08 — apidef 8.37.1 and go/v0.33.1
+
+The pins move from 8.37.0 to 8.37.1, and from go/v0.33.0 to go/v0.33.1: one
+release on each side, shipped together from one commit (voxgig/apidef#270).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release carries one
+change: apidef removes the flow files a run no longer writes, as it already
+removed entity files. It reaches only the flow files in an output folder,
+which this corpus does not pin.
+
+### Verification
+
+- v1 `npm test` on 8.37.1 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.33.1, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.33.1 requires what v0.33.0 did.
