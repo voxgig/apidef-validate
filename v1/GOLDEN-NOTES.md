@@ -1218,3 +1218,50 @@ Go harness writes no report.
 - `make comments`, `make deps` and the root `npm test` are clean.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.32.0 requires what v0.31.0 did.
+
+## 2026-12-08 — apidef 8.37.0 and go/v0.33.0
+
+The pins move from 8.36.0 to 8.37.0, and from go/v0.32.0 to go/v0.33.0: one
+release on each side, shipped together from one commit (voxgig/apidef#266).
+It is the first of five steps from 8.36.0 to 8.39.0, taken one release to a
+commit, so that each commit's golden diff belongs to one release.
+
+### What moves
+
+19 goldens change, each with its twin: 38 files. Every one of the 18 final
+guides gains two empty blocks at its end, and GitLab's base guide gains one
+line. No entity model changes, and the entity count stays at 934.
+
+| Change | Pull request | Reaches |
+|---|---|---|
+| The guide declares security schemes and servers | voxgig/apidef#266 | every final guide: an empty `security` and `server` block |
+| A binary point gets a `binary` entry in the guide, and `bn` in the model | voxgig/apidef#261 | GitLab's base guide: one line |
+| A guide action can be switched off | voxgig/apidef#261 | guides, where #252's rule withdraws an action |
+| An upload session is recognised | voxgig/apidef#261 | entity models, where a `PATCH` appends in a known dialect |
+| File flows: the steps that move a file | voxgig/apidef#262 | flows |
+| The client-credentials exchange comes from the declared flow | voxgig/apidef#267 | `info.security` |
+
+The final guide now writes `guide: security` and `guide: server`, the
+schemes and servers a project's guide declares. No case here declares one,
+so both are empty.
+
+GitLab's `GET /api/v4/projects/{id}/snapshot` answers `application/x-tar`
+with a `file` schema, so its action is a binary point and the base guide
+writes `action: "snapshot": binary: {}` after the action's own line. It holds
+none of the facts `bn` records, so the entry is empty, the point carries no
+`bn`, and GitLab's entity models do not move.
+
+No other route in the 18 cases has the shape the other changes need: no
+action withdrawn by #252's rule (as the 8.35.0 notes found), no appending
+`PATCH`, and no client-credentials flow. Every other guide and entity model
+twin regenerates byte for byte, `# why` notes included. This corpus does not
+pin flows or `info`.
+
+### Verification
+
+- v1 `npm test` on 8.37.0 passes 23/23, strictly, with nothing skipped, and
+  every changed golden is byte for byte its twin.
+- On go/v0.33.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.33.0 requires what v0.32.0 did.
