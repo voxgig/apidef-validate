@@ -3,19 +3,6 @@
     access_request: {
       name: "access_request"
       path: {
-        "/api/v4/groups/{id}/access_requests/{user_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-              user_id: "id"
-            }
-          }
-        }
         "/api/v4/groups/{id}/access_requests/{user_id}/approve": {
           action: {
             approve: {
@@ -29,19 +16,6 @@
           rename: {
             param: {
               id: "group_id"
-              user_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/access_requests/{user_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
               user_id: "id"
             }
           }
@@ -65,19 +39,159 @@
         }
       }
     }
-    allowlist: {
-      name: "allowlist"
+    admin_cluster: {
+      name: "admin_cluster"
       path: {
-        "/api/v4/projects/{id}/job_token_scope/allowlist/{target_project_id}": {
+        "/api/v4/admin/clusters": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/api/v4/admin/clusters/add": {
+          action: {
+            add: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+        "/api/v4/admin/clusters/{cluster_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              cluster_id: "id"
+            }
+          }
+        }
+      }
+    }
+    alert_management_alert_metric_image: {
+      name: "alert_management_alert_metric_image"
+      path: {
+        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              alert_iid: "alert_management_alert_id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize": {
+          action: {
+            authorize: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              alert_iid: "alert_management_alert_id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}": {
           op: {
             remove: {
               method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              alert_iid: "alert_management_alert_id"
+              id: "project_id"
+              metric_image_id: "id"
+            }
+          }
+        }
+      }
+    }
+    api_commit: {
+      name: "api_commit"
+      path: {
+        "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick": {
+          action: {
+            cherry_pick: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
           rename: {
             param: {
               id: "project_id"
-              target_project_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}/revert": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_debian_distribution: {
+      name: "api_debian_distribution"
+      path: {
+        "/api/v4/groups/{id}/-/debian_distributions/{codename}/key.asc": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/debian_distributions/{codename}/key.asc": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
             }
           }
         }
@@ -104,6 +218,19 @@
             }
           }
         }
+        "/api/v4/groups/{id}/access_requests/{user_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+              user_id: "id"
+            }
+          }
+        }
         "/api/v4/projects/{id}/access_requests": {
           op: {
             create: {
@@ -122,20 +249,16 @@
             }
           }
         }
-      }
-    }
-    api_entities_basic_group_detail: {
-      name: "api_entities_basic_group_detail"
-      path: {
-        "/api/v4/projects/{id}/job_token_scope/groups_allowlist": {
+        "/api/v4/projects/{id}/access_requests/{user_id}": {
           op: {
-            create: {
-              method: "POST"
+            remove: {
+              method: "DELETE"
             }
           }
           rename: {
             param: {
               id: "project_id"
+              user_id: "id"
             }
           }
         }
@@ -159,12 +282,28 @@
             }
           }
         }
+        "/api/v4/projects/{id}/job_token_scope/allowlist/{target_project_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              target_project_id: "id"
+            }
+          }
+        }
         "/api/v4/projects/{id}/job_token_scope/groups_allowlist": {
           action: {
             groups_allowlist: {
             }
           }
           op: {
+            create: {
+              method: "POST"
+            }
             load: {
               method: "GET"
             }
@@ -172,6 +311,23 @@
           rename: {
             param: {
               id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/job_token_scope/groups_allowlist/{target_group_id}": {
+          action: {
+            groups_allowlist: {
+            }
+          }
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              target_group_id: "id"
             }
           }
         }
@@ -205,58 +361,6 @@
               transform: {
                 res: "`body.success`"
               }
-            }
-          }
-        }
-      }
-    }
-    api_entities_ci_job: {
-      name: "api_entities_ci_job"
-      path: {
-        "/api/v4/job/allowed_agents": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/jobs/{job_id}/artifacts/keep": {
-          action: {
-            artifacts_keep: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/jobs/{job_id}/erase": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/jobs/{job_id}/trace": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
             }
           }
         }
@@ -311,18 +415,6 @@
         }
       }
     }
-    api_entities_ci_runner: {
-      name: "api_entities_ci_runner"
-      path: {
-        "/api/v4/runners/all": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
     api_entities_commit: {
       name: "api_entities_commit"
       path: {
@@ -346,34 +438,6 @@
             param: {
               id: "project_id"
               merge_request_iid: "merge_request_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick": {
-          action: {
-            cherry_pick: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/revert": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
             }
           }
         }
@@ -428,29 +492,6 @@
         }
       }
     }
-    api_entities_error_tracking_project_setting: {
-      name: "api_entities_error_tracking_project_setting"
-      path: {
-        "/api/v4/projects/{id}/error_tracking/settings": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
     api_entities_go_module_version: {
       name: "api_entities_go_module_version"
       path: {
@@ -471,82 +512,6 @@
     api_entities_group: {
       name: "api_entities_group"
       path: {
-        "/api/v4/groups/{id}/descendant_groups": {
-          action: {
-            descendant_groups: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/groups/shared": {
-          action: {
-            shared: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/invited_groups": {
-          action: {
-            invited_groups: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/subgroups": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/transfer_locations": {
-          action: {
-            transfer_locations: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
         "/api/v4/projects/{id}/invited_groups": {
           op: {
             list: {
@@ -576,7 +541,7 @@
     api_entities_group_detail: {
       name: "api_entities_group_detail"
       path: {
-        "/api/v4/groups/{id}/projects/{project_id}": {
+        "/api/v4/groups/{id}/share": {
           op: {
             create: {
               method: "POST"
@@ -588,15 +553,10 @@
             }
           }
         }
-        "/api/v4/groups/{id}/share": {
+        "/api/v4/groups/{id}/share/{group_id}": {
           op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
+            remove: {
+              method: "DELETE"
             }
           }
         }
@@ -3215,22 +3175,6 @@
       path: {
         "/api/v4/groups/{id}/billable_members": {
           op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/members/all/{user_id}": {
-          action: {
-            all: {
-            }
-          }
-          op: {
             load: {
               method: "GET"
             }
@@ -3241,11 +3185,8 @@
             }
           }
         }
-        "/api/v4/groups/{id}/members/{user_id}/override": {
+        "/api/v4/groups/{id}/billable_members/{user_id}": {
           op: {
-            create: {
-              method: "POST"
-            }
             remove: {
               method: "DELETE"
             }
@@ -3253,23 +3194,7 @@
           rename: {
             param: {
               id: "group_id"
-              user_id: "member_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/members/all/{user_id}": {
-          action: {
-            all: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
+              user_id: "id"
             }
           }
         }
@@ -3573,8 +3498,467 @@
         }
       }
     }
-    api_entities_npm_package: {
-      name: "api_entities_npm_package"
+    api_entities_npm_package_tag: {
+      name: "api_entities_npm_package_tag"
+      path: {
+        "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags": {
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.dist_tags`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags/{tag}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+              tag: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags": {
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.dist_tags`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags/{tag}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              tag: "id"
+            }
+          }
+        }
+      }
+    }
+    api_entities_packages_conan_revision: {
+      name: "api_entities_packages_conan_revision"
+      path: {
+        "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/latest": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_entities_personal_access_token_with_last_used_ip: {
+      name: "api_entities_personal_access_token_with_last_used_ip"
+      path: {
+        "/api/v4/personal_access_tokens/self": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+        }
+        "/api/v4/personal_access_tokens/self/rotate": {
+          action: {
+            rotate: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+      }
+    }
+    api_entities_project_group_link: {
+      name: "api_entities_project_group_link"
+      path: {
+        "/api/v4/projects/{id}/share": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/share/{group_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+        }
+      }
+    }
+    api_entities_project_import_status: {
+      name: "api_entities_project_import_status"
+      path: {
+        "/api/v4/projects/remote-import": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+        "/api/v4/projects/remote-import-s3": {
+          action: {
+            remote_import_s3: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/relation-imports": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_entities_public_group_detail: {
+      name: "api_entities_public_group_detail"
+      path: {
+        "/api/v4/projects/{id}/transfer_locations": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_entities_terraform_module_version: {
+      name: "api_entities_terraform_module_version"
+      path: {
+        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/*module_version/download": {
+          action: {
+            module_version_download: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/*module_version/file": {
+          action: {
+            module_version_file: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/download": {
+          action: {
+            download: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    api_entities_user_public: {
+      name: "api_entities_user_public"
+      path: {
+        "/api/v4/groups/{id}/provisioned_users": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/saml_users": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+      }
+    }
+    api_error_tracking_project_setting: {
+      name: "api_error_tracking_project_setting"
+      path: {
+        "/api/v4/projects/{id}/error_tracking/settings": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_group: {
+      name: "api_group"
+      path: {
+        "/api/v4/groups/{id}/descendant_groups": {
+          action: {
+            descendant_groups: {
+            }
+          }
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/groups/shared": {
+          action: {
+            shared: {
+            }
+          }
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/invited_groups": {
+          action: {
+            invited_groups: {
+            }
+          }
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/subgroups": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/transfer_locations": {
+          action: {
+            transfer_locations: {
+            }
+          }
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+      }
+    }
+    api_issue: {
+      name: "api_issue"
+      path: {
+        "/api/v4/projects/{id}/issues/{issue_iid}/links": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              issue_iid: "issue_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              issue_iid: "issue_id"
+              issue_link_id: "id"
+            }
+          }
+        }
+      }
+    }
+    api_job: {
+      name: "api_job"
+      path: {
+        "/api/v4/job/allowed_agents": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/jobs/{job_id}/artifacts/keep": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/jobs/{job_id}/trace": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    api_member: {
+      name: "api_member"
+      path: {
+        "/api/v4/groups/{id}/members/{user_id}/override": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+              user_id: "member_id"
+            }
+          }
+        }
+      }
+    }
+    api_npm_package: {
+      name: "api_npm_package"
       path: {
         "/api/v4/groups/{id}/-/packages/npm/*package_name": {
           op: {
@@ -3609,89 +3993,8 @@
         }
       }
     }
-    api_entities_npm_package_tag: {
-      name: "api_entities_npm_package_tag"
-      path: {
-        "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags": {
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.dist_tags`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags": {
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.dist_tags`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
-    api_entities_packages_conan_revision: {
-      name: "api_entities_packages_conan_revision"
-      path: {
-        "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/latest": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
-    api_entities_packages_debian_distribution: {
-      name: "api_entities_packages_debian_distribution"
-      path: {
-        "/api/v4/groups/{id}/-/debian_distributions/{codename}/key.asc": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/debian_distributions/{codename}/key.asc": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
-    api_entities_personal_access_token: {
-      name: "api_entities_personal_access_token"
+    api_personal_access_token: {
+      name: "api_personal_access_token"
       path: {
         "/api/v4/personal_access_tokens/self/associations": {
           op: {
@@ -3705,34 +4008,8 @@
         }
       }
     }
-    api_entities_personal_access_token_with_last_used_ip: {
-      name: "api_entities_personal_access_token_with_last_used_ip"
-      path: {
-        "/api/v4/personal_access_tokens/self": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-        }
-        "/api/v4/personal_access_tokens/self/rotate": {
-          action: {
-            rotate: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-      }
-    }
-    api_entities_project: {
-      name: "api_entities_project"
+    api_project: {
+      name: "api_project"
       path: {
         "/api/v4/groups/{id}/projects/shared": {
           op: {
@@ -3757,6 +4034,9 @@
           op: {
             create: {
               method: "POST"
+            }
+            remove: {
+              method: "DELETE"
             }
           }
           rename: {
@@ -3835,43 +4115,8 @@
         }
       }
     }
-    api_entities_project_import_status: {
-      name: "api_entities_project_import_status"
-      path: {
-        "/api/v4/projects/remote-import": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/api/v4/projects/remote-import-s3": {
-          action: {
-            remote_import_s3: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/relation-imports": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
-    api_entities_project_snippet: {
-      name: "api_entities_project_snippet"
+    api_project_snippet: {
+      name: "api_project_snippet"
       path: {
         "/api/v4/projects/{id}/snippets/{snippet_id}/files/{ref}/{file_path}/raw": {
           op: {
@@ -3900,43 +4145,20 @@
         }
       }
     }
-    api_entities_public_group_detail: {
-      name: "api_entities_public_group_detail"
+    api_runner: {
+      name: "api_runner"
       path: {
-        "/api/v4/projects/{id}/transfer_locations": {
+        "/api/v4/runners/all": {
           op: {
-            list: {
+            load: {
               method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
             }
           }
         }
       }
     }
-    api_entities_related_issue: {
-      name: "api_entities_related_issue"
-      path: {
-        "/api/v4/projects/{id}/issues/{issue_iid}/links": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-            }
-          }
-        }
-      }
-    }
-    api_entities_snippet: {
-      name: "api_entities_snippet"
+    api_snippet: {
+      name: "api_snippet"
       path: {
         "/api/v4/snippets/all": {
           op: {
@@ -3947,103 +4169,13 @@
         }
       }
     }
-    api_entities_suggestion: {
-      name: "api_entities_suggestion"
+    api_suggestion: {
+      name: "api_suggestion"
       path: {
         "/api/v4/suggestions/batch_apply": {
           op: {
             update: {
               method: "PUT"
-            }
-          }
-        }
-      }
-    }
-    api_entities_terraform_module_version: {
-      name: "api_entities_terraform_module_version"
-      path: {
-        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/*module_version/download": {
-          action: {
-            module_version_download: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/*module_version/file": {
-          action: {
-            module_version_file: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-        "/api/v4/packages/terraform/modules/v1/{module_namespace}/{module_name}/{module_system}/download": {
-          action: {
-            download: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
-    api_entities_user_public: {
-      name: "api_entities_user_public"
-      path: {
-        "/api/v4/groups/{id}/provisioned_users": {
-          action: {
-            provisioned_users: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/saml_users": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-      }
-    }
-    api_v4_admin_migrations_timestamp_mark: {
-      name: "api_v4_admin_migrations_timestamp_mark"
-      path: {
-        "/api/v4/admin/migrations/{timestamp}/mark": {
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -4104,23 +4236,6 @@
           op: {
             create: {
               method: "POST"
-            }
-          }
-        }
-      }
-    }
-    api_v4_groups_id_access_tokens_self_rotate: {
-      name: "api_v4_groups_id_access_tokens_self_rotate"
-      path: {
-        "/api/v4/groups/{id}/access_tokens/self/rotate": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
             }
           }
         }
@@ -4222,31 +4337,22 @@
       name: "api_v4_namespaces_id_storage_limit_exclusion"
       path: {
         "/api/v4/namespaces/{id}/storage/limit_exclusion": {
+          action: {
+            storage_limit_exclusion: {
+              active: false
+            }
+          }
           op: {
             create: {
               method: "POST"
+            }
+            remove: {
+              method: "DELETE"
             }
           }
           rename: {
             param: {
               id: "namespace_id"
-            }
-          }
-        }
-      }
-    }
-    api_v4_projects_id_access_tokens_self_rotate: {
-      name: "api_v4_projects_id_access_tokens_self_rotate"
-      path: {
-        "/api/v4/projects/{id}/access_tokens/self/rotate": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
             }
           }
         }
@@ -4465,6 +4571,18 @@
           op: {
             create: {
               method: "POST"
+            }
+          }
+        }
+      }
+    }
+    application_statistic: {
+      name: "application_statistic"
+      path: {
+        "/api/v4/application/statistics": {
+          op: {
+            load: {
+              method: "GET"
             }
           }
         }
@@ -5150,19 +5268,66 @@
         }
       }
     }
-    billable_member: {
-      name: "billable_member"
+    binary_package: {
+      name: "binary_package"
       path: {
-        "/api/v4/groups/{id}/billable_members/{user_id}": {
+        "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {
           op: {
-            remove: {
-              method: "DELETE"
+            load: {
+              method: "GET"
             }
           }
           rename: {
             param: {
+              component: "distribution_id"
               id: "group_id"
-              user_id: "id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {
+          action: {
+            debian_installer: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              component: "distribution_id"
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              component: "distribution_id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {
+          action: {
+            debian_installer: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              component: "distribution_id"
+              id: "project_id"
             }
           }
         }
@@ -5509,141 +5674,6 @@
         }
       }
     }
-    cluster: {
-      name: "cluster"
-      path: {
-        "/api/v4/admin/clusters": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/api/v4/admin/clusters/add": {
-          action: {
-            add: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/api/v4/admin/clusters/{cluster_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              cluster_id: "id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/clusters": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/clusters/user": {
-          action: {
-            user: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/clusters/{cluster_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              cluster_id: "id"
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/clusters": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/clusters/user": {
-          action: {
-            user: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/clusters/{cluster_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              cluster_id: "id"
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
     cluster_agent: {
       name: "cluster_agent"
       path: {
@@ -5685,7 +5715,7 @@
       path: {
         "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/commits": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -5696,22 +5726,12 @@
             }
           }
         }
-        "/api/v4/projects/{id}/repository/commits": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}": {
+      }
+    }
+    composer_package: {
+      name: "composer_package"
+      path: {
+        "/api/v4/group/{id}/-/packages/composer/packages": {
           op: {
             load: {
               method: "GET"
@@ -5719,72 +5739,7 @@
           }
           rename: {
             param: {
-              id: "project_id"
-              sha: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/diff": {
-          action: {
-            diff: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/merge_requests": {
-          action: {
-            merge_requests: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/sequence": {
-          action: {
-            sequence: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/commits/{sha}/signature": {
-          action: {
-            signature: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
+              id: "group_id"
             }
           }
         }
@@ -5981,6 +5936,141 @@
         }
       }
     }
+    conan_package: {
+      name: "conan_package"
+      path: {
+        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_snapshot`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              conan_package_reference: "id"
+            }
+          }
+        }
+        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {
+          action: {
+            digest: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_urls`"
+              }
+            }
+          }
+        }
+        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {
+          action: {
+            download_urls: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_urls`"
+              }
+            }
+          }
+        }
+        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {
+          action: {
+            upload_urls: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+              transform: {
+                res: "`body.upload_urls`"
+              }
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_snapshot`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              conan_package_reference: "id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {
+          action: {
+            digest: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_urls`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {
+          action: {
+            download_urls: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+              transform: {
+                res: "`body.package_urls`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {
+          action: {
+            upload_urls: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+              transform: {
+                res: "`body.upload_urls`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
     config: {
       name: "config"
       path: {
@@ -5993,6 +6083,18 @@
           rename: {
             param: {
               id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    container_registry_event_event: {
+      name: "container_registry_event_event"
+      path: {
+        "/api/v4/container_registry_event/events": {
+          op: {
+            create: {
+              method: "POST"
             }
           }
         }
@@ -6160,7 +6262,7 @@
             create: {
               method: "POST"
             }
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -6194,7 +6296,7 @@
             create: {
               method: "POST"
             }
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -6264,57 +6366,6 @@
             }
             list: {
               method: "GET"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/deploy_keys": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/deploy_keys/{key_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              key_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/deploy_keys/{key_id}/enable": {
-          action: {
-            enable: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              key_id: "id"
             }
           }
         }
@@ -6471,22 +6522,6 @@
     dist_tag: {
       name: "dist_tag"
       path: {
-        "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags/{tag}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-              tag: "id"
-            }
-          }
-        }
         "/api/v4/packages/npm/-/package/*package_name/dist-tags": {
           op: {
             load: {
@@ -6508,22 +6543,6 @@
           }
           rename: {
             param: {
-              tag: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags/{tag}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
               tag: "id"
             }
           }
@@ -6815,28 +6834,10 @@
     event: {
       name: "event"
       path: {
-        "/api/v4/container_registry_event/events": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
         "/api/v4/events": {
           op: {
             list: {
               method: "GET"
-            }
-          }
-        }
-        "/api/v4/integrations/slack/events": {
-          action: {
-            integrations_slack: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -7133,6 +7134,17 @@
             }
           }
         }
+        "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {
+          action: {
+            authorize: {
+            }
+          }
+          op: {
+            update: {
+              method: "PUT"
+            }
+          }
+        }
         "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}": {
           action: {
             v1_export: {
@@ -7176,6 +7188,22 @@
             }
             update: {
               method: "PUT"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {
+          action: {
+            authorize: {
+            }
+          }
+          op: {
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
             }
           }
         }
@@ -7304,66 +7332,6 @@
             }
           }
         }
-        "/api/v4/projects/{id}/repository/files/{file_path}": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            head: {
-              method: "HEAD"
-            }
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              file_path: "id"
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/files/{file_path}/blame": {
-          action: {
-            blame: {
-            }
-          }
-          op: {
-            head: {
-              method: "HEAD"
-            }
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/files/{file_path}/raw": {
-          action: {
-            raw: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
       }
     }
     file_name: {
@@ -7397,23 +7365,6 @@
           op: {
             load: {
               method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-      }
-    }
-    fork: {
-      name: "fork"
-      path: {
-        "/api/v4/projects/{id}/fork": {
-          op: {
-            remove: {
-              method: "DELETE"
             }
           }
           rename: {
@@ -7494,19 +7445,6 @@
             }
           }
         }
-        "/api/v4/projects/{id}/packages/rubygems/gems/{file_name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              file_name: "id"
-              id: "project_id"
-            }
-          }
-        }
       }
     }
     geo: {
@@ -7516,23 +7454,6 @@
           op: {
             load: {
               method: "GET"
-            }
-          }
-        }
-      }
-    }
-    graphql: {
-      name: "graphql"
-      path: {
-        "/api/v4/geo/node_proxy/{id}/graphql": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "node_proxy_id"
             }
           }
         }
@@ -7594,6 +7515,17 @@
           op: {
             load: {
               method: "GET"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/access_tokens/self/rotate": {
+          action: {
+            access_token_self_rotate: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
         }
@@ -7707,13 +7639,6 @@
             }
           }
         }
-        "/api/v4/groups/{id}/share/{group_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-        }
         "/api/v4/groups/{id}/tokens/revoke": {
           action: {
             token_revoke: {
@@ -7747,7 +7672,12 @@
             }
           }
         }
-        "/api/v4/projects/{id}/groups": {
+      }
+    }
+    group_cluster: {
+      name: "group_cluster"
+      path: {
+        "/api/v4/groups/{id}/clusters": {
           op: {
             list: {
               method: "GET"
@@ -7755,25 +7685,71 @@
           }
           rename: {
             param: {
-              id: "project_id"
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/clusters/user": {
+          action: {
+            user: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/clusters/{cluster_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              cluster_id: "id"
+              id: "group_id"
             }
           }
         }
       }
     }
-    groups_allowlist: {
-      name: "groups_allowlist"
+    group_project: {
+      name: "group_project"
       path: {
-        "/api/v4/projects/{id}/job_token_scope/groups_allowlist/{target_group_id}": {
+        "/api/v4/groups/{id}/projects": {
           op: {
-            remove: {
-              method: "DELETE"
+            list: {
+              method: "GET"
             }
           }
           rename: {
             param: {
-              id: "project_id"
-              target_group_id: "id"
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/projects/{project_id}": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
             }
           }
         }
@@ -7831,40 +7807,6 @@
           rename: {
             param: {
               hook_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/hooks": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/hooks/{hook_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              hook_id: "id"
-              id: "project_id"
             }
           }
         }
@@ -8205,7 +8147,7 @@
       path: {
         "/api/v4/groups/{id}/issues": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -8217,7 +8159,7 @@
         }
         "/api/v4/issues": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -8234,7 +8176,7 @@
             create: {
               method: "POST"
             }
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -8384,6 +8326,61 @@
         }
       }
     }
+    issue_metric_image: {
+      name: "issue_metric_image"
+      path: {
+        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              issue_iid: "issue_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/authorize": {
+          action: {
+            authorize: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              issue_iid: "issue_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/{metric_image_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              issue_iid: "issue_id"
+              metric_image_id: "id"
+            }
+          }
+        }
+      }
+    }
     issues_statistic: {
       name: "issues_statistic"
       path: {
@@ -8466,6 +8463,23 @@
             }
           }
         }
+        "/api/v4/projects/{id}/jobs/{job_id}/erase": {
+          action: {
+            erase: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              job_id: "id"
+            }
+          }
+        }
         "/api/v4/projects/{id}/jobs/{job_id}/retry": {
           action: {
             retry: {
@@ -8492,18 +8506,6 @@
           rename: {
             param: {
               id: "project_id"
-            }
-          }
-        }
-        "/api/v4/runners/{id}/jobs": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "runner_id"
             }
           }
         }
@@ -8534,7 +8536,7 @@
       path: {
         "/api/v4/keys": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -8584,36 +8586,6 @@
     link: {
       name: "link"
       path: {
-        "/api/v4/projects/{id}/issues/{issue_iid}/links": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-              issue_link_id: "id"
-            }
-          }
-        }
         "/api/v4/projects/{id}/releases/{tag_name}/assets/links": {
           op: {
             create: {
@@ -8653,13 +8625,6 @@
     manager: {
       name: "manager"
       path: {
-        "/api/v4/runners/managers": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-        }
         "/api/v4/runners/{id}/managers": {
           op: {
             load: {
@@ -8717,6 +8682,22 @@
           }
           op: {
             list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "group_id"
+            }
+          }
+        }
+        "/api/v4/groups/{id}/members/all/{user_id}": {
+          action: {
+            all: {
+            }
+          }
+          op: {
+            load: {
               method: "GET"
             }
           }
@@ -8817,6 +8798,22 @@
           }
           op: {
             list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/members/all/{user_id}": {
+          action: {
+            all: {
+            }
+          }
+          op: {
+            load: {
               method: "GET"
             }
           }
@@ -8964,23 +8961,6 @@
         }
       }
     }
-    metric: {
-      name: "metric"
-      path: {
-        "/api/v4/feature_flags/unleash/{project_id}/client/metrics": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              project_id: "unleash_id"
-            }
-          }
-        }
-      }
-    }
     metric_definition: {
       name: "metric_definition"
       path: {
@@ -8993,106 +8973,17 @@
         }
       }
     }
-    metric_image: {
-      name: "metric_image"
+    migration: {
+      name: "migration"
       path: {
-        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              alert_iid: "alert_management_alert_id"
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize": {
+        "/api/v4/admin/migrations/{timestamp}/mark": {
           action: {
-            authorize: {
+            mark: {
             }
           }
           op: {
             create: {
               method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              alert_iid: "alert_management_alert_id"
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              alert_iid: "alert_management_alert_id"
-              id: "project_id"
-              metric_image_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/authorize": {
-          action: {
-            authorize: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/{metric_image_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              issue_iid: "issue_id"
-              metric_image_id: "id"
             }
           }
         }
@@ -9200,14 +9091,19 @@
             }
           }
         }
-        "/api/v4/namespaces/{id}/storage/limit_exclusion": {
+      }
+    }
+    node_proxy: {
+      name: "node_proxy"
+      path: {
+        "/api/v4/geo/node_proxy/{id}/graphql": {
           action: {
-            storage_limit_exclusion: {
+            graphql: {
             }
           }
           op: {
-            remove: {
-              method: "DELETE"
+            create: {
+              method: "POST"
             }
           }
         }
@@ -9270,48 +9166,6 @@
     package: {
       name: "package"
       path: {
-        "/api/v4/group/{id}/-/packages/composer/packages": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              component: "distribution_id"
-              id: "group_id"
-            }
-          }
-        }
-        "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {
-          action: {
-            debian_installer: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              component: "distribution_id"
-              id: "group_id"
-            }
-          }
-        }
         "/api/v4/groups/{id}/packages": {
           op: {
             list: {
@@ -9321,79 +9175,6 @@
           rename: {
             param: {
               id: "group_id"
-            }
-          }
-        }
-        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_snapshot`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              conan_package_reference: "id"
-            }
-          }
-        }
-        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {
-          action: {
-            digest: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_urls`"
-              }
-            }
-          }
-        }
-        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {
-          action: {
-            download_urls: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_urls`"
-              }
-            }
-          }
-        }
-        "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {
-          action: {
-            upload_urls: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-              transform: {
-                res: "`body.upload_urls`"
-              }
-            }
-          }
-        }
-        "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {
-          action: {
-            authorize: {
-            }
-          }
-          op: {
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              conan_package_reference: "package_id"
             }
           }
         }
@@ -9437,96 +9218,6 @@
           }
           rename: {
             param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_snapshot`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              conan_package_reference: "id"
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {
-          action: {
-            digest: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_urls`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {
-          action: {
-            download_urls: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-              transform: {
-                res: "`body.package_urls`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {
-          action: {
-            upload_urls: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-              transform: {
-                res: "`body.upload_urls`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {
-          action: {
-            authorize: {
-            }
-          }
-          op: {
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              conan_package_reference: "package_id"
               id: "project_id"
             }
           }
@@ -9608,36 +9299,6 @@
           }
           rename: {
             param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              component: "distribution_id"
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {
-          action: {
-            debian_installer: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              component: "distribution_id"
               id: "project_id"
             }
           }
@@ -9984,6 +9645,23 @@
         }
       }
     }
+    package_pipeline: {
+      name: "package_pipeline"
+      path: {
+        "/api/v4/projects/{id}/packages/{package_id}/pipelines": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
     package_version: {
       name: "package_version"
       path: {
@@ -10223,18 +9901,6 @@
             }
           }
         }
-        "/api/v4/projects/{id}/packages/{package_id}/pipelines": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
         "/api/v4/projects/{id}/pipeline": {
           op: {
             create: {
@@ -10256,102 +9922,6 @@
           rename: {
             param: {
               id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines/{pipeline_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              pipeline_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines/{pipeline_id}/cancel": {
-          action: {
-            cancel: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              pipeline_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines/{pipeline_id}/metadata": {
-          action: {
-            metadata: {
-            }
-          }
-          op: {
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              pipeline_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines/{pipeline_id}/retry": {
-          action: {
-            retry: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              pipeline_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/pipelines/{pipeline_id}/test_report_summary": {
-          action: {
-            test_report_summary: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              pipeline_id: "id"
             }
           }
         }
@@ -10514,9 +10084,9 @@
             }
           }
         }
-        "/api/v4/feature_flags/unleash/{project_id}/client/register": {
+        "/api/v4/feature_flags/unleash/{project_id}/client/metrics": {
           action: {
-            client_register: {
+            client_metrics: {
             }
           }
           op: {
@@ -10525,15 +10095,14 @@
             }
           }
         }
-        "/api/v4/groups/{id}/projects": {
-          op: {
-            list: {
-              method: "GET"
+        "/api/v4/feature_flags/unleash/{project_id}/client/register": {
+          action: {
+            client_register: {
             }
           }
-          rename: {
-            param: {
-              id: "group_id"
+          op: {
+            create: {
+              method: "POST"
             }
           }
         }
@@ -10601,6 +10170,17 @@
           op: {
             load: {
               method: "GET"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/access_tokens/self/rotate": {
+          action: {
+            access_token_self_rotate: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
         }
@@ -10681,13 +10261,6 @@
           op: {
             load: {
               method: "GET"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}": {
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -10837,24 +10410,6 @@
             }
           }
         }
-        "/api/v4/projects/{id}/share": {
-          action: {
-            share: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/share/{group_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-        }
         "/api/v4/projects/{id}/snapshot": {
           action: {
             snapshot: {
@@ -10888,10 +10443,337 @@
             }
           }
         }
-        "/api/v4/users/{user_id}/projects": {
+      }
+    }
+    project_cluster: {
+      name: "project_cluster"
+      path: {
+        "/api/v4/projects/{id}/clusters": {
           op: {
             list: {
               method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/clusters/user": {
+          action: {
+            user: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/clusters/{cluster_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              cluster_id: "id"
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    project_deploy_key: {
+      name: "project_deploy_key"
+      path: {
+        "/api/v4/projects/{id}/deploy_keys": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/deploy_keys/{key_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              key_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/deploy_keys/{key_id}/enable": {
+          action: {
+            enable: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              key_id: "id"
+            }
+          }
+        }
+      }
+    }
+    project_group: {
+      name: "project_group"
+      path: {
+        "/api/v4/projects/{id}/groups": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    project_hook: {
+      name: "project_hook"
+      path: {
+        "/api/v4/projects/{id}/hooks": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/hooks/{hook_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              hook_id: "id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              hook_id: "id"
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    project_pipeline: {
+      name: "project_pipeline"
+      path: {
+        "/api/v4/projects/{id}/pipelines": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/pipelines/{pipeline_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              pipeline_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/pipelines/{pipeline_id}/cancel": {
+          action: {
+            cancel: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              pipeline_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/pipelines/{pipeline_id}/metadata": {
+          action: {
+            metadata: {
+            }
+          }
+          op: {
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              pipeline_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/pipelines/{pipeline_id}/retry": {
+          action: {
+            retry: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              pipeline_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/pipelines/{pipeline_id}/test_report_summary": {
+          action: {
+            test_report_summary: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              pipeline_id: "id"
+            }
+          }
+        }
+      }
+    }
+    project_snippet: {
+      name: "project_snippet"
+      path: {
+        "/api/v4/projects/{id}/snippets": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/snippets/{snippet_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              snippet_id: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/snippets/{snippet_id}/user_agent_detail": {
+          action: {
+            user_agent_detail: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              snippet_id: "id"
             }
           }
         }
@@ -10967,6 +10849,42 @@
             param: {
               id: "project_id"
               name: "id"
+            }
+          }
+        }
+      }
+    }
+    protection_rule: {
+      name: "protection_rule"
+      path: {
+        "/api/v4/projects/{id}/packages/protection/rules": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}": {
+          op: {
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              package_protection_rule_id: "id"
             }
           }
         }
@@ -11213,7 +11131,6 @@
           rename: {
             param: {
               id: "project_id"
-              tag_name: "id"
             }
           }
         }
@@ -11347,6 +11264,256 @@
           op: {
             load: {
               method: "GET"
+            }
+          }
+        }
+      }
+    }
+    repository_commit: {
+      name: "repository_commit"
+      path: {
+        "/api/v4/projects/{id}/repository/commits": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              sha: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}/diff": {
+          action: {
+            diff: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}/merge_requests": {
+          action: {
+            merge_requests: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}/sequence": {
+          action: {
+            sequence: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/commits/{sha}/signature": {
+          action: {
+            signature: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    repository_file: {
+      name: "repository_file"
+      path: {
+        "/api/v4/projects/{id}/repository/files/{file_path}": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            head: {
+              method: "HEAD"
+            }
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              file_path: "id"
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/files/{file_path}/blame": {
+          action: {
+            blame: {
+            }
+          }
+          op: {
+            head: {
+              method: "HEAD"
+            }
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/files/{file_path}/raw": {
+          action: {
+            raw: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+      }
+    }
+    repository_rule: {
+      name: "repository_rule"
+      path: {
+        "/api/v4/projects/{id}/registry/protection/repository/rules": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}": {
+          op: {
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              protection_rule_id: "id"
+            }
+          }
+        }
+      }
+    }
+    repository_tag: {
+      name: "repository_tag"
+      path: {
+        "/api/v4/projects/{id}/repository/tags": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/tags/{tag_name}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
+              tag_name: "id"
+            }
+          }
+        }
+        "/api/v4/projects/{id}/repository/tags/{tag_name}/signature": {
+          action: {
+            signature: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "project_id"
             }
           }
         }
@@ -11559,76 +11726,19 @@
         }
       }
     }
-    rule: {
-      name: "rule"
+    rubygem_gem: {
+      name: "rubygem_gem"
       path: {
-        "/api/v4/projects/{id}/packages/protection/rules": {
+        "/api/v4/projects/{id}/packages/rubygems/gems/{file_name}": {
           op: {
-            create: {
-              method: "POST"
-            }
-            list: {
+            load: {
               method: "GET"
             }
           }
           rename: {
             param: {
+              file_name: "id"
               id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}": {
-          op: {
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              package_protection_rule_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/registry/protection/repository/rules": {
-          action: {
-            registry_repository: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}": {
-          action: {
-            registry_repository: {
-            }
-          }
-          op: {
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              protection_rule_id: "id"
             }
           }
         }
@@ -11779,14 +11889,32 @@
             }
           }
         }
-        "/api/v4/user/runners": {
-          action: {
-            user: {
+      }
+    }
+    runner_job: {
+      name: "runner_job"
+      path: {
+        "/api/v4/runners/{id}/jobs": {
+          op: {
+            load: {
+              method: "GET"
             }
           }
+          rename: {
+            param: {
+              id: "runner_id"
+            }
+          }
+        }
+      }
+    }
+    runner_manager: {
+      name: "runner_manager"
+      path: {
+        "/api/v4/runners/managers": {
           op: {
-            create: {
-              method: "POST"
+            remove: {
+              method: "DELETE"
             }
           }
         }
@@ -12053,60 +12181,21 @@
         }
       }
     }
-    snippet: {
-      name: "snippet"
+    slack_event: {
+      name: "slack_event"
       path: {
-        "/api/v4/projects/{id}/snippets": {
+        "/api/v4/integrations/slack/events": {
           op: {
             create: {
               method: "POST"
             }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
           }
         }
-        "/api/v4/projects/{id}/snippets/{snippet_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              snippet_id: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/snippets/{snippet_id}/user_agent_detail": {
-          action: {
-            user_agent_detail: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              snippet_id: "id"
-            }
-          }
-        }
+      }
+    }
+    snippet: {
+      name: "snippet"
+      path: {
         "/api/v4/snippets": {
           op: {
             create: {
@@ -12292,13 +12381,6 @@
     statistic: {
       name: "statistic"
       path: {
-        "/api/v4/application/statistics": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
         "/api/v4/projects/{id}/statistics": {
           op: {
             load: {
@@ -12434,53 +12516,6 @@
             param: {
               id: "project_id"
               tag_name: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/tags": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/tags/{tag_name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
-              tag_name: "id"
-            }
-          }
-        }
-        "/api/v4/projects/{id}/repository/tags/{tag_name}/signature": {
-          action: {
-            signature: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "project_id"
             }
           }
         }
@@ -12924,6 +12959,30 @@
         }
       }
     }
+    user_project: {
+      name: "user_project"
+      path: {
+        "/api/v4/users/{user_id}/projects": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    user_runner: {
+      name: "user_runner"
+      path: {
+        "/api/v4/user/runners": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+      }
+    }
     variable: {
       name: "variable"
       path: {
@@ -13198,7 +13257,7 @@
 
   metrics: {
     count: {
-      entity: 229
+      entity: 250
       method: 1106
       path: 861
     }

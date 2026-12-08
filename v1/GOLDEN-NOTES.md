@@ -1429,3 +1429,269 @@ every one of the 4008 points.
   `TestValidateModel` and `TestValidateModelData`, pass against this corpus.
 - `make comments`, `make deps`, both prose gates and the root `npm test` are
   clean.
+
+## 2026-12-08 — apidef 8.40.0 and go/v0.36.0
+
+The pins move from 8.39.0 to 8.40.0, and from go/v0.35.0 to go/v0.36.0: one
+release on each side, shipped together from 519deadf, the merge of
+voxgig/apidef#275, which carries the version bump. The release carries rulings
+49 to 65:
+
+| Area | Rulings | Issues |
+|---|---|---|
+| Names | 49 to 54 | voxgig/apidef#250, voxgig/apidef#245, voxgig/apidef#246 |
+| Boundaries | 55 to 57 | voxgig/apidef#242, voxgig/apidef#244, voxgig/apidef#248 |
+| Bodies | 58, 59, 63 | voxgig/apidef#263, voxgig/apidef#245, voxgig/apidef#247, voxgig/apidef#251 |
+| Fields | 60 to 62, 64 | voxgig/apidef#264, voxgig/apidef#259, voxgig/apidef#236 |
+| Leave switches | 65 | voxgig/apidef#243 |
+
+voxgig/apidef#249 stays open.
+
+### What moves
+
+377 goldens change, each with its twin: 754 files, in 11 of the 18 cases. 17
+guides change; 218 entity models change in place, 49 go and 93 arrive, so the
+entity count rises from 934 to 978. No route is lost or gained: each of the
+3244 routes in the 15 OpenAPI base guides is still there, and 392 of them
+change entity. Elementdemo, foo, pokeapi, solar and the three GraphQL cases
+regenerate byte for byte.
+
+| Case | Entities | Renamed | Split | Merged | New | Gone | Routes moved | Ops changed | Guides | Models changed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| cloudsmith | 84 → 84 | 1 | 25 | 3 | 3 | 3 | 37 | 0 | 2 | 37 |
+| codatplatform | 16 → 16 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 |
+| contentfulcma | 37 → 40 | 1 | 4 | 1 | 4 | 1 | 5 | 0 | 2 | 5 |
+| dingconnect | 17 → 17 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
+| github (OpenAPI) | 238 → 249 | 4 | 27 | 24 | 32 | 21 | 157 | 6 | 2 | 85 |
+| gitlab | 229 → 250 | 10 | 28 | 15 | 45 | 24 | 166 | 11 | 2 | 64 |
+| learnworlds | 27 → 29 | 0 | 2 | 1 | 2 | 0 | 5 | 0 | 2 | 8 |
+| petstore | 4 → 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| shortcut | 28 → 32 | 0 | 4 | 0 | 4 | 0 | 4 | 0 | 2 | 8 |
+| statuspage | 16 → 19 | 0 | 4 | 3 | 3 | 0 | 18 | 0 | 2 | 5 |
+| taxonomy | 2 → 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| **all 18** | **934 → 978** | **16** | **94** | **47** | **93** | **49** | **392** | **17** | **17** | **218** |
+
+Entities counts entity models. An entity is renamed when all its routes move
+to one new name that takes no other route, split when its routes now land on
+two or more entities, and merged when its routes come from two or more. Routes
+moved counts the routes whose entity changes, and ops changed those whose
+operation changes. New and Gone count entity models.
+
+Of the 3244 routes, 534 change in their base guide: 392 move entity, 16 more
+change operation, 3 change action alone, 5 gain a switched-off action, 9
+change a parameter rename alone, 1 gains a transform, and 108 change only
+their `# why` notes. Each route below is counted once, under the last ruling
+that acted on it.
+
+**Ruling 56, namespaced collections** (voxgig/apidef#244), moves 253 routes in
+seven cases and makes 69 of the 93 new entities:
+
+- GitHub's codespaces and Dependabot secrets, under `/orgs/{org}` and
+  `/repos/{owner}/{repo}`, were `secret` with the action `codespaces` or
+  `dependabot`. They are `codespace_secret` and `dependabot_secret`, and
+  `/repos/{owner}/{repo}/pulls/comments` is `pull_comment`, where it was
+  `comment` with `pulls`.
+- Shortcut's four search routes are `search_epic`, `search_iteration`,
+  `search_objective` and `search_story`, and Statuspage's 18 page access
+  component and metric routes are `page_access_group_component`,
+  `page_access_user_component` and `page_access_user_metric`.
+- Cloudsmith's license and vulnerability policy evaluations, one entity
+  `evaluation` with the policy as its action, are
+  `license_policy_evaluation` and `vulnerability_policy_evaluation`.
+
+**Ruling 54, shown names** (voxgig/apidef#246), moves 52 routes: 32 in GitLab,
+17 in GitHub and 3 in Cloudsmith.
+
+- Nine GitLab `api_entities_*` names drop `entities`, so
+  `api_entities_snippet` is `api_snippet` and
+  `api_entities_npm_package` is `api_npm_package`.
+- GitHub's `custom_property`, `oidc_custom_sub`, `repository_subscription`
+  and `content_traffic` are `property`, `oidc_sub`, `subscription` and
+  `traffic`.
+- Cloudsmith's `organization_team_member` is `team_member`.
+
+**Ruling 57, all methods of a path on one entity** (voxgig/apidef#248), moves
+42 routes, and 5 more gain an action switched off as `same-path`:
+
+- GitHub's `POST` and `DELETE /repos/{owner}/{repo}/issues/{issue_number}/assignees`
+  leave `issue`, where they were the action `assignee`, for `assignee`, the
+  entity their `GET` lists.
+- LearnWorlds' `PUT /v2/users/{id}/user-role` leaves `user_group` for
+  `user_role`, as its update, with the action `user-role` switched off.
+- GitLab's `DELETE /api/v4/groups/{id}/billable_members/{user_id}` joins
+  `api_entities_member`, which its collection's `GET` reads, and the
+  `billable_member` entity goes.
+
+**Ruling 58, commands beneath a record's key** (voxgig/apidef#263, and the
+command half of voxgig/apidef#245), moves 35 routes: 25 in Cloudsmith, 4 each in GitHub and GitLab, and 2 in Contentful.
+
+- 24 of Cloudsmith's 26 `validate-upload/<format>/` routes leave their format
+  upload entities and `owner` for `package`, each with the action
+  `validate_upload_<format>`.
+- GitLab's `POST /api/v4/projects/{id}/jobs/{job_id}/erase` is `job` with
+  `erase`, and `POST /api/v4/geo/node_proxy/{id}/graphql` is `node_proxy`
+  with `graphql`, where it was the entity `graphql`.
+- Contentful's
+  `POST /organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request`
+  is `app_instalation`, in the definition's own spelling, with
+  `signed_request`.
+
+The ruling's second half keeps two routes out of the entity they had been
+folded into, because each answers a record declaring an `id` of its own:
+GitLab's `POST /api/v4/projects/{id}/share` is
+`api_entities_project_group_link`, which its `DELETE` joins by ruling 57's
+majority, and GitHub's
+`POST /repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks` is
+`security_advisory` with `fork`, where it was `repository_advisory`.
+
+**Ruling 49, a trailing verb names the noun before it** (voxgig/apidef#250),
+moves 5 routes. Cloudsmith's entitlement `disable/`, `enable/` and `reset/`
+are `repository_token`, which holds their item route
+`/entitlements/{owner}/{repo}/{identifier}/`, and two GitLab Conan
+`.../authorize` routes are `file`. 64 more routes in eight cases change only
+their notes, which now name the noun before the verb, as Petstore's
+`/user/login` and `/user/logout` do.
+
+**Ruling 50, nine more verb words** (voxgig/apidef#245), moves 2 routes. GitLab's
+`POST /api/v4/groups/{id}/access_tokens/self/rotate` and its project twin were
+entities named for their whole path; `rotate` is a verb, so they are `group`
+and `project` with the action `access_token_self_rotate`. Two personal access
+token `rotate` routes change only their notes.
+
+**Ruling 59, a `GET` with no array named for its entity is a load**
+(voxgig/apidef#247), changes 17 routes from list to load: 6
+in GitHub and 11 in GitLab. GitHub's `GET /feeds`, `GET /meta` and
+`GET /repos/{owner}/{repo}/stats/participation` answer one object. GitLab
+declares `GET /api/v4/issues`, `GET /api/v4/projects/{id}/issues` and nine
+more collection reads as one record, and the ruling follows the definition.
+GitHub's `GET /repos/{owner}/{repo}/commits/{ref}/status` stays a list and
+now reads `body.statuses`, the array named for `status`.
+
+**Ruling 52, a `$ref` into another schema names nothing**
+(voxgig/apidef#246), changes notes only. Codat's three `/data/custom` routes
+drop a `path-over-wrapper` note naming
+`CustomDataTypeRecords/definitions/customDataTypeRecord`. The pattern now
+names `PushOperation/definitions/validation` as the component `validation`, so
+the note on `GET /companies/{companyId}/sync/{datasetId}/validation` reads
+`ValidationResult` as its wrapper; the route stays on `sync`.
+
+Nine route changes follow from ruling 56 without a reason of their own:
+
+- Eight GitHub `team` routes rename `org` to `org_id`: once ruling 56 moves
+  the six organization role and security manager routes off `team`, to
+  `organization_role_team` and `security_manager_team`, its routes share the
+  ancestor `org`.
+- Shortcut's `GET /api/v3/search/milestones` loses the action `milestones`:
+  ruling 56 moves `search/objectives` to `search_objective`, so milestones is
+  the one query list left on `objective`.
+
+Eight of the 108 note-only changes are knock-ons too. Cloudsmith's two
+`/metrics/entitlements` routes and Contentful's four `/users/me/access_tokens`
+routes change only the `orig` in their notes, which follows the routes that
+left their entity, and Codat's `POST /companies/{companyId}/data/all` and
+GitLab's `POST /api/v4/groups/{id}/export` keep their action, whose note now
+gives `verb-on-parent` as its reason where it gave the parameter's position.
+
+**Rulings 60 to 62** move fields. Each removed field is accounted for:
+
+- **Ruling 60**: 50 entities gain 2078 fields from a route that answers `201`
+  with a schema and no `200`. Cloudsmith's 22 `<format>_package_upload`
+  entities and `owner` gain 76 to 80 fields each from their upload creates,
+  and GitLab's `approval` gains 20. GitHub's `codespace` drops `template`, a
+  key only the response examples hold, now that its creates read the `201`
+  schema rather than the example.
+- **Ruling 61**: 13 fields leave 4 entities. LearnWorlds' `user_role` drops
+  `email`, `username` and `user_role`, the envelope beside `body.user_role`;
+  GitLab's NuGet `index` drops `resources` and `version`; DingConnect's
+  `transfer_record` drops the five filter fields of its list body; and Codat's
+  `supplemental_data_configuration` drops the three fields of its map values.
+- **Ruling 59**: 10 fields leave 4 entities whose list read an inner array,
+  such as GitLab's `api_entities_project_import_status`, which drops the five
+  `failed_relations` fields and gains the import's own.
+- 117 removed fields follow their routes to the entity those routes joined,
+  and 38 arrive on 8 entities the same way. GitHub's dismissal `message`
+  leaves the entity's fields and stays in the dismissal point's body fields,
+  now that the route is `review` with the action `dismissals`.
+- **Ruling 62**: 456 fields on 122 entities change `r`, 407 to optional and
+  49 to required, and 131 entities change a per-operation override.
+
+A review fix on the release branch, commit 187803e, settles requiredness per
+operation: an operation requires a field only where all its declarations do,
+and an override takes the type of a declaration that agrees with the
+operation. It removes 51 `req: true` overrides from 15 entities and adds
+nothing. 33 of them were in the 8.39.0 goldens, among them GitHub
+`repository`'s 27 `list` overrides, and three entities change for that alone:
+LearnWorlds' `coupon` and `user` and Statuspage's `postmortem`.
+
+Rulings 51, 53, 55, 64 and 65 change no golden: no entity name moves by the
+`-se` family or a two-letter literal, no guide holds a `deprecated-twin`
+reason, every definition has whole paths, and no project guide sets a leave
+switch. This corpus does not pin ruling 63's warnings.
+
+Readings worth knowing:
+
+- Ruling 54 keeps `api` in GitLab's names because every GitLab path begins
+  with the literal `api`. It also splits one schema where its paths show
+  different words: `API_Entities_Group` is `api_group` on five routes and
+  `api_entities_group` on two, `API_Entities_Member` is
+  `api_entities_member`, `api_member` and `member`, and GitLab's four issue
+  link routes are `api_issue`.
+- Ruling 59 leaves GitLab's `issue`, `debian_distribution`, `key` and
+  `api_entities_member` with no list, since the definition declares each of
+  their collection reads as one record, `GET /api/v4/groups/{id}/billable_members`
+  among them. `commit` has no list either: its merge request commits read
+  becomes a load, and ruling 56 moves `GET /api/v4/projects/{id}/repository/commits`
+  to `repository_commit`, where it stays a list.
+- Ruling 56 names a collection for the literal before it even when that
+  literal repeats the entity's word: Contentful's `bulk_action_action`,
+  GitLab's `container_registry_event_event` and LearnWorlds'
+  `user_user_group`.
+- A `201` or one-record answer can carry another record. GitHub's
+  `pull_request_review`, the review request entity, gains 29 pull request
+  fields from `POST .../requested_reviewers`, and GitLab's `key` gains 53
+  user fields from `GET /api/v4/keys`.
+- Ruling 58 sets the action but not the key's rename. GitLab's
+  `POST /api/v4/projects/{id}/releases/{tag_name}/evidence` loses its
+  `tag_name` to `id` rename, and GitHub's three
+  `.../deliveries/{delivery_id}/attempts` routes keep `delivery_id`, while
+  each item route renames its key to `id`.
+- GitHub's `security_advisory` holds only the fork route, which answers a
+  repository with `202`, and renames `ghsa_id` to `id`.
+- GitLab's `POST /api/v4/projects/{id}/jobs/{job_id}/artifacts/keep` is now
+  the plain create of `api_job`. Its action `artifacts_keep` came from sharing
+  a selector with `erase`, which ruling 58 moves to `job`; ruling 58 does not
+  take it, since `artifacts` is plural.
+- GitHub's `property` reads `GET` and `PATCH /orgs/{org}/properties/schema`
+  with the action `schema`, now that its name matches the literal
+  `properties`.
+- After the review fix, LearnWorlds' `user` create requires no `email` and
+  Statuspage's `postmortem` update requires no `body_draft`, though
+  `POST /v2/users` and `PUT .../postmortem` each require it. Another point of
+  the same operation sends no such field and answers a record in which it is
+  optional: `POST /v2/assessments/scores/{id}/review`, which answers an
+  assessment response, and the `revert` action. Both points were on those
+  operations in 8.39.0, so the rule alone moves them, and the model no longer
+  records that the two routes need the field.
+
+### Verification
+
+- v1 `npm test` on 8.40.0 passes 23/23, strictly, with nothing skipped.
+- The goldens the published 8.40.0 writes are byte for byte those of the
+  reviewed head of voxgig/apidef#275, 187803e, whose tree the release commit
+  519deadf carries unchanged.
+- On go/v0.36.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 833 distinct goldens strictly with none skipped, so the Go port
+  writes every changed golden of its 15 cases.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.36.0 requires what v0.35.0 did.
+- The route, requiredness and field counts above were taken a second time
+  from the guides and models alone, without apidef: the 3244 routes, the 534
+  changed, the 456 `r` changes on 122 entities, the 131 entities whose
+  overrides change, and the 2169 fields added on 59 kept entities and 142
+  removed from 34.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- apidef's own Go golden tests at the released tree, `TestValidateGuide`,
+  `TestValidateModel` and `TestValidateModelData`, pass against this corpus.
+- `make comments`, `make deps`, both prose gates and the root `npm test` are
+  clean.

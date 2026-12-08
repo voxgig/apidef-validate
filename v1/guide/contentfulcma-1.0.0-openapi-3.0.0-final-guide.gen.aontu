@@ -3,18 +3,6 @@
     access_token: {
       name: "access_token"
       path: {
-        "/spaces/{space_id}/environments/{environment_id}/app_installations/{app_definition_id}/access_tokens": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              app_definition_id: "app_installation_id"
-            }
-          }
-        }
         "/users/me/access_tokens": {
           op: {
             create: {
@@ -58,18 +46,6 @@
     action: {
       name: "action"
       path: {
-        "/spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              bulk_action_id: "id"
-            }
-          }
-        }
         "/spaces/{space_id}/environment/{environment_id}/releases/{releases_id}/actions": {
           op: {
             load: {
@@ -237,6 +213,27 @@
         }
       }
     }
+    app_instalation: {
+      name: "app_instalation"
+      path: {
+        "/organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request": {
+          action: {
+            signed_request: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              app_definition_id: "id"
+            }
+          }
+        }
+      }
+    }
     app_installation: {
       name: "app_installation"
       path: {
@@ -257,6 +254,22 @@
             }
             update: {
               method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              app_definition_id: "id"
+            }
+          }
+        }
+        "/spaces/{space_id}/environments/{environment_id}/app_installations/{app_definition_id}/access_tokens": {
+          action: {
+            access_tokens: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
           rename: {
@@ -356,14 +369,20 @@
             }
           }
         }
-        "/spaces/{space_id}/environments/{environment_id}/public/assets": {
-          action: {
-            public: {
-            }
-          }
+      }
+    }
+    bulk_action_action: {
+      name: "bulk_action_action"
+      path: {
+        "/spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}": {
           op: {
             load: {
               method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              bulk_action_id: "id"
             }
           }
         }
@@ -440,17 +459,6 @@
           rename: {
             param: {
               content_type_id: "id"
-            }
-          }
-        }
-        "/spaces/{space_id}/environments/{environment_id}/public/content_types": {
-          action: {
-            public: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
             }
           }
         }
@@ -839,6 +847,30 @@
         }
       }
     }
+    public_asset: {
+      name: "public_asset"
+      path: {
+        "/spaces/{space_id}/environments/{environment_id}/public/assets": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    public_content_type: {
+      name: "public_content_type"
+      path: {
+        "/spaces/{space_id}/environments/{environment_id}/public/content_types": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     reference: {
       name: "reference"
       path: {
@@ -977,23 +1009,6 @@
           rename: {
             param: {
               scheduled_action_id: "id"
-            }
-          }
-        }
-      }
-    }
-    signed_request: {
-      name: "signed_request"
-      path: {
-        "/organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              app_definition_id: "app_instalation_id"
             }
           }
         }
@@ -1315,7 +1330,7 @@
 
   metrics: {
     count: {
-      entity: 37
+      entity: 40
       method: 155
       path: 85
     }

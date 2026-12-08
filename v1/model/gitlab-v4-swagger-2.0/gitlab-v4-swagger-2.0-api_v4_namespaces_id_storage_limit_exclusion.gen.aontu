@@ -5,13 +5,44 @@ main: kit: entity: api_v4_namespaces_id_storage_limit_exclusion: {
   alias: field: {}
 
   fields: {
+    id: {
+      fo: "int32"
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$INTEGER`"
+    }
+    namespace_id: {
+      fo: "int32"
+      h: "Namespace Id"
+      n: "namespace_id"
+      r: false
+      t: "`$INTEGER`"
+    }
+    namespace_name: {
+      h: "Namespace Name"
+      n: "namespace_name"
+      r: false
+      t: "`$STRING`"
+    }
     reason: {
       h: "Reason"
       n: "reason"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "The reason the Namespace is being excluded"
       t: "`$STRING`"
     }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
   }
 
   name: "api_v4_namespaces_id_storage_limit_exclusion"
@@ -55,6 +86,66 @@ main: kit: entity: api_v4_namespaces_id_storage_limit_exclusion: {
           rs: {
             kind: "json"
             media: "application/json"
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "namespaces"
+            }
+            {
+              var: "namespace_id"
+            }
+            {
+              lit: "storage"
+            }
+            {
+              lit: "limit_exclusion"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /api/v4/namespaces/{id}/storage/limit_exclusion"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "namespace_id"
+                or: "id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/api/v4/namespaces/{id}/storage/limit_exclusion"
+          q: {
+            exist: [
+              "namespace_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "namespace_id"
+            }
           }
           s: [
             {

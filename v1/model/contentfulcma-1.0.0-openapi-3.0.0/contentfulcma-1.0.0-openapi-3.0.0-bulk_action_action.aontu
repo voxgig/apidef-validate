@@ -1,0 +1,114 @@
+# Entity: bulk_action_action
+
+main: kit: entity: bulk_action_action: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      syn: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "bulk_action_action"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "environment_id"
+                or: "environment_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "id"
+                or: "bulk_action_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "space_id"
+                or: "space_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}"
+          q: {
+            exist: [
+              "environment_id"
+              "id"
+              "space_id"
+            ]
+          }
+          r: {
+            param: {
+              bulk_action_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "spaces"
+            }
+            {
+              var: "space_id"
+            }
+            {
+              lit: "environment"
+            }
+            {
+              var: "environment_id"
+            }
+            {
+              lit: "bulk_actions"
+            }
+            {
+              lit: "actions"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.space") path("$.main.kit.entity.environment")]
+  ]
+
+}

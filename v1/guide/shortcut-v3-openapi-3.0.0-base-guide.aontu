@@ -4,7 +4,7 @@
 #   shortcut-v3-openapi-3.0.0-guide.aontu
 
 guide: {
-  metrics: count: entity: 28
+  metrics: count: entity: 32
   metrics: count: path: 78
   metrics: count: method: 132
 
@@ -88,9 +88,9 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v3/epics/{epic-public-id}/unlink-productboard": {  # ent=epic;orig=EpicSlim;no-desc;path=t/p/t/;entres=true/204,400,404,422/nores;path-primary;prob-ent-part
-      action: "unlink_productboard": {}  # ent;epic;command;epic_unlink_productboard
-      rename: param: "epic-public-id": *"id"  # end-id;GET;parent=true/epic
+    path: "/api/v3/epics/{epic-public-id}/unlink-productboard": {  # ent=epic;orig=EpicSlim;no-desc;command-of-item=epic
+      action: "unlink_productboard": {}  # ent;epic;verb-on-parent;unlink-productboard;POST
+      rename: param: "epic-public-id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
     path: "/api/v3/labels/{label-public-id}/epics": {  # ent=epic;orig=EpicSlim;cmp/resolve=epic_slim;path=t/p/t/;path-primary;has-cmp=EpicSlim;resplit-from-cmp=epic
@@ -104,12 +104,6 @@ guide: {
     path: "/api/v3/objectives/{objective-public-id}/epics": {  # ent=epic;orig=EpicSlim;cmp/resolve=epic_slim;path=t/p/t/;path-primary;has-cmp=EpicSlim;resplit-from-cmp=epic
       rename: param: "objective-public-id": *"objective_id"  # parent:objective
       op: list: method: *GET  # array
-    }
-    path: "/api/v3/search/epics": {  # ent=epic;orig=EpicSlim;envelope=epic_search_result;cmp/resolve=epic;path=t/;path-primary
-      op: list: method: *GET  # array-prop:data
-      op: list: transform: res: *("`body.data`")|top
-      op: list: transform: page: total: *("`body.total`")|top
-      op: list: transform: page: next: *("`body.next`")|top
     }
   }
 
@@ -195,12 +189,6 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v3/search/iterations": {  # ent=iteration;orig=IterationSlim;envelope=iteration_search_result;cmp/resolve=iteration_slim;path=t/;path-primary;resplit-from-cmp=iteration
-      op: list: method: *GET  # array-prop:data
-      op: list: transform: res: *("`body.data`")|top
-      op: list: transform: page: total: *("`body.total`")|top
-      op: list: transform: page: next: *("`body.next`")|top
-    }
   }
 
   entity: key_result: {
@@ -284,13 +272,6 @@ guide: {
       op: update: method: *PUT  # not-load
     }
     path: "/api/v3/search/milestones": {  # ent=objective;orig=Objective;envelope=objective_search_result;cmp/resolve=objective;path=t/;cmp-primary;cmp-infreq
-      action: "milestones": {}  # ent;objective;shared-selector;/api/v3/search/objectives
-      op: list: method: *GET  # array-prop:data
-      op: list: transform: res: *("`body.data`")|top
-      op: list: transform: page: total: *("`body.total`")|top
-      op: list: transform: page: next: *("`body.next`")|top
-    }
-    path: "/api/v3/search/objectives": {  # ent=objective;orig=Objective;envelope=objective_search_result;cmp/resolve=objective;path=t/;path-primary
       op: list: method: *GET  # array-prop:data
       op: list: transform: res: *("`body.data`")|top
       op: list: transform: page: total: *("`body.total`")|top
@@ -327,6 +308,42 @@ guide: {
     }
   }
 
+  entity: search_epic: {
+    path: "/api/v3/search/epics": {  # ent=search_epic;orig=EpicSlim;envelope=epic_search_result;cmp/resolve=epic;path=t/;path-primary;namespace-collection=search_epic
+      op: list: method: *GET  # array-prop:data
+      op: list: transform: res: *("`body.data`")|top
+      op: list: transform: page: total: *("`body.total`")|top
+      op: list: transform: page: next: *("`body.next`")|top
+    }
+  }
+
+  entity: search_iteration: {
+    path: "/api/v3/search/iterations": {  # ent=search_iteration;orig=IterationSlim;envelope=iteration_search_result;cmp/resolve=iteration_slim;path=t/;path-primary;resplit-from-cmp=iteration;namespace-collection=search_iteration
+      op: list: method: *GET  # array-prop:data
+      op: list: transform: res: *("`body.data`")|top
+      op: list: transform: page: total: *("`body.total`")|top
+      op: list: transform: page: next: *("`body.next`")|top
+    }
+  }
+
+  entity: search_objective: {
+    path: "/api/v3/search/objectives": {  # ent=search_objective;orig=Objective;envelope=objective_search_result;cmp/resolve=objective;path=t/;path-primary;namespace-collection=search_objective
+      op: list: method: *GET  # array-prop:data
+      op: list: transform: res: *("`body.data`")|top
+      op: list: transform: page: total: *("`body.total`")|top
+      op: list: transform: page: next: *("`body.next`")|top
+    }
+  }
+
+  entity: search_story: {
+    path: "/api/v3/search/stories": {  # ent=search_story;orig=StorySlim;envelope=story_search_result;cmp/resolve=story;path=t/;path-primary;namespace-collection=search_story
+      op: list: method: *GET  # array-prop:data
+      op: list: transform: res: *("`body.data`")|top
+      op: list: transform: page: total: *("`body.total`")|top
+      op: list: transform: page: next: *("`body.next`")|top
+    }
+  }
+
   entity: story: {
     path: "/api/v3/epics/{epic-public-id}/stories": {  # ent=story;orig=StorySlim;cmp/resolve=story_slim;path=t/p/t/;path-primary;has-cmp=StorySlim;resplit-from-cmp=story
       rename: param: "epic-public-id": *"epic_id"  # parent:epic
@@ -350,12 +367,6 @@ guide: {
     path: "/api/v3/projects/{project-public-id}/stories": {  # ent=story;orig=StorySlim;cmp/resolve=story_slim;path=t/p/t/;path-primary;has-cmp=StorySlim;resplit-from-cmp=story
       rename: param: "project-public-id": *"project_id"  # parent:project
       op: list: method: *GET  # array
-    }
-    path: "/api/v3/search/stories": {  # ent=story;orig=StorySlim;envelope=story_search_result;cmp/resolve=story;path=t/;path-primary
-      op: list: method: *GET  # array-prop:data
-      op: list: transform: res: *("`body.data`")|top
-      op: list: transform: page: total: *("`body.total`")|top
-      op: list: transform: page: next: *("`body.next`")|top
     }
     path: "/api/v3/stories": {  # ent=story;orig=StorySlim;cmp/resolve=story;path=t/;path-primary
       op: create: method: *POST  # not-load
@@ -402,7 +413,8 @@ guide: {
       op: create: method: *POST  # not-load
       op: remove: method: *DELETE  # not-load
     }
-    path: "/api/v3/stories/{story-public-id}/comments/{comment-public-id}/unlink-from-slack": {  # ent=story_comment;orig=StoryComment;cmp/resolve=story_comment;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=StoryComment
+    path: "/api/v3/stories/{story-public-id}/comments/{comment-public-id}/unlink-from-slack": {  # ent=story_comment;orig=StoryComment;cmp/resolve=story_comment;command-of-item=story_comment
+      action: "unlink_from_slack": {}  # ent;story_comment;verb-on-parent;unlink-from-slack;POST
       rename: param: "comment-public-id": *"comment_id"  # parent:comment
       rename: param: "story-public-id": *"story_id"  # parent:story
       op: create: method: *POST  # not-load

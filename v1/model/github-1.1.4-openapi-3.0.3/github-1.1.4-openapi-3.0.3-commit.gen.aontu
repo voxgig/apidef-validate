@@ -9,31 +9,67 @@ main: kit: entity: commit: {
       h: "Author"
       n: "author"
       r: true
-      t: "`$ANY`"
-      union: {
-        branches: 2
-        count: 1
-        depth: 0
-      }
+      sh: "Metaproperties for Git author/committer information."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
     }
     base: {
       h: "Base"
       n: "base"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "The name of the base branch that the head will be merged into."
       t: "`$STRING`"
+    }
+    comment_count: {
+      h: "Comment Count"
+      n: "comment_count"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+        load: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      t: "`$INTEGER`"
     }
     comments_url: {
       fo: "uri"
       h: "Comments Url"
       n: "comments_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     commit: {
       h: "Commit"
       n: "commit"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
       t: "`$OBJECT`"
     }
     commit_message: {
@@ -47,12 +83,14 @@ main: kit: entity: commit: {
       h: "Committer"
       n: "committer"
       r: true
-      t: "`$ANY`"
-      union: {
-        branches: 2
-        count: 1
-        depth: 0
-      }
+      sh: "Metaproperties for Git author/committer information."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
     }
     files: {
       h: "Files"
@@ -63,7 +101,13 @@ main: kit: entity: commit: {
     head: {
       h: "Head"
       n: "head"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "The head to merge."
       t: "`$STRING`"
     }
@@ -71,7 +115,13 @@ main: kit: entity: commit: {
       fo: "uri"
       h: "Html Url"
       n: "html_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     id: {
@@ -84,26 +134,53 @@ main: kit: entity: commit: {
     message: {
       h: "Message"
       n: "message"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+        load: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
-      sh: "Commit message to be used."
       t: "`$STRING`"
     }
     node_id: {
       h: "Node Id"
       n: "node_id"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     parents: {
       h: "Parents"
       n: "parents"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
       t: "`$ARRAY`"
     }
     sha: {
       h: "Sha"
       n: "sha"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     stats: {
@@ -112,12 +189,21 @@ main: kit: entity: commit: {
       r: false
       t: "`$OBJECT`"
     }
-    target_ref: {
-      h: "Target Ref"
-      n: "target_ref"
+    tree: {
+      h: "Tree"
+      n: "tree"
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+        load: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
       r: false
-      sh: "The Git reference of target branch for the commit."
-      t: "`$STRING`"
+      t: "`$OBJECT`"
     }
     url: {
       fo: "uri"
@@ -125,6 +211,12 @@ main: kit: entity: commit: {
       n: "url"
       r: true
       t: "`$STRING`"
+    }
+    verification: {
+      h: "Verification"
+      n: "verification"
+      r: false
+      t: "`$OBJECT`"
     }
   }
 
@@ -138,91 +230,6 @@ main: kit: entity: commit: {
     create: {
       name: "create"
       points: [
-        {
-          bf: [
-            "message"
-            "target_ref"
-          ]
-          co: {
-            id: "POST /repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "alert_id"
-                or: "alert_number"
-                r: true
-                t: "`$INTEGER`"
-              }
-              {
-                k: "param"
-                n: "owner"
-                or: "owner"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits"
-          q: {
-            exist: [
-              "alert_id"
-              "owner"
-              "repo"
-            ]
-          }
-          r: {
-            param: {
-              alert_number: "alert_id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "repos"
-            }
-            {
-              var: "owner"
-            }
-            {
-              var: "repo"
-            }
-            {
-              lit: "code-scanning"
-            }
-            {
-              lit: "alerts"
-            }
-            {
-              var: "alert_id"
-            }
-            {
-              lit: "autofix"
-            }
-            {
-              lit: "commits"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
         {
           bf: [
             "base"
@@ -932,7 +939,6 @@ main: kit: entity: commit: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.repo")]
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.alert")]
     [path("$.main.kit.entity.repo")]
     [path("$.main.kit.entity.repo") path("$.main.kit.entity.pull")]
   ]

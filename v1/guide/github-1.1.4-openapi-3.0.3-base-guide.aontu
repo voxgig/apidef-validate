@@ -4,7 +4,7 @@
 #   github-1.1.4-openapi-3.0.3-guide.aontu
 
 guide: {
-  metrics: count: entity: 238
+  metrics: count: entity: 249
   metrics: count: path: 722
   metrics: count: method: 1089
 
@@ -49,6 +49,39 @@ guide: {
     }
   }
 
+  entity: action_secret: {
+    path: "/orgs/{org}/actions/secrets": {  # ent=action_secret;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag;namespace-collection=action_secret
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+    }
+    path: "/orgs/{org}/actions/secrets/{secret_name}": {  # ent=action_secret;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag;namespace-collection=action_secret
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
+  entity: action_variable: {
+    path: "/orgs/{org}/actions/variables": {  # ent=action_variable;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag;namespace-collection=action_variable
+      rename: param: "org": *"org_id"  # parent:org
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array-prop:variables
+      op: list: transform: res: *("`body.variables`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+    }
+    path: "/orgs/{org}/actions/variables/{name}": {  # ent=action_variable;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag;namespace-collection=action_variable
+      rename: param: "name": *"id"  # end-id;GET;parent=true/variable
+      rename: param: "org": *"org_id"  # parent:org
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
   entity: actions_fork_pr_contributor_approval: {
     path: "/orgs/{org}/actions/permissions/fork-pr-contributor-approval": {  # ent=actions_fork_pr_contributor_approval;orig=actions-fork-pr-contributor-approval;tag=action;cmp/resolve=action;singleton=actions_fork_pr_contributor_approval
       rename: param: "org": *"org_id"  # parent:org
@@ -84,35 +117,6 @@ guide: {
     }
   }
 
-  entity: alert: {
-    path: "/enterprises/{enterprise}/dependabot/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=dependabot_alert_with_repository;path=t/;path-over-wrapper=dependabot-alert-with-repository
-      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
-      op: list: method: *GET  # array
-    }
-    path: "/enterprises/{enterprise}/secret-scanning/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=organization_secret_scanning_alert;path=t/;path-over-wrapper=organization-secret-scanning-alert
-      action: "secret_scanning": {}  # ent;alert;shared-selector;/enterprises/{enterprise}/dependabot/alerts
-      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/code-scanning/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=code_scanning_organization_alert_item;path=t/;path-over-wrapper=code-scanning-organization-alert-items
-      action: "code_scanning": {}  # ent;alert;shared-selector;/orgs/{org}/dependabot/alerts
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/dependabot/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=dependabot_alert_with_repository;path=t/;path-over-wrapper=dependabot-alert-with-repository
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/secret-scanning/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=organization_secret_scanning_alert;path=t/;path-over-wrapper=organization-secret-scanning-alert
-      action: "secret_scanning": {}  # ent;alert;shared-selector;/orgs/{org}/dependabot/alerts
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/code-scanning/alerts": {  # ent=alert;orig=dependabot-alert-with-repository;cmp/resolve=code_scanning_alert_item;path=t/;path-over-wrapper=code-scanning-alert-items
-      op: list: method: *GET  # array
-    }
-  }
-
   entity: annotation: {
     path: "/repos/{owner}/{repo}/check-runs/{check_run_id}/annotations": {  # ent=annotation;orig=check-annotation;cmp/resolve=check_annotation;path=t/p/t/;path-over-wrapper=check-annotation;has-cmp=check-annotation
       op: list: method: *GET  # array
@@ -135,7 +139,7 @@ guide: {
 
   entity: api_overview: {
     path: "/meta": {  # ent=api_overview;orig=api-overview;cmp/resolve=api_overview;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array-prop:actions;array-prop:actions_macos;array-prop:api;array-prop:codespaces;array-prop:copilot;array-prop:dependabot;array-prop:git;array-prop:github_enterprise_importer;array-prop:hooks;array-prop:importer;array-prop:packages;array-prop:pages;array-prop:ssh_keys;array-prop:web
+      op: load: method: *GET  # array-prop:actions;array-prop:actions_macos;array-prop:api;array-prop:codespaces;array-prop:copilot;array-prop:dependabot;array-prop:git;array-prop:github_enterprise_importer;array-prop:hooks;array-prop:importer;array-prop:packages;array-prop:pages;array-prop:ssh_keys;array-prop:web;one-record
     }
   }
 
@@ -148,8 +152,8 @@ guide: {
   }
 
   entity: application: {
-    path: "/applications/{client_id}/grant": {  # ent=application;orig=apps;tag=app;cmp/resolve=app;path=t/p/t/;noun-before-verb=applications;path-over-tag;has-cmp=apps
-      action: "grant": {}  # ent;application;ent-param-2nd-last;grant;DELETE
+    path: "/applications/{client_id}/grant": {  # ent=application;orig=apps;tag=app;cmp/resolve=app;path=t/p/t/;noun-before-verb=applications;verb-noun=application
+      action: "grant": {}  # ent;application;verb-on-parent;grant;DELETE
       rename: param: "client_id": *"id"  # id-parent-ent
       op: remove: method: *DELETE  # not-load
     }
@@ -199,6 +203,13 @@ guide: {
       rename: param: "assignee": *"id"  # end-id;GET;parent=true/assignee
       op: load: method: *GET  # end-param
     }
+    path: "/repos/{owner}/{repo}/issues/{issue_number}/assignees": {  # ent=assignee;orig=simple-user;cmp/resolve=issue;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=issue;own-collection=assignee;path-methods=assignee/GET
+      # Switched off by the heuristic (own-collection). Set `active: true` on it in guide.aontu to send it as an action.
+      action: "assignee": active: *false  # ent;issue;ent-param-2nd-last;assignees;POST
+      rename: param: "issue_number": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
     path: "/repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}": {  # ent=assignee;orig=simple-user;tag=issue;cmp/resolve=issue;path=t/p/;path-over-tag
       rename: param: "assignee": *"id"  # end-id;GET;parent=true/assignee
       rename: param: "issue_number": *"issue_id"  # not-primary
@@ -210,22 +221,6 @@ guide: {
     path: "/assignments/{assignment_id}": {  # ent=assignment;orig=classroom-assignment;cmp/resolve=classroom_assignment;path=t/p/;path-over-wrapper=classroom-assignment
       rename: param: "assignment_id": *"id"  # end-id;GET;parent=true/assignment
       op: load: method: *GET  # end-param
-    }
-    path: "/classrooms/{classroom_id}/assignments": {  # ent=assignment;orig=classroom-assignment;cmp/resolve=simple_classroom_assignment;path=t/p/t/;path-over-wrapper=simple-classroom-assignment;has-cmp=simple-classroom-assignment
-      op: list: method: *GET  # array
-    }
-  }
-
-  entity: attempt: {
-    path: "/app/hook/deliveries/{delivery_id}/attempts": {  # ent=attempt;orig=apps;tag=app;cmp/resolve=app;path=t/p/t/;path-over-tag;has-cmp=apps
-      op: create: method: *POST  # not-load
-    }
-    path: "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {  # ent=attempt;orig=apps;tag=org;cmp/resolve=org;path=t/p/t/;path-over-tag;has-cmp=orgs
-      rename: param: "org": *"org_id"  # parent:org
-      op: create: method: *POST  # not-load
-    }
-    path: "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {  # ent=attempt;orig=apps;tag=repo;cmp/resolve=repo;path=t/p/t/;path-over-tag;has-cmp=repos
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -291,6 +286,13 @@ guide: {
     }
   }
 
+  entity: autofix_commit: {
+    path: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits": {  # ent=autofix_commit;orig=code-scanning-autofix-commits-response;cmp/resolve=code_scanning_autofix_commit;path=t/;path-over-wrapper=code-scanning-autofix-commits-response;namespace-collection=autofix_commit
+      rename: param: "alert_number": *"alert_id"  # not-primary
+      op: create: method: *POST  # not-load
+    }
+  }
+
   entity: autolink: {
     path: "/repos/{owner}/{repo}/autolinks": {  # ent=autolink;cmp/resolve=autolink;path=p/t/;path-primary
       op: create: method: *POST  # not-load
@@ -311,16 +313,13 @@ guide: {
     }
   }
 
-  entity: base_gist: {
-    path: "/gists/public": {  # ent=base_gist;orig=base-gist;cmp/resolve=base_gist;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array
+  entity: billing_package: {
+    path: "/orgs/{org}/settings/billing/packages": {  # ent=billing_package;orig=package;cmp/resolve=packages_billing_usage;path=t/;path-primary;namespace-collection=billing_package
+      rename: param: "org": *"org_id"  # parent:org
+      op: load: method: *GET  # not-list
     }
-    path: "/gists/starred": {  # ent=base_gist;orig=base-gist;cmp/resolve=base_gist;path=t/;cmp-primary;cmp-infreq
-      action: "starred": {}  # ent;base_gist;shared-selector;/gists/public
-      op: list: method: *GET  # array
-    }
-    path: "/gists/{gist_id}/forks": {  # ent=base_gist;orig=base-gist;cmp/resolve=base_gist;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=base-gist
-      op: create: method: *POST  # not-load
+    path: "/users/{username}/settings/billing/packages": {  # ent=billing_package;orig=package;cmp/resolve=packages_billing_usage;path=t/;path-primary;namespace-collection=billing_package
+      op: load: method: *GET  # not-list
     }
   }
 
@@ -381,16 +380,13 @@ guide: {
   }
 
   entity: branch_protection: {
-    path: "/repos/{owner}/{repo}/branches/{branch}/protection": {  # ent=branch_protection;orig=branch-protection;tag=repo;cmp/resolve=repo;same-path-tag=branch_protection/GET
+    path: "/repos/{owner}/{repo}/branches/{branch}/protection": {  # ent=branch_protection;orig=branch-protection;tag=repo;cmp/resolve=repo;same-path-tag=branch_protection/GET;path-methods=branch_protection/GET
+      # Switched off by the heuristic (same-path). Set `active: true` on it in guide.aontu to send it as an action.
+      action: "protection": active: *false  # ent;branch;ent-param-2nd-last;protection;PUT
       rename: param: "branch": *"branch_id"  # parent-resource:branch
       op: load: method: *GET  # not-list
       op: remove: method: *DELETE  # not-load
-    }
-  }
-
-  entity: build: {
-    path: "/repos/{owner}/{repo}/pages/builds": {  # ent=build;orig=page-build-status;cmp/resolve=page_build_status;path=t/;path-over-wrapper=page-build-status
-      op: create: method: *POST  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -431,7 +427,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
     }
-    path: "/repos/{owner}/{repo}/check-runs/{check_run_id}/rerequest": {  # ent=check_run;orig=check-run;tag=check;cmp/resolve=check;path=t/p/t/;verb-on-parent=check_run
+    path: "/repos/{owner}/{repo}/check-runs/{check_run_id}/rerequest": {  # ent=check_run;orig=check-run;tag=check;cmp/resolve=check;command-of-item=check_run
       action: "rerequest": {}  # ent;check_run;verb-on-parent;rerequest;POST
       rename: param: "check_run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
@@ -455,7 +451,7 @@ guide: {
       rename: param: "check_suite_id": *"id"  # id-parent-ent
       op: load: method: *GET  # view
     }
-    path: "/repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest": {  # ent=check_suite;orig=check-suite;tag=check;cmp/resolve=check;path=t/p/t/;verb-on-parent=check_suite
+    path: "/repos/{owner}/{repo}/check-suites/{check_suite_id}/rerequest": {  # ent=check_suite;orig=check-suite;tag=check;cmp/resolve=check;command-of-item=check_suite
       action: "rerequest": {}  # ent;check_suite;verb-on-parent;rerequest;POST
       rename: param: "check_suite_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
@@ -472,6 +468,12 @@ guide: {
     }
   }
 
+  entity: classroom_assignment: {
+    path: "/classrooms/{classroom_id}/assignments": {  # ent=classroom_assignment;orig=classroom-assignment;cmp/resolve=simple_classroom_assignment;path=t/p/t/;path-over-wrapper=simple-classroom-assignment;has-cmp=simple-classroom-assignment;namespace-collection=classroom_assignment
+      op: list: method: *GET  # array
+    }
+  }
+
   entity: clone: {
     path: "/repos/{owner}/{repo}/traffic/clones": {  # ent=clone;orig=clone-traffic;cmp/resolve=clone_traffic;path=t/;path-primary;resplit-from-cmp=clone
       op: list: method: *GET  # array-prop:clones
@@ -480,7 +482,14 @@ guide: {
   }
 
   entity: code_scanning_alert: {
-    path: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}": {  # ent=code_scanning_alert;orig=code-scanning-alert;cmp/resolve=code_scanning_alert;path=t/p/;cmp-primary;cmp-infreq
+    path: "/orgs/{org}/code-scanning/alerts": {  # ent=code_scanning_alert;orig=dependabot-alert-with-repository;cmp/resolve=code_scanning_organization_alert_item;path=t/;path-over-wrapper=code-scanning-organization-alert-items;namespace-collection=code_scanning_alert
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/code-scanning/alerts": {  # ent=code_scanning_alert;orig=dependabot-alert-with-repository;cmp/resolve=code_scanning_alert_item;path=t/;path-over-wrapper=code-scanning-alert-items;namespace-collection=code_scanning_alert
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}": {  # ent=code_scanning_alert;orig=dependabot-alert-with-repository;cmp/resolve=code_scanning_alert;path=t/p/;cmp-primary;cmp-infreq;path-methods=alert/GET;namespace-collection=code_scanning_alert
       rename: param: "alert_number": *"id"  # end-id;GET;parent=true/alert
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
@@ -530,7 +539,7 @@ guide: {
       op: patch: method: *PATCH  # not-load
       op: remove: method: *DELETE  # not-load
     }
-    path: "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/attach": {  # ent=code_security_configuration;orig=code-security-configuration;tag=code_security;cmp/resolve=code_security;path=t/p/t/;noun-before-verb=configurations;verb-on-parent=code_security_configuration
+    path: "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/attach": {  # ent=code_security_configuration;orig=code-security-configuration;tag=code_security;cmp/resolve=code_security;path=t/p/t/;noun-before-verb=configurations;verb-noun=code_security_configuration
       action: "attach": {}  # ent;code_security_configuration;verb-on-parent;attach;POST
       rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
       op: create: method: *POST  # not-load
@@ -554,7 +563,7 @@ guide: {
       op: patch: method: *PATCH  # not-load
       op: remove: method: *DELETE  # not-load
     }
-    path: "/orgs/{org}/code-security/configurations/{configuration_id}/attach": {  # ent=code_security_configuration;orig=code-security-configuration;tag=code_security;cmp/resolve=code_security;path=t/p/t/;noun-before-verb=configurations;verb-on-parent=code_security_configuration
+    path: "/orgs/{org}/code-security/configurations/{configuration_id}/attach": {  # ent=code_security_configuration;orig=code-security-configuration;tag=code_security;cmp/resolve=code_security;path=t/p/t/;noun-before-verb=configurations;verb-noun=code_security_configuration
       action: "attach": {}  # ent;code_security_configuration;verb-on-parent;attach;POST
       rename: param: "org": *"org_id"  # parent:org
       op: create: method: *POST  # not-load
@@ -654,7 +663,7 @@ guide: {
       op: list: transform: res: *("`body.machines`")|top
       op: list: transform: page: total: *("`body.total_count`")|top
     }
-    path: "/user/codespaces/{codespace_name}/publish": {  # ent=codespace;orig=codespaces;tag/path=codespace;cmp/resolve=codespace;path=t/p/t/;noun-before-verb=codespaces;verb-on-parent=codespace
+    path: "/user/codespaces/{codespace_name}/publish": {  # ent=codespace;orig=codespaces;tag/path=codespace;cmp/resolve=codespace;path=t/p/t/;noun-before-verb=codespaces;verb-noun=codespace
       action: "publish": {}  # ent;codespace;verb-on-parent;publish;POST
       op: create: method: *POST  # not-load
     }
@@ -668,30 +677,41 @@ guide: {
     }
   }
 
-  entity: collaborator: {
-    path: "/projects/{project_id}/collaborators": {  # ent=collaborator;orig=simple-user;cmp/resolve=simple_user;path=t/p/t/;path-over-cmp;has-cmp=simple-user
-      op: list: method: *GET  # array
+  entity: codespace_secret: {
+    path: "/orgs/{org}/codespaces/secrets": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag;namespace-collection=codespace_secret
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
     }
-    path: "/projects/{project_id}/collaborators/{username}": {  # ent=collaborator;orig=simple-user;tag=projects_classic;cmp/resolve=projects_classic;path=t/p/;path-over-tag
-      rename: param: "username": *"id"  # end-id;PUT;parent=true/collaborator
+    path: "/orgs/{org}/codespaces/secrets/{secret_name}": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag;namespace-collection=codespace_secret
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
+      op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/projects/{project_id}/collaborators/{username}/permission": {  # ent=collaborator;orig=simple-user;cmp/resolve=project_collaborator_permission;view-of-item=collaborator
-      action: "permission": {}  # ent;collaborator;verb-on-parent;permission;GET
-      op: load: method: *GET  # view
+    path: "/repos/{owner}/{repo}/codespaces/secrets": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag;namespace-collection=codespace_secret
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
     }
-    path: "/repos/{owner}/{repo}/collaborators": {  # ent=collaborator;orig=simple-user;cmp/resolve=collaborator;path=p/t/;path-primary
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/collaborators/{username}": {  # ent=collaborator;orig=simple-user;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
-      rename: param: "username": *"id"  # end-id;GET;parent=true/collaborator
+    path: "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag;namespace-collection=codespace_secret
+      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
-    path: "/repos/{owner}/{repo}/collaborators/{username}/permission": {  # ent=collaborator;orig=simple-user;cmp/resolve=repository_collaborator_permission;view-of-item=collaborator
-      action: "permission": {}  # ent;collaborator;verb-on-parent;permission;GET
-      op: load: method: *GET  # view
+    path: "/user/codespaces/secrets": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag;namespace-collection=codespace_secret
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+    }
+    path: "/user/codespaces/secrets/{secret_name}": {  # ent=codespace_secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag;namespace-collection=codespace_secret
+      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -705,62 +725,7 @@ guide: {
     }
   }
 
-  entity: comment: {
-    path: "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments": {  # ent=comment;orig=teams;tag/path=team;cmp/resolve=team;path=t/p/t/;path-over-tag;has-cmp=teams
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "team_slug": *"team_id"  # not-primary
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}": {  # ent=comment;orig=teams;tag=team;cmp/resolve=team;path=t/p/;path-over-tag
-      rename: param: "comment_number": *"id"  # end-id;GET;parent=true/comment
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "team_slug": *"team_id"  # not-primary
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/comments": {  # ent=comment;orig=teams;cmp/resolve=commit_comment;path=p/t/;path-over-wrapper=commit-comment
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/comments/{comment_id}": {  # ent=comment;orig=teams;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
-      rename: param: "comment_id": *"id"  # end-id;GET;parent=true/comment
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/pulls/comments": {  # ent=comment;orig=teams;cmp/resolve=pull_request_review_comment;path=t/;path-over-wrapper=pull-request-review-comment
-      action: "pulls": {}  # ent;comment;shared-selector;/repos/{owner}/{repo}/comments
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/pulls/comments/{comment_id}": {  # ent=comment;orig=teams;tag=pull;cmp/resolve=pull;path=t/p/;path-over-tag
-      action: "pulls": {}  # ent;comment;shared-selector;/repos/{owner}/{repo}/comments/{comment_id}
-      rename: param: "comment_id": *"id"  # end-id;GET;parent=true/comment
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments": {  # ent=comment;orig=teams;cmp/resolve=pull_request_review_comment;path=t/p/t/;path-over-wrapper=pull-request-review-comment;has-cmp=pull-request-review-comment
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/teams/{team_id}/discussions/{discussion_number}/comments": {  # ent=comment;orig=teams;tag/path=team;cmp/resolve=team;path=t/p/t/;path-over-tag;has-cmp=teams
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}": {  # ent=comment;orig=teams;tag=team;cmp/resolve=team;path=t/p/;path-over-tag
-      rename: param: "comment_number": *"id"  # end-id;GET;parent=true/comment
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-  }
-
   entity: commit: {
-    path: "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits": {  # ent=commit;orig=code-scanning-autofix-commits-response;cmp/resolve=code_scanning_autofix_commit;path=t/;path-over-wrapper=code-scanning-autofix-commits-response
-      rename: param: "alert_number": *"alert_id"  # not-primary
-      op: create: method: *POST  # not-load
-    }
     path: "/repos/{owner}/{repo}/commits": {  # ent=commit;orig=code-scanning-autofix-commits-response;cmp/resolve=commit;path=p/t/;path-primary
       op: list: method: *GET  # array
     }
@@ -809,17 +774,56 @@ guide: {
     }
   }
 
+  entity: commit_pull: {
+    path: "/repos/{owner}/{repo}/commits/{commit_sha}/pulls": {  # ent=commit_pull;orig=pull-request-simple;cmp/resolve=pull_request_simple;path=t/p/t/;path-primary;has-cmp=pull-request-simple;resplit-from-cmp=pull;namespace-collection=commit_pull
+      op: list: method: *GET  # array
+    }
+  }
+
   entity: config: {
     path: "/app/hook/config": {  # ent=config;orig=webhook-config;cmp/resolve=webhook_config;path=t/;path-over-wrapper=webhook-config
       op: load: method: *GET  # not-list
       op: patch: method: *PATCH  # not-load
     }
+    path: "/orgs/{org}/hooks/{hook_id}/config": {  # ent=config;orig=webhook-config;cmp/resolve=webhook_config;singleton=config
+      rename: param: "org": *"org_id"  # parent:org
+      op: load: method: *GET
+      op: patch: method: *PATCH  # not-load
+    }
+    path: "/repos/{owner}/{repo}/hooks/{hook_id}/config": {  # ent=config;orig=webhook-config;cmp/resolve=webhook_config;singleton=config
+      op: load: method: *GET
+      op: patch: method: *PATCH  # not-load
+    }
+  }
+
+  entity: configuration_default: {
+    path: "/enterprises/{enterprise}/code-security/configurations/defaults": {  # ent=configuration_default;orig=code-security-default-configurations;cmp/resolve=code_security_default_configuration;path=t/;path-over-wrapper=code-security-default-configurations;namespace-collection=configuration_default
+      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/code-security/configurations/defaults": {  # ent=configuration_default;orig=code-security-default-configurations;cmp/resolve=code_security_default_configuration;path=t/;path-over-wrapper=code-security-default-configurations;namespace-collection=configuration_default
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: configuration_repository: {
+    path: "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories": {  # ent=configuration_repository;orig=code-security-configuration-repositories;cmp/resolve=code_security_configuration_repository;path=t/p/t/;path-over-wrapper=code-security-configuration-repositories;has-cmp=code-security-configuration-repositories;namespace-collection=configuration_repository
+      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/code-security/configurations/{configuration_id}/repositories": {  # ent=configuration_repository;orig=code-security-configuration-repositories;cmp/resolve=code_security_configuration_repository;path=t/p/t/;path-over-wrapper=code-security-configuration-repositories;has-cmp=code-security-configuration-repositories;namespace-collection=configuration_repository
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+    }
   }
 
   entity: content: {
-    path: "/repos/{owner}/{repo}/contents/{path}": {  # ent=content;orig=repos;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
+    path: "/repos/{owner}/{repo}/contents/{path}": {  # ent=content;orig=repos;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag;path-methods=content/GET
       rename: param: "path": *"id"  # end-id;GET;parent=true/content
       op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -832,18 +836,8 @@ guide: {
     }
   }
 
-  entity: content_traffic: {
-    path: "/repos/{owner}/{repo}/traffic/popular/paths": {  # ent=content_traffic;orig=content-traffic;cmp/resolve=content_traffic;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array
-    }
-  }
-
   entity: contributor: {
     path: "/repos/{owner}/{repo}/contributors": {  # ent=contributor;cmp/resolve=contributor;path=p/t/;path-primary
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/stats/contributors": {  # ent=contributor;cmp/resolve=contributor_activity;path=t/;path-primary;resplit-from-cmp=contributor
-      action: "stats": {}  # ent;contributor;shared-selector;/repos/{owner}/{repo}/contributors
       op: list: method: *GET  # array
     }
   }
@@ -881,23 +875,9 @@ guide: {
   }
 
   entity: credential: {
-    path: "/credentials/revoke": {  # ent=credential;orig=credentials;tag=credential;cmp/resolve=credential;path=t/;noun-before-verb=credentials;path-primary
+    path: "/credentials/revoke": {  # ent=credential;orig=credentials;tag=credential;cmp/resolve=credential;path=t/;noun-before-verb=credentials;verb-noun=credential
       action: "revoke": {}  # ent;credential;no-param;revoke;POST
       op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: custom_property: {
-    path: "/orgs/{org}/properties/schema": {  # ent=custom_property;orig=custom-property;cmp/resolve=custom_property;path=t/;cmp-primary;cmp-infreq
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
-      op: patch: method: *PATCH  # not-load
-    }
-    path: "/orgs/{org}/properties/schema/{custom_property_name}": {  # ent=custom_property;orig=custom-property;tag=org;cmp/resolve=org;same-path-tag=custom_property/GET
-      rename: param: "org": *"org_id"  # parent:org
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
     }
   }
 
@@ -913,17 +893,9 @@ guide: {
   }
 
   entity: default: {
-    path: "/enterprises/{enterprise}/code-security/configurations/defaults": {  # ent=default;orig=code-security-default-configurations;cmp/resolve=code_security_default_configuration;path=t/;path-over-wrapper=code-security-default-configurations
-      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
-      op: list: method: *GET  # array
-    }
     path: "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults": {  # ent=default;orig=code-security-default-configurations;tag=code_security;cmp/resolve=code_security;path=t/p/t/;path-over-tag;has-cmp=code-security
       rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
       op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/code-security/configurations/defaults": {  # ent=default;orig=code-security-default-configurations;cmp/resolve=code_security_default_configuration;path=t/;path-over-wrapper=code-security-default-configurations
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
     }
     path: "/orgs/{org}/code-security/configurations/{configuration_id}/defaults": {  # ent=default;orig=code-security-default-configurations;tag=code_security;cmp/resolve=code_security;path=t/p/t/;path-over-tag;has-cmp=code-security
       rename: param: "org": *"org_id"  # parent:org
@@ -932,6 +904,14 @@ guide: {
   }
 
   entity: dependabot_alert: {
+    path: "/enterprises/{enterprise}/dependabot/alerts": {  # ent=dependabot_alert;orig=dependabot-alert;cmp/resolve=dependabot_alert_with_repository;path=t/;path-over-wrapper=dependabot-alert-with-repository;namespace-collection=dependabot_alert
+      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/dependabot/alerts": {  # ent=dependabot_alert;orig=dependabot-alert;cmp/resolve=dependabot_alert_with_repository;path=t/;path-over-wrapper=dependabot-alert-with-repository;namespace-collection=dependabot_alert
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+    }
     path: "/repos/{owner}/{repo}/dependabot/alerts": {  # ent=dependabot_alert;orig=dependabot-alert;cmp/resolve=dependabot_alert;path=t/;cmp-primary;cmp-infreq
       op: list: method: *GET  # array
     }
@@ -953,7 +933,25 @@ guide: {
   }
 
   entity: dependabot_secret: {
-    path: "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}": {  # ent=dependabot_secret;orig=dependabot-secret;tag=dependabot;cmp/resolve=dependabot;same-path-tag=dependabot_secret/GET
+    path: "/orgs/{org}/dependabot/secrets": {  # ent=dependabot_secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/;path-over-tag;namespace-collection=dependabot_secret
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+    }
+    path: "/orgs/{org}/dependabot/secrets/{secret_name}": {  # ent=dependabot_secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/p/;path-over-tag;namespace-collection=dependabot_secret
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/repos/{owner}/{repo}/dependabot/secrets": {  # ent=dependabot_secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/;path-over-tag;namespace-collection=dependabot_secret
+      op: list: method: *GET  # array-prop:secrets
+      op: list: transform: res: *("`body.secrets`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+    }
+    path: "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}": {  # ent=dependabot_secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;same-path-tag=dependabot_secret/GET;path-methods=secret/GET;namespace-collection=dependabot_secret
       rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
@@ -975,9 +973,6 @@ guide: {
   }
 
   entity: deployment: {
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": {  # ent=deployment;cmp/resolve=deployment;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=deployment
-      op: create: method: *POST  # not-load
-    }
     path: "/repos/{owner}/{repo}/deployments": {  # ent=deployment;cmp/resolve=deployment;path=p/t/;path-primary
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
@@ -986,20 +981,6 @@ guide: {
       rename: param: "deployment_id": *"id"  # end-id;GET;parent=true/deployment
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/pages/deployments": {  # ent=deployment;wrapper=page_deployment>deployment;cmp/resolve=deployment;path=t/;path-primary
-      action: "pages": {}  # ent;deployment;shared-selector;/repos/{owner}/{repo}/deployments
-      op: create: method: *POST  # not-load
-    }
-    path: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}": {  # ent=deployment;cmp/resolve=pages_deployment_status;path=t/p/;path-over-wrapper=pages-deployment-status
-      action: "pages": {}  # ent;deployment;shared-selector;/repos/{owner}/{repo}/deployments/{deployment_id}
-      rename: param: "pages_deployment_id": *"id"  # end-id;GET;parent=true/deployment
-      op: load: method: *GET  # end-param
-    }
-    path: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel": {  # ent=deployment;tag=repo;cmp/resolve=repo;path=t/p/t/;noun-before-verb=deployments;verb-on-parent=deployment
-      action: "cancel": {}  # ent;deployment;verb-on-parent;cancel;POST
-      rename: param: "pages_deployment_id": *"id"  # id-parent-ent
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -1068,6 +1049,33 @@ guide: {
     }
     path: "/teams/{team_id}/discussions/{discussion_number}": {  # ent=discussion;orig=teams;tag=team;cmp/resolve=team;path=t/p/;path-over-tag
       rename: param: "discussion_number": *"id"  # end-id;GET;parent=true/discussion
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: discussion_comment: {
+    path: "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments": {  # ent=discussion_comment;orig=teams;tag/path=team;cmp/resolve=team;path=t/p/t/;path-over-tag;has-cmp=teams;namespace-collection=discussion_comment
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "team_slug": *"team_id"  # not-primary
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}": {  # ent=discussion_comment;orig=teams;tag=team;cmp/resolve=team;path=t/p/;path-over-tag;namespace-collection=discussion_comment
+      rename: param: "comment_number": *"id"  # end-id;GET;parent=true/comment
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "team_slug": *"team_id"  # not-primary
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/teams/{team_id}/discussions/{discussion_number}/comments": {  # ent=discussion_comment;orig=teams;tag/path=team;cmp/resolve=team;path=t/p/t/;path-over-tag;has-cmp=teams;namespace-collection=discussion_comment
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}": {  # ent=discussion_comment;orig=teams;tag=team;cmp/resolve=team;path=t/p/;path-over-tag;namespace-collection=discussion_comment
+      rename: param: "comment_number": *"id"  # end-id;GET;parent=true/comment
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
       op: remove: method: *DELETE  # not-load
@@ -1179,14 +1187,7 @@ guide: {
 
   entity: feed: {
     path: "/feeds": {  # ent=feed;cmp/resolve=feed;path=t/;path-primary
-      op: list: method: *GET  # array-prop:current_user_organization_urls
-    }
-  }
-
-  entity: file_commit: {
-    path: "/repos/{owner}/{repo}/contents/{path}": {  # ent=file_commit;orig=file-commit;cmp/resolve=file_commit;path=t/p/;cmp-primary;cmp-infreq
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
+      op: load: method: *GET  # array-prop:current_user_organization_urls;one-record
     }
   }
 
@@ -1203,6 +1204,9 @@ guide: {
     path: "/users/{username}/following": {  # ent=following;orig=simple-user;cmp/resolve=simple_user;path=t/p/t/;path-over-cmp;has-cmp=simple-user
       op: list: method: *GET  # array
     }
+    path: "/users/{username}/following/{target_user}": {  # ent=following;orig=simple-user;tag=user;cmp/resolve=user;path=t/p/;cmp-primary;cmp-infreq;path-methods=following/GET
+      op: load: method: *GET  # end-param
+    }
   }
 
   entity: fork_pr_workflows_private_repo: {
@@ -1218,10 +1222,6 @@ guide: {
   }
 
   entity: full_repository: {
-    path: "/orgs/{org}/repos": {  # ent=full_repository;orig=full-repository;cmp/resolve=full_repository;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=full-repository
-      rename: param: "org": *"org_id"  # parent:org
-      op: create: method: *POST  # not-load
-    }
     path: "/repos/{owner}/{repo}": {  # ent=full_repository;orig=full-repository;tag=repo;cmp/resolve=repo;path=t/p/p;cmp-record=full-repository
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
@@ -1246,7 +1246,7 @@ guide: {
       op: load: method: *GET  # view
       op: load: transform: res: *("`body.sbom`")|top
     }
-    path: "/repos/{owner}/{repo}/import": {  # ent=full_repository;orig=full-repository;tag=migration;cmp/resolve=migration;same-path-tag=full_repository/GET
+    path: "/repos/{owner}/{repo}/import": {  # ent=full_repository;orig=full-repository;tag=migration;cmp/resolve=migration;path=p/t/;noun-before-verb=repos;verb-noun=full_repository
       action: "import": {}  # ent;full_repository;verb-on-parent;import;GET
       op: list: method: *GET  # array-prop:project_choices
       op: list: transform: res: *("`body.project_choices`")|top
@@ -1288,14 +1288,19 @@ guide: {
       action: "generate": {}  # ent;full_repository;verb-on-parent;generate;POST
       op: create: method: *POST  # not-load
     }
-    path: "/user/repos": {  # ent=full_repository;orig=full-repository;cmp/resolve=full_repository;path=t/;cmp-primary;cmp-infreq
-      op: create: method: *POST  # not-load
-    }
   }
 
   entity: gist: {
     path: "/gists": {  # ent=gist;orig=base-gist;cmp/resolve=gist_simple;path=t/;path-primary;resplit-from-cmp=gist
       op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/gists/public": {  # ent=gist;orig=base-gist;cmp/resolve=base_gist;path=t/;cmp-primary;cmp-infreq;shown=gist
+      action: "public": {}  # ent;gist;no-param;public;GET
+      op: list: method: *GET  # array
+    }
+    path: "/gists/starred": {  # ent=gist;orig=base-gist;cmp/resolve=base_gist;path=t/;cmp-primary;cmp-infreq;shown=gist
+      action: "starred": {}  # ent;gist;no-param;starred;GET
       op: list: method: *GET  # array
     }
     path: "/gists/{gist_id}": {  # ent=gist;orig=base-gist;tag=gist;cmp/resolve=gist;path=t/p/;path-primary
@@ -1313,9 +1318,6 @@ guide: {
     }
     path: "/gists/{gist_id}/{sha}": {  # ent=gist;orig=base-gist;cmp/resolve=gist_simple;path=t/p/p;path-primary;resplit-from-cmp=gist
       op: load: method: *GET  # end-param
-    }
-    path: "/users/{username}/gists": {  # ent=gist;orig=base-gist;cmp/resolve=base_gist;path=t/p/t/;path-over-wrapper=base-gist;has-cmp=base-gist
-      op: list: method: *GET  # array
     }
   }
 
@@ -1339,9 +1341,12 @@ guide: {
   }
 
   entity: gist_simple: {
-    path: "/gists/{gist_id}/forks": {  # ent=gist_simple;orig=gist-simple;cmp/resolve=gist_simple;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=gist-simple
+    path: "/gists/{gist_id}/forks": {  # ent=gist_simple;orig=gist-simple;cmp/resolve=gist_simple;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=gist-simple;path-methods=gist_simple/GET
+      # Switched off by the heuristic (same-path). Set `active: true` on it in guide.aontu to send it as an action.
+      action: "fork": active: *false  # ent;gist;ent-param-2nd-last;forks;POST
       action: "forks": {}  # ent;gist_simple;action-not-parent;gist_id;GET
       rename: param: "gist_id": *"id"  # action-parent:gist_simple
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
   }
@@ -1468,6 +1473,10 @@ guide: {
       rename: param: "delivery_id": *"id"  # end-id;GET;parent=true/delivery
       op: load: method: *GET  # end-param
     }
+    path: "/app/hook/deliveries/{delivery_id}/attempts": {  # ent=hook_delivery;orig=hook-delivery-item;tag=app;cmp/resolve=app;command-of-item=hook_delivery
+      action: "attempts": {}  # ent;hook_delivery;verb-on-parent;attempts;POST
+      op: create: method: *POST  # not-load
+    }
     path: "/orgs/{org}/hooks/{hook_id}/deliveries": {  # ent=hook_delivery;orig=hook-delivery-item;cmp/resolve=hook_delivery_item;path=t/p/t/;cmp-record=hook-delivery;collection-action=delivery;has-cmp=hook-delivery
       action: "delivery": {}  # ent;hook_delivery;collection;delivery;GET
       rename: param: "org": *"org_id"  # parent:org
@@ -1479,6 +1488,11 @@ guide: {
       rename: param: "org": *"org_id"  # parent:org
       op: load: method: *GET  # end-param
     }
+    path: "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {  # ent=hook_delivery;orig=hook-delivery-item;tag=org;cmp/resolve=org;command-of-item=hook_delivery
+      action: "attempts": {}  # ent;hook_delivery;verb-on-parent;attempts;POST
+      rename: param: "org": *"org_id"  # parent:org
+      op: create: method: *POST  # not-load
+    }
     path: "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries": {  # ent=hook_delivery;orig=hook-delivery-item;cmp/resolve=hook_delivery_item;path=t/p/t/;cmp-record=hook-delivery;collection-action=delivery;has-cmp=hook-delivery
       action: "delivery": {}  # ent;hook_delivery;collection;delivery;GET
       op: list: method: *GET  # array
@@ -1487,6 +1501,10 @@ guide: {
       action: "delivery": {}  # ent;hook_delivery;collection;delivery;GET
       rename: param: "delivery_id": *"id"  # end-id;GET;parent=true/delivery
       op: load: method: *GET  # end-param
+    }
+    path: "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {  # ent=hook_delivery;orig=hook-delivery-item;tag=repo;cmp/resolve=repo;command-of-item=hook_delivery
+      action: "attempts": {}  # ent;hook_delivery;verb-on-parent;attempts;POST
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -1598,27 +1616,6 @@ guide: {
     }
   }
 
-  entity: invitation: {
-    path: "/orgs/{org}/invitations": {  # ent=invitation;orig=organization-invitation;cmp/resolve=organization_invitation;path=t/p/t/;path-over-wrapper=organization-invitation;has-cmp=organization-invitation
-      rename: param: "org": *"org_id"  # parent:org
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/invitations/{invitation_id}": {  # ent=invitation;orig=organization-invitation;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      rename: param: "invitation_id": *"id"  # end-id;DELETE;parent=true/invitation
-      rename: param: "org": *"org_id"  # parent:org
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/invitations": {  # ent=invitation;orig=organization-invitation;cmp/resolve=repository_invitation;path=p/t/;path-over-wrapper=repository-invitation
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/invitations/{invitation_id}": {  # ent=invitation;orig=organization-invitation;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
-      rename: param: "invitation_id": *"id"  # end-id;PATCH;parent=true/invitation
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-  }
-
   entity: issue: {
     path: "/issues": {  # ent=issue;cmp/resolve=issue;path=t/;path-primary
       op: list: method: *GET  # array
@@ -1635,12 +1632,6 @@ guide: {
       rename: param: "issue_number": *"id"  # end-id;GET;parent=true/issue
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
-    }
-    path: "/repos/{owner}/{repo}/issues/{issue_number}/assignees": {  # ent=issue;cmp/resolve=issue;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=issue
-      action: "assignee": {}  # ent;issue;ent-param-2nd-last;assignees;POST
-      rename: param: "issue_number": *"id"  # id-parent-ent
-      op: create: method: *POST  # not-load
-      op: remove: method: *DELETE  # not-load
     }
     path: "/repos/{owner}/{repo}/issues/{issue_number}/comments": {  # ent=issue;tag/path=issue;cmp/resolve=issue;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=issues
       action: "comment": {}  # ent;issue;ent-param-2nd-last;comments;GET
@@ -1668,7 +1659,7 @@ guide: {
       rename: param: "issue_number": *"id"  # id-parent-ent
       op: list: method: *GET  # array
     }
-    path: "/repos/{owner}/{repo}/issues/{issue_number}/lock": {  # ent=issue;tag=issue;cmp/resolve=issue;path=t/p/t/;noun-before-verb=issues;verb-on-parent=issue
+    path: "/repos/{owner}/{repo}/issues/{issue_number}/lock": {  # ent=issue;tag=issue;cmp/resolve=issue;path=t/p/t/;noun-before-verb=issues;verb-noun=issue
       action: "lock": {}  # ent;issue;verb-on-parent;lock;PUT
       rename: param: "issue_number": *"id"  # id-parent-ent
       op: remove: method: *DELETE  # not-load
@@ -1772,7 +1763,7 @@ guide: {
       rename: param: "job_id": *"id"  # end-id;GET;parent=true/job
       op: load: method: *GET  # end-param
     }
-    path: "/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun": {  # ent=job;tag=action;cmp/resolve=action;path=t/p/t/;verb-on-parent=job
+    path: "/repos/{owner}/{repo}/actions/jobs/{job_id}/rerun": {  # ent=job;tag=action;cmp/resolve=action;command-of-item=job
       action: "rerun": {}  # ent;job;verb-on-parent;rerun;POST
       rename: param: "job_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
@@ -1789,57 +1780,7 @@ guide: {
     }
   }
 
-  entity: key: {
-    path: "/repos/{owner}/{repo}/keys": {  # ent=key;orig=deploy-key;cmp/resolve=deploy_key;path=p/t/;path-over-wrapper=deploy-key
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/repos/{owner}/{repo}/keys/{key_id}": {  # ent=key;orig=deploy-key;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
-      rename: param: "key_id": *"id"  # end-id;GET;parent=true/key
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/user/keys": {  # ent=key;orig=deploy-key;cmp/resolve=key;path=t/;path-primary
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/user/keys/{key_id}": {  # ent=key;orig=deploy-key;tag=user;cmp/resolve=user;path=t/p/;path-over-tag
-      rename: param: "key_id": *"id"  # end-id;GET;parent=true/key
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/users/{username}/keys": {  # ent=key;orig=deploy-key;cmp/resolve=key_simple;path=t/p/t/;path-primary;has-cmp=key-simple;resplit-from-cmp=key
-      op: list: method: *GET  # array
-    }
-  }
-
   entity: label: {
-    path: "/orgs/{org}/actions/runners/{runner_id}/labels": {  # ent=label;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions
-      rename: param: "org": *"org_id"  # parent:org
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:labels
-      op: list: transform: res: *("`body.labels`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/actions/runners/{runner_id}/labels/{name}": {  # ent=label;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag
-      rename: param: "name": *"id"  # end-id;DELETE;parent=true/label
-      rename: param: "org": *"org_id"  # parent:org
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels": {  # ent=label;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:labels
-      op: list: transform: res: *("`body.labels`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}": {  # ent=label;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag
-      rename: param: "name": *"id"  # end-id;DELETE;parent=true/label
-      op: remove: method: *DELETE  # not-load
-    }
     path: "/repos/{owner}/{repo}/issues/{issue_number}/labels": {  # ent=label;orig=actions;tag=issue;cmp/resolve=issue;path=t/p/t/;path-over-tag;has-cmp=issues
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
@@ -1994,6 +1935,17 @@ guide: {
     }
   }
 
+  entity: membership_org: {
+    path: "/user/memberships/orgs": {  # ent=membership_org;orig=orgs;cmp/resolve=org_membership;path=t/;path-primary;resplit-from-cmp=org;namespace-collection=membership_org
+      op: list: method: *GET  # array
+    }
+    path: "/user/memberships/orgs/{org}": {  # ent=membership_org;orig=orgs;cmp/resolve=org_membership;path=t/p/;path-primary;resplit-from-cmp=org;namespace-collection=membership_org
+      rename: param: "org": *"id"  # end-id;GET;parent=true/org
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+    }
+  }
+
   entity: metric: {
     path: "/orgs/{org}/copilot/metrics": {  # ent=metric;orig=copilot-usage-metrics-day;cmp/resolve=copilot_usage_metrics_day;path=t/;path-over-wrapper=copilot-usage-metrics-day
       rename: param: "org": *"org_id"  # parent:org
@@ -2017,7 +1969,7 @@ guide: {
       rename: param: "org": *"org_id"  # parent:org
       op: load: method: *GET  # end-param
     }
-    path: "/orgs/{org}/migrations/{migration_id}/archive": {  # ent=migration;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=migrations;verb-on-parent=migration
+    path: "/orgs/{org}/migrations/{migration_id}/archive": {  # ent=migration;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=migrations;verb-noun=migration
       action: "archive": {}  # ent;migration;verb-on-parent;archive;GET
       rename: param: "migration_id": *"id"  # id-parent-ent
       rename: param: "org": *"org_id"  # parent:org
@@ -2038,7 +1990,7 @@ guide: {
       rename: param: "migration_id": *"id"  # end-id;GET;parent=true/migration
       op: load: method: *GET  # end-param
     }
-    path: "/user/migrations/{migration_id}/archive": {  # ent=migration;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=migrations;verb-on-parent=migration
+    path: "/user/migrations/{migration_id}/archive": {  # ent=migration;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=migrations;verb-noun=migration
       action: "archive": {}  # ent;migration;verb-on-parent;archive;GET
       rename: param: "migration_id": *"id"  # id-parent-ent
       op: load: method: *GET  # view
@@ -2065,8 +2017,9 @@ guide: {
   }
 
   entity: minimal_repository: {
-    path: "/orgs/{org}/repos": {  # ent=minimal_repository;orig=minimal-repository;cmp/resolve=minimal_repository;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=minimal-repository
+    path: "/orgs/{org}/repos": {  # ent=minimal_repository;orig=minimal-repository;cmp/resolve=minimal_repository;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=minimal-repository;path-methods=minimal_repository/GET
       rename: param: "org": *"org_id"  # parent:org
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
     path: "/repos/{owner}/{repo}/forks": {  # ent=minimal_repository;orig=minimal-repository;tag=repo;cmp/resolve=repo;same-path-tag=minimal_repository/GET
@@ -2116,8 +2069,8 @@ guide: {
     }
   }
 
-  entity: oidc_custom_sub: {
-    path: "/orgs/{org}/actions/oidc/customization/sub": {  # ent=oidc_custom_sub;orig=oidc-custom-sub;tag=oidc;cmp/resolve=oidc;singleton=oidc_custom_sub
+  entity: oidc_sub: {
+    path: "/orgs/{org}/actions/oidc/customization/sub": {  # ent=oidc_sub;orig=oidc-custom-sub;tag=oidc;cmp/resolve=oidc;singleton=oidc_sub
       rename: param: "org": *"org_id"  # parent:org
       op: load: method: *GET
       op: update: method: *PUT  # not-load
@@ -2148,15 +2101,6 @@ guide: {
     path: "/orgs/{org}/{security_product}/{enablement}": {  # ent=org;orig=orgs;tag=org;cmp/resolve=org;path=t/p/p;path-primary
       op: create: method: *POST  # not-load
     }
-    path: "/user/memberships/orgs": {  # ent=org;orig=orgs;cmp/resolve=org_membership;path=t/;path-primary;resplit-from-cmp=org
-      action: "memberships": {}  # ent;org;shared-selector;/user/orgs
-      op: list: method: *GET  # array
-    }
-    path: "/user/memberships/orgs/{org}": {  # ent=org;orig=orgs;cmp/resolve=org_membership;path=t/p/;path-primary;resplit-from-cmp=org
-      rename: param: "org": *"id"  # end-id;GET;parent=true/org
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-    }
     path: "/user/orgs": {  # ent=org;orig=orgs;cmp/resolve=organization_simple;path=t/;path-primary
       op: list: method: *GET  # array
     }
@@ -2176,6 +2120,19 @@ guide: {
       rename: param: "org": *"org_id"  # parent:org
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: org_invitation: {
+    path: "/orgs/{org}/invitations": {  # ent=org_invitation;orig=organization-invitation;cmp/resolve=organization_invitation;path=t/p/t/;path-over-wrapper=organization-invitation;has-cmp=organization-invitation;namespace-collection=org_invitation
+      rename: param: "org": *"org_id"  # parent:org
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/invitations/{invitation_id}": {  # ent=org_invitation;orig=organization-invitation;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;namespace-collection=org_invitation
+      rename: param: "invitation_id": *"id"  # end-id;DELETE;parent=true/invitation
+      rename: param: "org": *"org_id"  # parent:org
       op: remove: method: *DELETE  # not-load
     }
   }
@@ -2226,10 +2183,21 @@ guide: {
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
+    path: "/orgs/{org}/personal-access-token-requests/{pat_request_id}": {  # ent=organization_programmatic_access_grant;orig=organization-programmatic-access-grant-request;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;path-methods=organization_programmatic_access_grant/GET
+      action: "personal_access_token_requests": {}  # ent;organization_programmatic_access_grant;shared-selector;/orgs/{org}/personal-access-tokens/{pat_id}
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "pat_request_id": *"id"  # end-id;POST;parent=true/personal_access_token_request
+      op: create: method: *POST  # not-load
+    }
     path: "/orgs/{org}/personal-access-tokens": {  # ent=organization_programmatic_access_grant;orig=organization-programmatic-access-grant-request;tag=org;cmp/resolve=org;same-path-tag=organization_programmatic_access_grant/GET
       rename: param: "org": *"org_id"  # parent:org
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/personal-access-tokens/{pat_id}": {  # ent=organization_programmatic_access_grant;orig=organization-programmatic-access-grant-request;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;path-methods=organization_programmatic_access_grant/GET
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "pat_id": *"id"  # end-id;POST;parent=true/personal_access_token
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -2244,6 +2212,36 @@ guide: {
       rename: param: "org": *"org_id"  # parent:org
       rename: param: "role_id": *"id"  # end-id;GET;parent=true/organization_role
       op: load: method: *GET  # end-param
+    }
+  }
+
+  entity: organization_role_team: {
+    path: "/orgs/{org}/organization-roles/teams/{team_slug}": {  # ent=organization_role_team;orig=team;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;namespace-collection=organization_role_team
+      rename: param: "team_slug": *"id"  # end-id;DELETE;parent=true/team
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": {  # ent=organization_role_team;orig=team;tag=org;cmp/resolve=org;path=t/p/p;path-over-tag;namespace-collection=organization_role_team
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/orgs/{org}/organization-roles/{role_id}/teams": {  # ent=organization_role_team;orig=team;cmp/resolve=team_role_assignment;path=t/p/t/;path-primary;has-cmp=team-role-assignment;resplit-from-cmp=team;namespace-collection=organization_role_team
+      rename: param: "role_id": *"organization_role_id"  # parent:organization_role
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: organization_role_user: {
+    path: "/orgs/{org}/organization-roles/users/{username}": {  # ent=organization_role_user;orig=orgs;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;namespace-collection=organization_role_user
+      rename: param: "username": *"id"  # end-id;DELETE;parent=true/user
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/orgs/{org}/organization-roles/users/{username}/{role_id}": {  # ent=organization_role_user;orig=orgs;tag=org;cmp/resolve=org;path=t/p/p;path-over-tag;namespace-collection=organization_role_user
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/orgs/{org}/organization-roles/{role_id}/users": {  # ent=organization_role_user;orig=orgs;cmp/resolve=user_role_assignment;path=t/p/t/;path-primary;has-cmp=user-role-assignment;resplit-from-cmp=user;namespace-collection=organization_role_user
+      rename: param: "role_id": *"organization_role_id"  # parent:organization_role
+      op: list: method: *GET  # array
     }
   }
 
@@ -2271,12 +2269,9 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/orgs/{org}/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;path-primary
-      action: "restore": {}  # ent;package;ent-keys-2nd-last;restore;POST
+    path: "/orgs/{org}/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;verb-noun=package
+      action: "restore": {}  # ent;package;verb-on-parent;restore;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/orgs/{org}/settings/billing/packages": {  # ent=package;cmp/resolve=packages_billing_usage;path=t/;path-primary
-      op: load: method: *GET  # not-list
     }
     path: "/user/docker/conflicts": {  # ent=package;cmp/resolve=package;path=t/;cmp-primary;cmp-infreq
       op: list: method: *GET  # array
@@ -2288,8 +2283,8 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/user/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;path-primary
-      action: "restore": {}  # ent;package;ent-keys-2nd-last;restore;POST
+    path: "/user/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;verb-noun=package
+      action: "restore": {}  # ent;package;verb-on-parent;restore;POST
       op: create: method: *POST  # not-load
     }
     path: "/users/{username}/docker/conflicts": {  # ent=package;cmp/resolve=package;path=t/;cmp-primary;cmp-infreq
@@ -2302,12 +2297,9 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/users/{username}/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;path-primary
-      action: "restore": {}  # ent;package;ent-keys-2nd-last;restore;POST
+    path: "/users/{username}/packages/{package_type}/{package_name}/restore": {  # ent=package;tag=package;cmp/resolve=package;path=p/t/;noun-before-verb=packages;verb-noun=package
+      action: "restore": {}  # ent;package;verb-on-parent;restore;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/users/{username}/settings/billing/packages": {  # ent=package;cmp/resolve=packages_billing_usage;path=t/;path-primary
-      op: load: method: *GET  # not-list
     }
   }
 
@@ -2326,7 +2318,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-on-parent=package_version
+    path: "/orgs/{org}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-noun=package_version
       action: "restore": {}  # ent;package_version;verb-on-parent;restore;POST
       rename: param: "org": *"org_id"  # parent:org
       rename: param: "package_type": *"package_id"  # not-primary
@@ -2345,7 +2337,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-on-parent=package_version
+    path: "/user/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-noun=package_version
       action: "restore": {}  # ent;package_version;verb-on-parent;restore;POST
       rename: param: "package_type": *"package_id"  # not-primary
       rename: param: "package_version_id": *"version_id"  # parent:version
@@ -2363,7 +2355,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-on-parent=package_version
+    path: "/users/{username}/packages/{package_type}/{package_name}/versions/{package_version_id}/restore": {  # ent=package_version;orig=packages;tag=package;cmp/resolve=package;path=t/p/t/;noun-before-verb=versions;verb-noun=package_version
       action: "restore": {}  # ent;package_version;verb-on-parent;restore;POST
       rename: param: "package_type": *"package_id"  # not-primary
       rename: param: "package_version_id": *"version_id"  # parent:version
@@ -2381,7 +2373,8 @@ guide: {
   }
 
   entity: page_build: {
-    path: "/repos/{owner}/{repo}/pages/builds": {  # ent=page_build;orig=page-build;cmp/resolve=page_build;path=t/;cmp-primary;cmp-infreq
+    path: "/repos/{owner}/{repo}/pages/builds": {  # ent=page_build;orig=page-build;cmp/resolve=page_build;path=t/;cmp-primary;cmp-infreq;path-methods=page_build/GET
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
     path: "/repos/{owner}/{repo}/pages/builds/latest": {  # ent=page_build;orig=page-build;cmp/resolve=page_build;path=t/;cmp-primary;cmp-infreq
@@ -2393,9 +2386,24 @@ guide: {
     }
   }
 
+  entity: page_deployment: {
+    path: "/repos/{owner}/{repo}/pages/deployments": {  # ent=page_deployment;orig=deployment;wrapper=page_deployment>deployment;cmp/resolve=deployment;path=t/;path-primary;namespace-collection=page_deployment
+      op: create: method: *POST  # not-load
+    }
+    path: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}": {  # ent=page_deployment;orig=deployment;cmp/resolve=pages_deployment_status;path=t/p/;path-over-wrapper=pages-deployment-status;namespace-collection=page_deployment
+      rename: param: "pages_deployment_id": *"id"  # end-id;GET;parent=true/deployment
+      op: load: method: *GET  # end-param
+    }
+    path: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel": {  # ent=page_deployment;orig=deployment;tag=repo;cmp/resolve=repo;path=t/p/t/;noun-before-verb=deployments;verb-noun=deployment;namespace-collection=page_deployment
+      action: "cancel": {}  # ent;deployment;verb-on-parent;cancel;POST
+      rename: param: "pages_deployment_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+  }
+
   entity: participation: {
     path: "/repos/{owner}/{repo}/stats/participation": {  # ent=participation;orig=participation-stats;cmp/resolve=participation_stat;path=t/;path-primary;resplit-from-cmp=participation
-      op: list: method: *GET  # array-prop:all;array-prop:owner
+      op: load: method: *GET  # array-prop:all;array-prop:owner;one-record
     }
   }
 
@@ -2409,7 +2417,8 @@ guide: {
   }
 
   entity: pending_deployment: {
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": {  # ent=pending_deployment;orig=pending-deployment;cmp/resolve=pending_deployment;path=t/p/t/;path-primary;has-cmp=pending-deployment
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": {  # ent=pending_deployment;orig=pending-deployment;cmp/resolve=pending_deployment;path=t/p/t/;path-primary;has-cmp=pending-deployment;path-methods=pending_deployment/GET
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
   }
@@ -2423,22 +2432,6 @@ guide: {
     path: "/repos/{owner}/{repo}/actions/permissions": {  # ent=permission;orig=actions-organization-permissions;tag=action;cmp/resolve=action;path=t/;path-over-tag
       op: load: method: *GET  # not-list
       op: update: method: *PUT  # not-load
-    }
-  }
-
-  entity: personal_access_token: {
-    path: "/orgs/{org}/personal-access-tokens/{pat_id}": {  # ent=personal_access_token;orig=orgs;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "pat_id": *"id"  # end-id;POST;parent=true/personal_access_token
-      op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: personal_access_token_request: {
-    path: "/orgs/{org}/personal-access-token-requests/{pat_request_id}": {  # ent=personal_access_token_request;orig=orgs;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "pat_request_id": *"id"  # end-id;POST;parent=true/personal_access_token_request
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -2495,6 +2488,21 @@ guide: {
     }
     path: "/users/{username}/projects": {  # ent=project;cmp/resolve=project;path=t/p/t/;path-primary;has-cmp=project
       op: list: method: *GET  # array
+    }
+  }
+
+  entity: project_collaborator: {
+    path: "/projects/{project_id}/collaborators": {  # ent=project_collaborator;orig=simple-user;cmp/resolve=simple_user;path=t/p/t/;path-over-cmp;has-cmp=simple-user;namespace-collection=project_collaborator
+      op: list: method: *GET  # array
+    }
+    path: "/projects/{project_id}/collaborators/{username}": {  # ent=project_collaborator;orig=simple-user;tag=projects_classic;cmp/resolve=projects_classic;path=t/p/;path-over-tag;namespace-collection=project_collaborator
+      rename: param: "username": *"id"  # end-id;PUT;parent=true/collaborator
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/projects/{project_id}/collaborators/{username}/permission": {  # ent=project_collaborator;orig=simple-user;cmp/resolve=project_collaborator_permission;view-of-item=collaborator;namespace-collection=project_collaborator
+      action: "permission": {}  # ent;collaborator;verb-on-parent;permission;GET
+      op: load: method: *GET  # view
     }
   }
 
@@ -2560,9 +2568,17 @@ guide: {
     }
   }
 
-  entity: protected_branch: {
-    path: "/repos/{owner}/{repo}/branches/{branch}/protection": {  # ent=protected_branch;orig=protected-branch;cmp/resolve=protected_branch;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=protected-branch
-      rename: param: "branch": *"branch_id"  # parent:branch
+  entity: property: {
+    path: "/orgs/{org}/properties/schema": {  # ent=property;orig=custom-property;cmp/resolve=custom_property;path=t/;cmp-primary;cmp-infreq;shown=property
+      action: "schema": {}  # ent;property;no-param;schema;GET
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+      op: patch: method: *PATCH  # not-load
+    }
+    path: "/orgs/{org}/properties/schema/{custom_property_name}": {  # ent=property;orig=custom-property;tag=org;cmp/resolve=org;same-path-tag=custom_property/GET;path-methods=property/GET
+      rename: param: "org": *"org_id"  # parent:org
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
   }
@@ -2629,9 +2645,6 @@ guide: {
   }
 
   entity: pull: {
-    path: "/repos/{owner}/{repo}/commits/{commit_sha}/pulls": {  # ent=pull;orig=pull-request-simple;cmp/resolve=pull_request_simple;path=t/p/t/;path-primary;has-cmp=pull-request-simple;resplit-from-cmp=pull
-      op: list: method: *GET  # array
-    }
     path: "/repos/{owner}/{repo}/pulls": {  # ent=pull;orig=pull-request-simple;cmp/resolve=pull;path=p/t/;path-primary
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
@@ -2654,29 +2667,30 @@ guide: {
     }
   }
 
+  entity: pull_comment: {
+    path: "/repos/{owner}/{repo}/pulls/comments": {  # ent=pull_comment;orig=pull-request-review-comment;cmp/resolve=pull_request_review_comment;path=t/;path-over-wrapper=pull-request-review-comment;namespace-collection=pull_comment
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/pulls/comments/{comment_id}": {  # ent=pull_comment;orig=pull-request-review-comment;tag=pull;cmp/resolve=pull;path=t/p/;path-over-tag;namespace-collection=pull_comment
+      rename: param: "comment_id": *"id"  # end-id;GET;parent=true/comment
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments": {  # ent=pull_comment;orig=pull-request-review-comment;cmp/resolve=pull_request_review_comment;path=t/p/t/;path-over-wrapper=pull-request-review-comment;has-cmp=pull-request-review-comment;namespace-collection=pull_comment
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies": {  # ent=pull_comment;orig=pull-request-review-comment;cmp/resolve=pull_request_review_comment;path=t/p/t/;cmp-primary;cmp-infreq;shown=pull_comment;has-cmp=pull-request-review-comment
+      op: create: method: *POST  # not-load
+    }
+  }
+
   entity: pull_request_review: {
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": {  # ent=pull_request_review;orig=pull-request-review-request;cmp/resolve=pull_request_review;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-review-request
+    path: "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": {  # ent=pull_request_review;orig=pull-request-review-request;cmp/resolve=pull_request_review;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-review-request;path-methods=pull_request_review/GET
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array-prop:teams;array-prop:users
       op: list: transform: res: *("`body.teams`")|top
-    }
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals": {  # ent=pull_request_review;orig=pull-request-review-request;cmp/resolve=pull_request_review;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-review
-      op: update: method: *PUT  # not-load
-    }
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events": {  # ent=pull_request_review;orig=pull-request-review-request;cmp/resolve=pull_request_review;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-review
-      op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: pull_request_review_comment: {
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies": {  # ent=pull_request_review_comment;orig=pull-request-review-comment;cmp/resolve=pull_request_review_comment;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-review-comment
-      rename: param: "pull_number": *"pull_id"  # not-primary
-      op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: pull_request_simple: {
-    path: "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": {  # ent=pull_request_simple;orig=pull-request-simple;cmp/resolve=pull_request_simple;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=pull-request-simple
-      op: create: method: *POST  # not-load
       op: remove: method: *DELETE  # not-load
     }
   }
@@ -2811,8 +2825,8 @@ guide: {
   }
 
   entity: repo: {
-    path: "/orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock": {  # ent=repo;orig=migrations;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=repos;path-over-tag;has-cmp=migrations
-      action: "lock": {}  # ent;repo;ent-param-2nd-last;lock;DELETE
+    path: "/orgs/{org}/migrations/{migration_id}/repos/{repo_name}/lock": {  # ent=repo;orig=migrations;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=repos;verb-noun=repo
+      action: "lock": {}  # ent;repo;verb-on-parent;lock;DELETE
       rename: param: "org": *"org_id"  # parent:org
       op: remove: method: *DELETE  # not-load
     }
@@ -2829,9 +2843,6 @@ guide: {
     path: "/repos/{owner}/{repo}/dispatches": {  # ent=repo;orig=migrations;tag=repo;cmp/resolve=repo;path=p/t/;cmp-primary;cmp-infreq
       action: "dispatch": {}  # ent;repo;ent-keys-2nd-last;dispatches;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {  # ent=repo;orig=migrations;tag=repo;cmp/resolve=repo;path=t/p/;cmp-primary;cmp-infreq
-      op: remove: method: *DELETE  # not-load
     }
     path: "/repos/{owner}/{repo}/tarball/{ref}": {  # ent=repo;orig=migrations;tag=repo;cmp/resolve=repo;path=t/p/;cmp-primary;cmp-infreq
       op: load: method: *GET  # end-param
@@ -2853,20 +2864,64 @@ guide: {
     path: "/teams/{team_id}/repos": {  # ent=repo;orig=migrations;tag/path=team;cmp/resolve=team;path=t/p/t/;path-over-tag;has-cmp=teams
       op: list: method: *GET  # array
     }
-    path: "/user/migrations/{migration_id}/repos/{repo_name}/lock": {  # ent=repo;orig=migrations;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=repos;path-over-tag;has-cmp=migrations
-      action: "lock": {}  # ent;repo;ent-param-2nd-last;lock;DELETE
+    path: "/user/migrations/{migration_id}/repos/{repo_name}/lock": {  # ent=repo;orig=migrations;tag=migration;cmp/resolve=migration;path=t/p/t/;noun-before-verb=repos;verb-noun=repo
+      action: "lock": {}  # ent;repo;verb-on-parent;lock;DELETE
       op: remove: method: *DELETE  # not-load
     }
-    path: "/user/repos": {  # ent=repo;orig=migrations;cmp/resolve=repository;path=t/;path-primary
+  }
+
+  entity: repo_collaborator: {
+    path: "/repos/{owner}/{repo}/collaborators": {  # ent=repo_collaborator;orig=simple-user;cmp/resolve=collaborator;path=p/t/;path-primary;namespace-collection=repo_collaborator
       op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/collaborators/{username}": {  # ent=repo_collaborator;orig=simple-user;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag;path-methods=collaborator/GET;namespace-collection=repo_collaborator
+      rename: param: "username": *"id"  # end-id;GET;parent=true/collaborator
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/repos/{owner}/{repo}/collaborators/{username}/permission": {  # ent=repo_collaborator;orig=simple-user;cmp/resolve=repository_collaborator_permission;view-of-item=collaborator;namespace-collection=repo_collaborator
+      action: "permission": {}  # ent;collaborator;verb-on-parent;permission;GET
+      op: load: method: *GET  # view
+    }
+  }
+
+  entity: repo_comment: {
+    path: "/repos/{owner}/{repo}/comments": {  # ent=repo_comment;orig=teams;cmp/resolve=commit_comment;path=p/t/;path-over-wrapper=commit-comment;namespace-collection=repo_comment
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/comments/{comment_id}": {  # ent=repo_comment;orig=teams;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag;namespace-collection=repo_comment
+      rename: param: "comment_id": *"id"  # end-id;GET;parent=true/comment
+      op: load: method: *GET  # end-param
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: repo_invitation: {
+    path: "/repos/{owner}/{repo}/invitations": {  # ent=repo_invitation;orig=organization-invitation;cmp/resolve=repository_invitation;path=p/t/;path-over-wrapper=repository-invitation;namespace-collection=repo_invitation
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/invitations/{invitation_id}": {  # ent=repo_invitation;orig=organization-invitation;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag;namespace-collection=repo_invitation
+      rename: param: "invitation_id": *"id"  # end-id;PATCH;parent=true/invitation
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: repo_key: {
+    path: "/repos/{owner}/{repo}/keys": {  # ent=repo_key;orig=deploy-key;cmp/resolve=deploy_key;path=p/t/;path-over-wrapper=deploy-key;namespace-collection=repo_key
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/repos/{owner}/{repo}/keys/{key_id}": {  # ent=repo_key;orig=deploy-key;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag;namespace-collection=repo_key
+      rename: param: "key_id": *"id"  # end-id;GET;parent=true/key
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
     }
   }
 
   entity: repository: {
-    path: "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories": {  # ent=repository;orig=code-security-configuration-repositories;cmp/resolve=code_security_configuration_repository;path=t/p/t/;path-over-wrapper=code-security-configuration-repositories;has-cmp=code-security-configuration-repositories
-      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
-      op: list: method: *GET  # array
-    }
     path: "/installation/repositories": {  # ent=repository;orig=code-security-configuration-repositories;tag=app;cmp/resolve=app;path=t/;path-over-tag
       action: "installation": {}  # ent;repository;shared-selector;/repositories
       op: list: method: *GET  # array-prop:repositories
@@ -2939,10 +2994,6 @@ guide: {
       rename: param: "repository_id": *"id"  # end-id;PUT;parent=true/repository
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/code-security/configurations/{configuration_id}/repositories": {  # ent=repository;orig=code-security-configuration-repositories;cmp/resolve=code_security_configuration_repository;path=t/p/t/;path-over-wrapper=code-security-configuration-repositories;has-cmp=code-security-configuration-repositories
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array
     }
     path: "/orgs/{org}/codespaces/secrets/{secret_name}/repositories": {  # ent=repository;orig=code-security-configuration-repositories;tag=codespace;cmp/resolve=codespace;path=t/p/t/;path-over-tag;has-cmp=codespaces
       action: "codespaces": {}  # ent;repository;shared-selector;/orgs/{org}/actions/secrets/{secret_name}/repositories
@@ -3039,20 +3090,13 @@ guide: {
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
     }
-    path: "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve": {  # ent=repository_advisory;orig=repository-advisory;tag=security_advisory;cmp/resolve=security_advisory;path=t/p/t/;verb-on-parent=repository_advisory
+    path: "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/cve": {  # ent=repository_advisory;orig=repository-advisory;tag=security_advisory;cmp/resolve=security_advisory;command-of-item=repository_advisory
       action: "cve": {}  # ent;repository_advisory;verb-on-parent;cve;POST
-      op: create: method: *POST  # not-load
-    }
-    path: "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks": {  # ent=repository_advisory;orig=repository-advisory;tag=security_advisory;cmp/resolve=security_advisory;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=security-advisories
-      action: "fork": {}  # ent;security_advisory;ent-param-2nd-last;forks;POST
       op: create: method: *POST  # not-load
     }
   }
 
   entity: repository_invitation: {
-    path: "/repos/{owner}/{repo}/collaborators/{username}": {  # ent=repository_invitation;orig=repository-invitation;cmp/resolve=repository_invitation;path=t/p/;cmp-primary;cmp-infreq
-      op: update: method: *PUT  # not-load
-    }
     path: "/user/repository_invitations": {  # ent=repository_invitation;orig=repository-invitation;cmp/resolve=repository_invitation;path=t/;path-primary
       op: list: method: *GET  # array
     }
@@ -3069,18 +3113,10 @@ guide: {
     }
   }
 
-  entity: repository_subscription: {
-    path: "/repos/{owner}/{repo}/subscription": {  # ent=repository_subscription;orig=repository-subscription;tag=activity;cmp/resolve=activity;singleton=repository_subscription
-      op: load: method: *GET
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-  }
-
   entity: restriction: {
     path: "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions": {  # ent=restriction;orig=branch-restriction-policy;tag=repo;cmp/resolve=repo;path=t/;path-over-tag
       rename: param: "branch": *"branch_id"  # parent:branch
-      op: list: method: *GET  # array-prop:apps;array-prop:teams;array-prop:users
+      op: load: method: *GET  # array-prop:apps;array-prop:teams;array-prop:users;one-record
       op: remove: method: *DELETE  # not-load
     }
   }
@@ -3095,6 +3131,16 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
+    }
+    path: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals": {  # ent=review;orig=pull-request-review;cmp/resolve=pull_request_review;path=t/p/t/;cmp-primary;cmp-infreq;shown=pull_review;has-cmp=pull-request-review
+      action: "dismissals": {}  # ent;review;command;pull_review
+      rename: param: "review_id": *"id"  # end-id;GET;parent=true/review
+      op: update: method: *PUT  # not-load
+    }
+    path: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events": {  # ent=review;orig=pull-request-review;cmp/resolve=pull_request_review;command-of-item=review
+      action: "events": {}  # ent;review;verb-on-parent;events;POST
+      rename: param: "review_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -3168,19 +3214,16 @@ guide: {
       rename: param: "ruleset_id": *"id"  # action-parent:ruleset_version
       op: list: method: *GET  # array
     }
+    path: "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}": {  # ent=ruleset_version;orig=ruleset-version;cmp/resolve=ruleset_version_with_state;nounless;answers=ruleset_version_with_state;path-methods=ruleset_version/GET
+      rename: param: "org": *"org_id"  # parent:org
+      op: load: method: *GET  # end-param
+    }
     path: "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history": {  # ent=ruleset_version;orig=ruleset-version;cmp/resolve=ruleset_version;nounless;answers=ruleset_version
       action: "history": {}  # ent;ruleset_version;action-not-parent;ruleset_id;GET
       rename: param: "ruleset_id": *"id"  # action-parent:ruleset_version
       op: list: method: *GET  # array
     }
-  }
-
-  entity: ruleset_version_with_state: {
-    path: "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}": {  # ent=ruleset_version_with_state;orig=ruleset-version-with-state;cmp/resolve=ruleset_version_with_state;nounless;answers=ruleset_version_with_state
-      rename: param: "org": *"org_id"  # parent:org
-      op: load: method: *GET  # end-param
-    }
-    path: "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}": {  # ent=ruleset_version_with_state;orig=ruleset-version-with-state;cmp/resolve=ruleset_version_with_state;nounless;answers=ruleset_version_with_state
+    path: "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}": {  # ent=ruleset_version;orig=ruleset-version;cmp/resolve=ruleset_version_with_state;nounless;answers=ruleset_version_with_state;path-methods=ruleset_version/GET
       op: load: method: *GET  # end-param
     }
   }
@@ -3196,22 +3239,27 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/approve": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=runs;verb-on-parent=run
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/approve": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=runs;verb-noun=run
       action: "approve": {}  # ent;run;verb-on-parent;approve;POST
       rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/cancel": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=runs;verb-on-parent=run
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}": {  # ent=run;orig=actions;cmp/resolve=workflow_run;path=t/p/;cmp-record=workflow-run;collection-action=attempt;shown=run
+      action: "attempt": {}  # ent;run;collection;attempt;GET
+      rename: param: "run_id": *"id"  # id-parent-ent
+      op: load: method: *GET  # end-param
+    }
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/cancel": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=runs;verb-noun=run
       action: "cancel": {}  # ent;run;verb-on-parent;cancel;POST
       rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/deployment_protection_rule": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;verb-on-parent=run
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/deployment_protection_rule": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;command-of-item=run
       action: "deployment_protection_rule": {}  # ent;run;verb-on-parent;deployment_protection_rule;POST
       rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;verb-on-parent=run
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/force-cancel": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;command-of-item=run
       action: "force_cancel": {}  # ent;run;verb-on-parent;force-cancel;POST
       rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
@@ -3221,9 +3269,9 @@ guide: {
       rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions
-      action: "rerun_failed_jobs": {}  # ent;run;command;rerun_failed_job
-      rename: param: "run_id": *"id"  # end-id;GET;parent=true/run
+    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs": {  # ent=run;orig=actions;tag=action;cmp/resolve=action;command-of-item=run
+      action: "rerun_failed_jobs": {}  # ent;run;verb-on-parent;rerun-failed-jobs;POST
+      rename: param: "run_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
     path: "/repos/{owner}/{repo}/actions/runs/{run_id}/timing": {  # ent=run;orig=actions;cmp/resolve=workflow_run_usage;view-of-item=run
@@ -3323,6 +3371,35 @@ guide: {
     }
   }
 
+  entity: runner_label: {
+    path: "/orgs/{org}/actions/runners/{runner_id}/labels": {  # ent=runner_label;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions;namespace-collection=runner_label
+      rename: param: "org": *"org_id"  # parent:org
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array-prop:labels
+      op: list: transform: res: *("`body.labels`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/orgs/{org}/actions/runners/{runner_id}/labels/{name}": {  # ent=runner_label;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag;namespace-collection=runner_label
+      rename: param: "name": *"id"  # end-id;DELETE;parent=true/label
+      rename: param: "org": *"org_id"  # parent:org
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels": {  # ent=runner_label;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions;namespace-collection=runner_label
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array-prop:labels
+      op: list: transform: res: *("`body.labels`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}": {  # ent=runner_label;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag;namespace-collection=runner_label
+      rename: param: "name": *"id"  # end-id;DELETE;parent=true/label
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
   entity: sarif: {
     path: "/repos/{owner}/{repo}/code-scanning/sarifs": {  # ent=sarif;orig=code-scanning;tag=code_scanning;cmp/resolve=code_scanning;path=t/;path-over-tag
       op: create: method: *POST  # not-load
@@ -3379,49 +3456,6 @@ guide: {
   }
 
   entity: secret: {
-    path: "/orgs/{org}/actions/secrets": {  # ent=secret;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/orgs/{org}/actions/secrets/{secret_name}": {  # ent=secret;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/codespaces/secrets": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag
-      action: "codespaces": {}  # ent;secret;shared-selector;/orgs/{org}/actions/secrets
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/orgs/{org}/codespaces/secrets/{secret_name}": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag
-      action: "codespaces": {}  # ent;secret;shared-selector;/orgs/{org}/actions/secrets/{secret_name}
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/dependabot/secrets": {  # ent=secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/;path-over-tag
-      action: "dependabot": {}  # ent;secret;shared-selector;/orgs/{org}/actions/secrets
-      rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/orgs/{org}/dependabot/secrets/{secret_name}": {  # ent=secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/p/;path-over-tag
-      action: "dependabot": {}  # ent;secret;shared-selector;/orgs/{org}/actions/secrets/{secret_name}
-      rename: param: "org": *"org_id"  # parent:org
-      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
     path: "/repos/{owner}/{repo}/actions/secrets": {  # ent=secret;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag
       op: list: method: *GET  # array-prop:secrets
       op: list: transform: res: *("`body.secrets`")|top
@@ -3432,25 +3466,6 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
-    }
-    path: "/repos/{owner}/{repo}/codespaces/secrets": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag
-      action: "codespaces": {}  # ent;secret;shared-selector;/repos/{owner}/{repo}/actions/secrets
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag
-      action: "codespaces": {}  # ent;secret;shared-selector;/repos/{owner}/{repo}/actions/secrets/{secret_name}
-      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/repos/{owner}/{repo}/dependabot/secrets": {  # ent=secret;orig=actions;tag=dependabot;cmp/resolve=dependabot;path=t/;path-over-tag
-      action: "dependabot": {}  # ent;secret;shared-selector;/repos/{owner}/{repo}/actions/secrets
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
     }
     path: "/repos/{owner}/{repo}/environments/{environment_name}/secrets": {  # ent=secret;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions
       op: list: method: *GET  # array-prop:secrets
@@ -3463,20 +3478,17 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/user/codespaces/secrets": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/;path-over-tag
-      op: list: method: *GET  # array-prop:secrets
-      op: list: transform: res: *("`body.secrets`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/user/codespaces/secrets/{secret_name}": {  # ent=secret;orig=actions;tag=codespace;cmp/resolve=codespace;path=t/p/;path-over-tag
-      rename: param: "secret_name": *"id"  # end-id;GET;parent=true/secret
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
   }
 
   entity: secret_scanning_alert: {
+    path: "/enterprises/{enterprise}/secret-scanning/alerts": {  # ent=secret_scanning_alert;orig=secret-scanning-alert;cmp/resolve=organization_secret_scanning_alert;path=t/;path-over-wrapper=organization-secret-scanning-alert;namespace-collection=secret_scanning_alert
+      rename: param: "enterprise": *"enterprise_id"  # parent:enterprise
+      op: list: method: *GET  # array
+    }
+    path: "/orgs/{org}/secret-scanning/alerts": {  # ent=secret_scanning_alert;orig=secret-scanning-alert;cmp/resolve=organization_secret_scanning_alert;path=t/;path-over-wrapper=organization-secret-scanning-alert;namespace-collection=secret_scanning_alert
+      rename: param: "org": *"org_id"  # parent:org
+      op: list: method: *GET  # array
+    }
     path: "/repos/{owner}/{repo}/secret-scanning/alerts": {  # ent=secret_scanning_alert;orig=secret-scanning-alert;cmp/resolve=secret_scanning_alert;path=t/;cmp-primary;cmp-infreq
       op: list: method: *GET  # array
     }
@@ -3496,7 +3508,7 @@ guide: {
   entity: secret_scanning_pattern_configuration: {
     path: "/orgs/{org}/secret-scanning/pattern-configurations": {  # ent=secret_scanning_pattern_configuration;orig=secret-scanning-pattern-configuration;tag=secret_scanning;cmp/resolve=secret_scanning;same-path-tag=secret_scanning_pattern_configuration/GET
       rename: param: "org": *"org_id"  # parent:org
-      op: list: method: *GET  # array-prop:custom_pattern_overrides;array-prop:provider_pattern_overrides
+      op: load: method: *GET  # array-prop:custom_pattern_overrides;array-prop:provider_pattern_overrides;one-record
       op: patch: method: *PATCH  # not-load
     }
   }
@@ -3504,6 +3516,23 @@ guide: {
   entity: secret_scanning_push_protection_bypass: {
     path: "/repos/{owner}/{repo}/secret-scanning/push-protection-bypasses": {  # ent=secret_scanning_push_protection_bypass;orig=secret-scanning-push-protection-bypass;cmp/resolve=secret_scanning_push_protection_bypass;path=t/;cmp-primary;cmp-infreq
       op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: security_advisory: {
+    path: "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks": {  # ent=security_advisory;orig=security-advisories;tag=security_advisory;cmp/resolve=security_advisory;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=security-advisories
+      action: "fork": {}  # ent;security_advisory;ent-param-2nd-last;forks;POST
+      rename: param: "ghsa_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: security_manager_team: {
+    path: "/orgs/{org}/security-managers/teams/{team_slug}": {  # ent=security_manager_team;orig=team;tag=org;cmp/resolve=org;path=t/p/;path-over-tag;namespace-collection=security_manager_team
+      rename: param: "org": *"org_id"  # parent:org
+      rename: param: "team_slug": *"id"  # end-id;PUT;parent=true/team
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -3597,9 +3626,17 @@ guide: {
     }
   }
 
+  entity: stat_contributor: {
+    path: "/repos/{owner}/{repo}/stats/contributors": {  # ent=stat_contributor;orig=contributor;cmp/resolve=contributor_activity;path=t/;path-primary;resplit-from-cmp=contributor;namespace-collection=stat_contributor
+      op: list: method: *GET  # array
+    }
+  }
+
   entity: status: {
     path: "/repos/{owner}/{repo}/commits/{ref}/status": {  # ent=status;orig=combined-commit-status;cmp/resolve=combined_commit_status;path=t/p/t/;path-over-wrapper=combined-commit-status;has-cmp=combined-commit-status
       op: list: method: *GET  # array-prop:statuses
+      op: list: transform: res: *("`body.statuses`")|top
+      op: list: transform: page: total: *("`body.total_count`")|top
     }
     path: "/repos/{owner}/{repo}/commits/{ref}/statuses": {  # ent=status;orig=combined-commit-status;cmp/resolve=status;path=t/p/t/;path-primary;has-cmp=status
       action: "statuses": {}  # ent;status;shared-selector;/repos/{owner}/{repo}/commits/{ref}/status
@@ -3614,7 +3651,7 @@ guide: {
   entity: status_check_policy: {
     path: "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks": {  # ent=status_check_policy;orig=status-check-policy;tag=repo;cmp/resolve=repo;same-path-tag=status_check_policy/GET
       rename: param: "branch": *"branch_id"  # parent:branch
-      op: list: method: *GET  # array-prop:checks;array-prop:contexts
+      op: load: method: *GET  # array-prop:checks;array-prop:contexts;one-record
       op: patch: method: *PATCH  # not-load
       op: remove: method: *DELETE  # not-load
     }
@@ -3651,6 +3688,14 @@ guide: {
     }
   }
 
+  entity: subscription: {
+    path: "/repos/{owner}/{repo}/subscription": {  # ent=subscription;orig=repository-subscription;tag=activity;cmp/resolve=activity;singleton=subscription
+      op: load: method: *GET
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
   entity: summary_stat: {
     path: "/orgs/{org}/insights/api/summary-stats": {  # ent=summary_stat;orig=api-insights-summary-stats;cmp/resolve=api_insights_summary_stat;path=t/;path-over-wrapper=api-insights-summary-stats
       op: load: method: *GET  # not-list
@@ -3671,36 +3716,23 @@ guide: {
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
+    path: "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {  # ent=tag_protection;orig=tag-protection;tag=repo;cmp/resolve=repo;path=t/p/;cmp-primary;cmp-infreq;path-methods=tag_protection/GET
+      op: remove: method: *DELETE  # not-load
+    }
   }
 
   entity: team: {
     path: "/orgs/{org}/invitations/{invitation_id}/teams": {  # ent=team;cmp/resolve=team;path=t/p/t/;path-primary;has-cmp=team
+      rename: param: "org": *"org_id"  # parent:org
       op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/organization-roles/teams/{team_slug}": {  # ent=team;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      action: "organization_roles": {}  # ent;team;shared-selector;/orgs/{org}/teams/{team_slug}
-      rename: param: "team_slug": *"id"  # end-id;DELETE;parent=true/team
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": {  # ent=team;tag=org;cmp/resolve=org;path=t/p/p;path-over-tag
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/organization-roles/{role_id}/teams": {  # ent=team;cmp/resolve=team_role_assignment;path=t/p/t/;path-primary;has-cmp=team-role-assignment;resplit-from-cmp=team
-      rename: param: "role_id": *"organization_role_id"  # parent:organization_role
-      op: list: method: *GET  # array
-    }
-    path: "/orgs/{org}/security-managers/teams/{team_slug}": {  # ent=team;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      action: "security_managers": {}  # ent;team;shared-selector;/orgs/{org}/teams/{team_slug}
-      rename: param: "team_slug": *"id"  # end-id;PUT;parent=true/team
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
     }
     path: "/orgs/{org}/teams": {  # ent=team;cmp/resolve=team_full;path=t/p/t/;path-primary;has-cmp=team-full;resplit-from-cmp=team
+      rename: param: "org": *"org_id"  # parent:org
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
     path: "/orgs/{org}/teams/{team_slug}": {  # ent=team;tag=team;cmp/resolve=team;path=t/p/;path-primary
+      rename: param: "org": *"org_id"  # parent:org
       rename: param: "team_slug": *"id"  # end-id;GET;parent=true/team
       op: load: method: *GET  # end-param
       op: patch: method: *PATCH  # not-load
@@ -3708,9 +3740,11 @@ guide: {
     }
     path: "/orgs/{org}/teams/{team_slug}/invitations": {  # ent=team;tag/path=team;cmp/resolve=team;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=teams
       action: "invitation": {}  # ent;team;ent-param-2nd-last;invitations;GET
+      rename: param: "org": *"org_id"  # parent:org
       op: list: method: *GET  # array
     }
     path: "/orgs/{org}/teams/{team_slug}/teams": {  # ent=team;cmp/resolve=team;path=t/p/t/;path-primary;has-cmp=team
+      rename: param: "org": *"org_id"  # parent:org
       op: list: method: *GET  # array
     }
     path: "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/teams": {  # ent=team;cmp/resolve=team;path=t/;path-primary
@@ -3839,6 +3873,12 @@ guide: {
     }
   }
 
+  entity: traffic: {
+    path: "/repos/{owner}/{repo}/traffic/popular/paths": {  # ent=traffic;orig=content-traffic;cmp/resolve=content_traffic;path=t/;cmp-primary;cmp-infreq;shown=traffic
+      op: list: method: *GET  # array
+    }
+  }
+
   entity: usage: {
     path: "/organizations/{org}/settings/billing/usage": {  # ent=usage;orig=billing-usage-report;cmp/resolve=billing_usage_report;path=t/;path-over-wrapper=billing-usage-report
       op: list: method: *GET  # array-prop:usageItems
@@ -3858,18 +3898,6 @@ guide: {
   }
 
   entity: user: {
-    path: "/orgs/{org}/organization-roles/users/{username}": {  # ent=user;orig=orgs;tag=org;cmp/resolve=org;path=t/p/;path-over-tag
-      rename: param: "username": *"id"  # end-id;DELETE;parent=true/user
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/orgs/{org}/organization-roles/users/{username}/{role_id}": {  # ent=user;orig=orgs;tag=org;cmp/resolve=org;path=t/p/p;path-over-tag
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/orgs/{org}/organization-roles/{role_id}/users": {  # ent=user;orig=orgs;cmp/resolve=user_role_assignment;path=t/p/t/;path-primary;has-cmp=user-role-assignment;resplit-from-cmp=user
-      rename: param: "role_id": *"organization_role_id"  # parent:organization_role
-      op: list: method: *GET  # array
-    }
     path: "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": {  # ent=user;orig=orgs;cmp/resolve=simple_user;path=t/;path-over-wrapper=simple-user
       rename: param: "branch": *"branch_id"  # parent:branch
       op: create: method: *POST  # not-load
@@ -3913,9 +3941,6 @@ guide: {
     path: "/users/{username}/attestations/digest/{subject_digest}": {  # ent=user;orig=orgs;tag=user;cmp/resolve=user;path=t/p/;cmp-primary;cmp-infreq
       op: remove: method: *DELETE  # not-load
     }
-    path: "/users/{username}/following/{target_user}": {  # ent=user;orig=orgs;tag=user;cmp/resolve=user;path=t/p/;cmp-primary;cmp-infreq
-      op: load: method: *GET  # end-param
-    }
     path: "/users/{username}/hovercard": {  # ent=user;orig=orgs;cmp/resolve=hovercard;view-of-item=user
       action: "hovercard": {}  # ent;user;verb-on-parent;hovercard;GET
       op: load: method: *GET  # view
@@ -3926,12 +3951,40 @@ guide: {
     }
   }
 
+  entity: user_gist: {
+    path: "/users/{username}/gists": {  # ent=user_gist;orig=base-gist;cmp/resolve=base_gist;path=t/p/t/;path-over-wrapper=base-gist;has-cmp=base-gist;namespace-collection=user_gist
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: user_key: {
+    path: "/user/keys": {  # ent=user_key;orig=deploy-key;cmp/resolve=key;path=t/;path-primary;namespace-collection=user_key
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/user/keys/{key_id}": {  # ent=user_key;orig=deploy-key;tag=user;cmp/resolve=user;path=t/p/;path-over-tag;namespace-collection=user_key
+      rename: param: "key_id": *"id"  # end-id;GET;parent=true/key
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/users/{username}/keys": {  # ent=user_key;orig=deploy-key;cmp/resolve=key_simple;path=t/p/t/;path-primary;has-cmp=key-simple;resplit-from-cmp=key;namespace-collection=user_key
+      op: list: method: *GET  # array
+    }
+  }
+
   entity: user_marketplace_purchase: {
     path: "/user/marketplace_purchases": {  # ent=user_marketplace_purchase;orig=user-marketplace-purchase;cmp/resolve=user_marketplace_purchase;path=t/;cmp-primary;cmp-infreq
       op: list: method: *GET  # array
     }
     path: "/user/marketplace_purchases/stubbed": {  # ent=user_marketplace_purchase;orig=user-marketplace-purchase;cmp/resolve=user_marketplace_purchase;path=t/;cmp-primary;cmp-infreq
       action: "stubbed": {}  # ent;user_marketplace_purchase;shared-selector;/user/marketplace_purchases
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: user_repo: {
+    path: "/user/repos": {  # ent=user_repo;orig=migrations;cmp/resolve=repository;path=t/;path-primary;path-methods=repo/GET;namespace-collection=user_repo
+      op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
   }
@@ -3956,20 +4009,6 @@ guide: {
   }
 
   entity: variable: {
-    path: "/orgs/{org}/actions/variables": {  # ent=variable;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag
-      rename: param: "org": *"org_id"  # parent:org
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:variables
-      op: list: transform: res: *("`body.variables`")|top
-      op: list: transform: page: total: *("`body.total_count`")|top
-    }
-    path: "/orgs/{org}/actions/variables/{name}": {  # ent=variable;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag
-      rename: param: "name": *"id"  # end-id;GET;parent=true/variable
-      rename: param: "org": *"org_id"  # parent:org
-      op: load: method: *GET  # end-param
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
     path: "/repos/{owner}/{repo}/actions/variables": {  # ent=variable;orig=actions;tag=action;cmp/resolve=action;path=t/;path-over-tag
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array-prop:variables
@@ -4009,18 +4048,6 @@ guide: {
     }
   }
 
-  entity: webhook_config: {
-    path: "/orgs/{org}/hooks/{hook_id}/config": {  # ent=webhook_config;orig=webhook-config;cmp/resolve=webhook_config;singleton=webhook_config
-      rename: param: "org": *"org_id"  # parent:org
-      op: load: method: *GET
-      op: patch: method: *PATCH  # not-load
-    }
-    path: "/repos/{owner}/{repo}/hooks/{hook_id}/config": {  # ent=webhook_config;orig=webhook-config;cmp/resolve=webhook_config;singleton=webhook_config
-      op: load: method: *GET
-      op: patch: method: *PATCH  # not-load
-    }
-  }
-
   entity: workflow: {
     path: "/orgs/{org}/actions/permissions/workflow": {  # ent=workflow;orig=actions-get-default-workflow-permissions;tag=action;cmp/resolve=action;same-path-tag=workflow/GET
       rename: param: "org": *"org_id"  # parent:org
@@ -4040,7 +4067,7 @@ guide: {
       rename: param: "workflow_id": *"id"  # end-id;GET;parent=true/workflow
       op: load: method: *GET  # end-param
     }
-    path: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable": {  # ent=workflow;orig=actions-get-default-workflow-permissions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=workflows;verb-on-parent=workflow
+    path: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/disable": {  # ent=workflow;orig=actions-get-default-workflow-permissions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=workflows;verb-noun=workflow
       action: "disable": {}  # ent;workflow;verb-on-parent;disable;PUT
       rename: param: "workflow_id": *"id"  # id-parent-ent
       op: update: method: *PUT  # not-load
@@ -4050,7 +4077,7 @@ guide: {
       rename: param: "workflow_id": *"id"  # end-id;GET;parent=true/workflow
       op: create: method: *POST  # not-load
     }
-    path: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable": {  # ent=workflow;orig=actions-get-default-workflow-permissions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=workflows;verb-on-parent=workflow
+    path: "/repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable": {  # ent=workflow;orig=actions-get-default-workflow-permissions;tag=action;cmp/resolve=action;path=t/p/t/;noun-before-verb=workflows;verb-noun=workflow
       action: "enable": {}  # ent;workflow;verb-on-parent;enable;PUT
       rename: param: "workflow_id": *"id"  # id-parent-ent
       op: update: method: *PUT  # not-load
@@ -4060,13 +4087,6 @@ guide: {
       rename: param: "workflow_id": *"id"  # id-parent-ent
       op: load: method: *GET  # view
       op: load: transform: res: *("`body.billable`")|top
-    }
-  }
-
-  entity: workflow_run: {
-    path: "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}": {  # ent=workflow_run;orig=workflow-run;cmp/resolve=workflow_run;path=t/p/;cmp-record=workflow-run;collection-action=attempt
-      action: "attempt": {}  # ent;workflow_run;collection;attempt;GET
-      op: load: method: *GET  # end-param
     }
   }
 

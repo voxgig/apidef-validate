@@ -1,0 +1,254 @@
+# Entity: user_gist
+
+main: kit: entity: user_gist: {
+
+  alias: field: {}
+
+  fields: {
+    comments: {
+      h: "Comments"
+      n: "comments"
+      r: true
+      t: "`$INTEGER`"
+    }
+    comments_enabled: {
+      h: "Comments Enabled"
+      n: "comments_enabled"
+      r: false
+      t: "`$BOOLEAN`"
+    }
+    comments_url: {
+      fo: "uri"
+      h: "Comments Url"
+      n: "comments_url"
+      r: true
+      t: "`$STRING`"
+    }
+    commits_url: {
+      fo: "uri"
+      h: "Commits Url"
+      n: "commits_url"
+      r: true
+      t: "`$STRING`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      r: true
+      t: "`$STRING`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      r: true
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    files: {
+      h: "Files"
+      n: "files"
+      r: true
+      t: "`$OBJECT`"
+    }
+    forks: {
+      h: "Forks"
+      n: "forks"
+      r: false
+      t: "`$ARRAY`"
+    }
+    forks_url: {
+      fo: "uri"
+      h: "Forks Url"
+      n: "forks_url"
+      r: true
+      t: "`$STRING`"
+    }
+    git_pull_url: {
+      fo: "uri"
+      h: "Git Pull Url"
+      n: "git_pull_url"
+      r: true
+      t: "`$STRING`"
+    }
+    git_push_url: {
+      fo: "uri"
+      h: "Git Push Url"
+      n: "git_push_url"
+      r: true
+      t: "`$STRING`"
+    }
+    history: {
+      h: "History"
+      n: "history"
+      r: false
+      t: "`$ARRAY`"
+    }
+    html_url: {
+      fo: "uri"
+      h: "Html Url"
+      n: "html_url"
+      r: true
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: true
+      t: "`$STRING`"
+    }
+    node_id: {
+      h: "Node Id"
+      n: "node_id"
+      r: true
+      t: "`$STRING`"
+    }
+    owner: {
+      h: "Owner"
+      n: "owner"
+      r: false
+      sh: "A GitHub user."
+      t: "`$OBJECT`"
+    }
+    public: {
+      h: "Public"
+      n: "public"
+      r: true
+      t: "`$BOOLEAN`"
+    }
+    truncated: {
+      h: "Truncated"
+      n: "truncated"
+      r: false
+      t: "`$BOOLEAN`"
+    }
+    updated_at: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updated_at"
+      r: true
+      t: "`$STRING`"
+    }
+    url: {
+      fo: "uri"
+      h: "Url"
+      n: "url"
+      r: true
+      t: "`$STRING`"
+    }
+    user: {
+      h: "User"
+      n: "user"
+      r: true
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "user_gist"
+  op: {
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /users/{username}/gists"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "username"
+                or: "username"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: 1
+                explode: true
+                k: "query"
+                n: "page"
+                or: "page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                ex: 30
+                explode: true
+                k: "query"
+                n: "per_page"
+                or: "per_page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "since"
+                or: "since"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/users/{username}/gists"
+          q: {
+            exist: [
+              "username"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "users"
+            }
+            {
+              var: "username"
+            }
+            {
+              lit: "gists"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.user")]
+  ]
+
+}

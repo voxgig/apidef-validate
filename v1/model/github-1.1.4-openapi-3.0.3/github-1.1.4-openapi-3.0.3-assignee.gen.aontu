@@ -5,12 +5,182 @@ main: kit: entity: assignee: {
   alias: field: {}
 
   fields: {
+    active_lock_reason: {
+      h: "Active Lock Reason"
+      n: "active_lock_reason"
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    assignee: {
+      h: "Assignee"
+      n: "assignee"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    assignees: {
+      h: "Assignees"
+      n: "assignees"
+      r: false
+      sh: "Usernames of people to assign this issue to."
+      t: [
+        "`$ONE`"
+        [
+          "`$ARRAY`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    author_association: {
+      h: "Author Association"
+      n: "author_association"
+      r: false
+      sh: "How the author is associated with the repository."
+      t: "`$STRING`"
+    }
     avatar_url: {
       fo: "uri"
       h: "Avatar Url"
       n: "avatar_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
+    }
+    body: {
+      h: "Body"
+      n: "body"
+      r: false
+      sh: "Contents of the issue"
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    body_html: {
+      h: "Body Html"
+      n: "body_html"
+      r: false
+      t: "`$STRING`"
+    }
+    body_text: {
+      h: "Body Text"
+      n: "body_text"
+      r: false
+      t: "`$STRING`"
+    }
+    closed_at: {
+      fo: "date-time"
+      h: "Closed At"
+      n: "closed_at"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    closed_by: {
+      h: "Closed By"
+      n: "closed_by"
+      r: false
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    comments: {
+      h: "Comments"
+      n: "comments"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      t: "`$INTEGER`"
+    }
+    comments_url: {
+      fo: "uri"
+      h: "Comments Url"
+      n: "comments_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    draft: {
+      h: "Draft"
+      n: "draft"
+      r: false
+      t: "`$BOOLEAN`"
     }
     email: {
       h: "Email"
@@ -25,6 +195,7 @@ main: kit: entity: assignee: {
       ]
     }
     events_url: {
+      fo: "uri"
       h: "Events Url"
       n: "events_url"
       r: true
@@ -34,25 +205,55 @@ main: kit: entity: assignee: {
       fo: "uri"
       h: "Followers Url"
       n: "followers_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     following_url: {
       h: "Following Url"
       n: "following_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     gists_url: {
       h: "Gists Url"
       n: "gists_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     gravatar_id: {
       h: "Gravatar Id"
       n: "gravatar_id"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       t: [
         "`$ONE`"
         [
@@ -75,11 +276,101 @@ main: kit: entity: assignee: {
       r: true
       t: "`$INTEGER`"
     }
+    issue_dependencies_summary: {
+      h: "Issue Dependencies Summary"
+      n: "issue_dependencies_summary"
+      r: false
+      t: "`$OBJECT`"
+    }
+    issue_field_values: {
+      h: "Issue Field Values"
+      n: "issue_field_values"
+      r: false
+      t: "`$ARRAY`"
+      union: {
+        branches: 3
+        count: 1
+        depth: 3
+      }
+    }
+    labels: {
+      h: "Labels"
+      n: "labels"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "Labels to associate with this issue; pass one or more label names to replace the set of labels on this issue; send an empty array to clear all labels from the issue; note that the labels are silently dropped for users without push access…"
+      t: "`$ARRAY`"
+      union: {
+        branches: 2
+        count: 1
+        depth: 1
+      }
+    }
+    labels_url: {
+      h: "Labels Url"
+      n: "labels_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    locked: {
+      h: "Locked"
+      n: "locked"
+      op: {
+        create: {
+          req: true
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: false
+      t: "`$BOOLEAN`"
+    }
     login: {
       h: "Login"
       n: "login"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
+    }
+    milestone: {
+      h: "Milestone"
+      n: "milestone"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A collection of related issues and pull requests."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
     }
     name: {
       h: "Name"
@@ -99,31 +390,132 @@ main: kit: entity: assignee: {
       r: true
       t: "`$STRING`"
     }
+    number: {
+      h: "Number"
+      n: "number"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      sh: "Number uniquely identifying the issue within its repository"
+      t: "`$INTEGER`"
+    }
     organizations_url: {
       fo: "uri"
       h: "Organizations Url"
       n: "organizations_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
+    }
+    parent_issue_url: {
+      fo: "uri"
+      h: "Parent Issue Url"
+      n: "parent_issue_url"
+      r: false
+      sh: "URL to get the parent issue of this issue, if it is a sub-issue"
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    performed_via_github_app: {
+      h: "Performed Via Github App"
+      n: "performed_via_github_app"
+      r: false
+      sh: "GitHub apps are a new way to extend GitHub."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+      union: {
+        branches: 2
+        count: 1
+        depth: 2
+      }
+    }
+    pull_request: {
+      h: "Pull Request"
+      n: "pull_request"
+      r: false
+      t: "`$OBJECT`"
+    }
+    reactions: {
+      h: "Reactions"
+      n: "reactions"
+      r: false
+      t: "`$OBJECT`"
     }
     received_events_url: {
       fo: "uri"
       h: "Received Events Url"
       n: "received_events_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     repos_url: {
       fo: "uri"
       h: "Repos Url"
       n: "repos_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    repository: {
+      h: "Repository"
+      n: "repository"
+      r: false
+      sh: "A repository on GitHub."
+      t: "`$OBJECT`"
+    }
+    repository_url: {
+      fo: "uri"
+      h: "Repository Url"
+      n: "repository_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     site_admin: {
       h: "Site Admin"
       n: "site_admin"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: false
       t: "`$BOOLEAN`"
     }
     starred_at: {
@@ -135,20 +527,110 @@ main: kit: entity: assignee: {
     starred_url: {
       h: "Starred Url"
       n: "starred_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "State of the issue; either 'open' or 'closed'"
+      t: "`$STRING`"
+    }
+    state_reason: {
+      h: "State Reason"
+      n: "state_reason"
+      r: false
+      sh: "The reason for the current state"
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    sub_issues_summary: {
+      h: "Sub Issues Summary"
+      n: "sub_issues_summary"
+      r: false
+      t: "`$OBJECT`"
     }
     subscriptions_url: {
       fo: "uri"
       h: "Subscriptions Url"
       n: "subscriptions_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    timeline_url: {
+      fo: "uri"
+      h: "Timeline Url"
+      n: "timeline_url"
+      r: false
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Title of the issue"
       t: "`$STRING`"
     }
     type: {
       h: "Type"
       n: "type"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The type of issue."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    updated_at: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updated_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     url: {
@@ -156,7 +638,33 @@ main: kit: entity: assignee: {
       h: "Url"
       n: "url"
       r: true
+      sh: "URL for the issue"
       t: "`$STRING`"
+    }
+    user: {
+      h: "User"
+      n: "user"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
     }
     user_view_type: {
       h: "User View Type"
@@ -173,6 +681,89 @@ main: kit: entity: assignee: {
 
   name: "assignee"
   op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "assignees"
+          ]
+          co: {
+            id: "POST /repos/{owner}/{repo}/issues/{issue_number}/assignees"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "issue_number"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
+          q: {
+            exist: [
+              "id"
+              "owner"
+              "repo"
+            ]
+          }
+          r: {
+            param: {
+              issue_number: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "issues"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "assignees"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
     list: {
       name: "list"
       points: [
@@ -403,6 +994,89 @@ main: kit: entity: assignee: {
             }
             {
               var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          bf: [
+            "assignees"
+          ]
+          co: {
+            id: "DELETE /repos/{owner}/{repo}/issues/{issue_number}/assignees"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "issue_number"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/repos/{owner}/{repo}/issues/{issue_number}/assignees"
+          q: {
+            exist: [
+              "id"
+              "owner"
+              "repo"
+            ]
+          }
+          r: {
+            param: {
+              issue_number: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "issues"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "assignees"
             }
           ]
           t: {

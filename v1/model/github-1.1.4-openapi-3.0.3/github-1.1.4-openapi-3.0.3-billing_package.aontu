@@ -1,0 +1,153 @@
+# Entity: billing_package
+
+main: kit: entity: billing_package: {
+
+  alias: field: {}
+
+  fields: {
+    included_gigabytes_bandwidth: {
+      h: "Included Gigabytes Bandwidth"
+      n: "included_gigabytes_bandwidth"
+      r: true
+      sh: "Free storage space (GB) for GitHub Packages."
+      t: "`$INTEGER`"
+    }
+    total_gigabytes_bandwidth_used: {
+      h: "Total Gigabytes Bandwidth Used"
+      n: "total_gigabytes_bandwidth_used"
+      r: true
+      sh: "Sum of the free and paid storage space (GB) for GitHuub Packages."
+      t: "`$INTEGER`"
+    }
+    total_paid_gigabytes_bandwidth_used: {
+      h: "Total Paid Gigabytes Bandwidth Used"
+      n: "total_paid_gigabytes_bandwidth_used"
+      r: true
+      sh: "Total paid storage space (GB) for GitHuub Packages."
+      t: "`$INTEGER`"
+    }
+  }
+
+  name: "billing_package"
+  op: {
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /orgs/{org}/settings/billing/packages"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "org"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/orgs/{org}/settings/billing/packages"
+          q: {
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              org: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "settings"
+            }
+            {
+              lit: "billing"
+            }
+            {
+              lit: "packages"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /users/{username}/settings/billing/packages"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "username"
+                or: "username"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/users/{username}/settings/billing/packages"
+          q: {
+            exist: [
+              "username"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "users"
+            }
+            {
+              var: "username"
+            }
+            {
+              lit: "settings"
+            }
+            {
+              lit: "billing"
+            }
+            {
+              lit: "packages"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.org")]
+    [path("$.main.kit.entity.user")]
+  ]
+
+}

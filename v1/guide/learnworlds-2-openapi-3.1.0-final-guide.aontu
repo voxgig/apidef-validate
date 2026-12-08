@@ -431,58 +431,6 @@
             }
           }
         }
-        "/v2/users/{id}/courses": {
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.meta.totalItems`"
-                }
-                res: "`body.data`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              id: "user_id"
-            }
-          }
-        }
-        "/v2/users/{id}/courses/{cid}/progress": {
-          action: {
-            progress: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              cid: "id"
-              id: "user_id"
-            }
-          }
-        }
-        "/v2/users/{id}/courses/{cid}/reset": {
-          action: {
-            reset: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              cid: "id"
-              id: "user_id"
-            }
-          }
-        }
       }
     }
     course_content: {
@@ -1022,6 +970,63 @@
         }
       }
     }
+    user_course: {
+      name: "user_course"
+      path: {
+        "/v2/users/{id}/courses": {
+          op: {
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.meta.totalItems`"
+                }
+                res: "`body.data`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              id: "user_id"
+            }
+          }
+        }
+        "/v2/users/{id}/courses/{cid}/progress": {
+          action: {
+            progress: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              cid: "id"
+              id: "user_id"
+            }
+          }
+        }
+        "/v2/users/{id}/courses/{cid}/reset": {
+          action: {
+            reset: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              cid: "id"
+              id: "user_id"
+            }
+          }
+        }
+      }
+    }
     user_group: {
       name: "user_group"
       path: {
@@ -1051,29 +1056,6 @@
             }
           }
         }
-        "/v2/users/{id}/user-groups": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              id: "user_id"
-            }
-          }
-        }
-        "/v2/users/{id}/user-role": {
-          action: {
-            "user-role": {
-            }
-          }
-          op: {
-            update: {
-              method: "PUT"
-            }
-          }
-        }
       }
     }
     user_role: {
@@ -1090,12 +1072,20 @@
           }
         }
         "/v2/users/{id}/user-role": {
+          action: {
+            "user-role": {
+              active: false
+            }
+          }
           op: {
             load: {
               method: "GET"
               transform: {
                 res: "`body.user_role`"
               }
+            }
+            update: {
+              method: "PUT"
             }
           }
           rename: {
@@ -1124,11 +1114,28 @@
         }
       }
     }
+    user_user_group: {
+      name: "user_user_group"
+      path: {
+        "/v2/users/{id}/user-groups": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              id: "user_id"
+            }
+          }
+        }
+      }
+    }
   }
 
   metrics: {
     count: {
-      entity: 27
+      entity: 29
       method: 91
       path: 72
     }

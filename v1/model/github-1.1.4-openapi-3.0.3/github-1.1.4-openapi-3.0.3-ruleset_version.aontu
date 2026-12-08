@@ -19,6 +19,19 @@ main: kit: entity: ruleset_version: {
       syn: true
       t: "`$STRING`"
     }
+    state: {
+      h: "State"
+      n: "state"
+      op: {
+        load: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      sh: "The state of the ruleset version"
+      t: "`$OBJECT`"
+    }
     updated_at: {
       fo: "date-time"
       h: "Updated At"
@@ -233,12 +246,175 @@ main: kit: entity: ruleset_version: {
         }
       ]
     }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "ruleset_id"
+                or: "ruleset_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "version_id"
+                or: "version_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history/{version_id}"
+          q: {
+            exist: [
+              "owner"
+              "repo"
+              "ruleset_id"
+              "version_id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "rulesets"
+            }
+            {
+              var: "ruleset_id"
+            }
+            {
+              lit: "history"
+            }
+            {
+              var: "version_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /orgs/{org}/rulesets/{ruleset_id}/history/{version_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "org"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "ruleset_id"
+                or: "ruleset_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "version_id"
+                or: "version_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}"
+          q: {
+            exist: [
+              "org_id"
+              "ruleset_id"
+              "version_id"
+            ]
+          }
+          r: {
+            param: {
+              org: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "rulesets"
+            }
+            {
+              var: "ruleset_id"
+            }
+            {
+              lit: "history"
+            }
+            {
+              var: "version_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
   }
 
 
   relations: ancestors: [
     [path("$.main.kit.entity.org")]
     [path("$.main.kit.entity.repo")]
+    [path("$.main.kit.entity.org") path("$.main.kit.entity.ruleset")]
+    [path("$.main.kit.entity.repo") path("$.main.kit.entity.ruleset")]
   ]
 
 }

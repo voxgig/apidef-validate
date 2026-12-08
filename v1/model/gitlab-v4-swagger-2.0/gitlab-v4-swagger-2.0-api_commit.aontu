@@ -1,0 +1,298 @@
+# Entity: api_commit
+
+main: kit: entity: api_commit: {
+
+  alias: field: {}
+
+  fields: {
+    author_email: {
+      h: "Author Email"
+      n: "author_email"
+      r: false
+      t: "`$STRING`"
+    }
+    author_name: {
+      h: "Author Name"
+      n: "author_name"
+      r: false
+      t: "`$STRING`"
+    }
+    authored_date: {
+      fo: "date-time"
+      h: "Authored Date"
+      n: "authored_date"
+      r: false
+      t: "`$STRING`"
+    }
+    branch: {
+      h: "Branch"
+      n: "branch"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Target branch name"
+      t: "`$STRING`"
+    }
+    committed_date: {
+      fo: "date-time"
+      h: "Committed Date"
+      n: "committed_date"
+      r: false
+      t: "`$STRING`"
+    }
+    committer_email: {
+      h: "Committer Email"
+      n: "committer_email"
+      r: false
+      t: "`$STRING`"
+    }
+    committer_name: {
+      h: "Committer Name"
+      n: "committer_name"
+      r: false
+      t: "`$STRING`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      r: false
+      t: "`$STRING`"
+    }
+    dry_run: {
+      h: "Dry Run"
+      n: "dry_run"
+      r: false
+      sh: "Does not commit any changes"
+      t: "`$BOOLEAN`"
+    }
+    extended_trailers: {
+      h: "Extended Trailers"
+      n: "extended_trailers"
+      r: false
+      t: "`$OBJECT`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      t: "`$STRING`"
+    }
+    message: {
+      h: "Message"
+      n: "message"
+      r: false
+      t: "`$STRING`"
+    }
+    parent_ids: {
+      h: "Parent Ids"
+      n: "parent_ids"
+      r: false
+      t: "`$ARRAY`"
+    }
+    short_id: {
+      h: "Short Id"
+      n: "short_id"
+      r: false
+      t: "`$STRING`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      r: false
+      t: "`$STRING`"
+    }
+    trailers: {
+      h: "Trailers"
+      n: "trailers"
+      r: false
+      t: "`$OBJECT`"
+    }
+    web_url: {
+      h: "Web Url"
+      n: "web_url"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "api_commit"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "branch"
+            "dry_run"
+          ]
+          co: {
+            id: "POST /api/v4/projects/{id}/repository/commits/{sha}/revert"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sha"
+                or: "sha"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/api/v4/projects/{id}/repository/commits/{sha}/revert"
+          q: {
+            exist: [
+              "project_id"
+              "sha"
+            ]
+          }
+          r: {
+            param: {
+              id: "project_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "commits"
+            }
+            {
+              var: "sha"
+            }
+            {
+              lit: "revert"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "branch"
+            "dry_run"
+            "message"
+          ]
+          co: {
+            id: "POST /api/v4/projects/{id}/repository/commits/{sha}/cherry_pick"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sha"
+                or: "sha"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick"
+          q: {
+            "$action": "cherry_pick"
+            exist: [
+              "project_id"
+              "sha"
+            ]
+          }
+          r: {
+            param: {
+              id: "project_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "commits"
+            }
+            {
+              var: "sha"
+            }
+            {
+              lit: "cherry_pick"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.project") path("$.main.kit.entity.commit")]
+  ]
+
+}

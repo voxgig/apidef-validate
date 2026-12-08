@@ -176,10 +176,82 @@ main: kit: entity: tag_protection: {
         }
       ]
     }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /repos/{owner}/{repo}/tags/protection/{tag_protection_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "tag_protection_id"
+                or: "tag_protection_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}"
+          q: {
+            exist: [
+              "owner"
+              "repo"
+              "tag_protection_id"
+            ]
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "tags"
+            }
+            {
+              lit: "protection"
+            }
+            {
+              var: "tag_protection_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
   }
 
 
   relations: ancestors: [
+    [path("$.main.kit.entity.repo")]
     [path("$.main.kit.entity.repo")]
   ]
 

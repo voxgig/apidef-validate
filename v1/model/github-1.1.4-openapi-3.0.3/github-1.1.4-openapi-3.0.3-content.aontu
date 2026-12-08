@@ -5,10 +5,44 @@ main: kit: entity: content: {
   alias: field: {}
 
   fields: {
+    author: {
+      h: "Author"
+      n: "author"
+      r: false
+      sh: "The author of the file."
+      t: "`$OBJECT`"
+    }
+    branch: {
+      h: "Branch"
+      n: "branch"
+      r: false
+      sh: "The branch name."
+      t: "`$STRING`"
+    }
+    commit: {
+      h: "Commit"
+      n: "commit"
+      r: true
+      t: "`$OBJECT`"
+    }
+    committer: {
+      h: "Committer"
+      n: "committer"
+      r: false
+      sh: "The person that committed the file."
+      t: "`$OBJECT`"
+    }
     content: {
       h: "Content"
       n: "content"
-      r: false
+      op: {
+        load: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
+      r: true
+      sh: "The new file content, using Base64 encoding."
       t: "`$STRING`"
     }
     download_url: {
@@ -48,6 +82,19 @@ main: kit: entity: content: {
       r: false
       t: "`$OBJECT`"
     }
+    message: {
+      h: "Message"
+      n: "message"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The commit message."
+      t: "`$STRING`"
+    }
     name: {
       h: "Name"
       n: "name"
@@ -64,6 +111,7 @@ main: kit: entity: content: {
       h: "Sha"
       n: "sha"
       r: false
+      sh: "**Required if you are updating a file**."
       t: "`$STRING`"
     }
     size: {
@@ -161,6 +209,175 @@ main: kit: entity: content: {
                 media: "application/vnd.github.object"
               }
             ]
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "contents"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          bf: [
+            "author"
+            "branch"
+            "committer"
+            "message"
+            "sha"
+          ]
+          co: {
+            id: "DELETE /repos/{owner}/{repo}/contents/{path}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/repos/{owner}/{repo}/contents/{path}"
+          q: {
+            exist: [
+              "id"
+              "owner"
+              "repo"
+            ]
+          }
+          r: {
+            param: {
+              path: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "contents"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "author"
+            "branch"
+            "committer"
+            "content"
+            "message"
+            "sha"
+          ]
+          co: {
+            id: "PUT /repos/{owner}/{repo}/contents/{path}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/repos/{owner}/{repo}/contents/{path}"
+          q: {
+            exist: [
+              "id"
+              "owner"
+              "repo"
+            ]
+          }
+          r: {
+            param: {
+              path: "id"
+            }
+          }
+          rs: {
             kind: "json"
             media: "application/json"
           }

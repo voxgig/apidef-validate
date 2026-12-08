@@ -22,12 +22,12 @@ main: kit: entity: status: {
       h: "Context"
       n: "context"
       op: {
-        list: {
-          req: true
+        create: {
+          req: false
           type: "`$STRING`"
         }
       }
-      r: false
+      r: true
       sh: "A string label to differentiate this status from the status of other systems."
       t: "`$STRING`"
     }
@@ -41,7 +41,29 @@ main: kit: entity: status: {
     creator: {
       h: "Creator"
       n: "creator"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       sh: "A GitHub user."
       t: [
         "`$ONE`"
@@ -55,8 +77,8 @@ main: kit: entity: status: {
       h: "Description"
       n: "description"
       op: {
-        list: {
-          req: true
+        create: {
+          req: false
           type: [
             "`$ONE`"
             [
@@ -66,7 +88,7 @@ main: kit: entity: status: {
           ]
         }
       }
-      r: false
+      r: true
       sh: "A short description of the status."
       t: [
         "`$ONE`"
@@ -112,8 +134,8 @@ main: kit: entity: status: {
       h: "Target Url"
       n: "target_url"
       op: {
-        list: {
-          req: true
+        create: {
+          req: false
           type: [
             "`$ONE`"
             [
@@ -123,7 +145,7 @@ main: kit: entity: status: {
           ]
         }
       }
-      r: false
+      r: true
       sh: "The target URL to associate with this status."
       t: [
         "`$ONE`"
@@ -330,8 +352,11 @@ main: kit: entity: status: {
             }
           ]
           t: {
+            page: {
+              total: "`body.total_count`"
+            }
             req: "`reqdata`"
-            res: "`body`"
+            res: "`body.statuses`"
           }
         }
         {

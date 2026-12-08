@@ -78,18 +78,6 @@ main: kit: entity: assignment: {
     max_members: {
       h: "Max Members"
       n: "max_members"
-      op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$INTEGER`"
-              "`$NULL`"
-            ]
-          ]
-        }
-      }
       r: true
       sh: "The maximum allowable members per team."
       t: [
@@ -103,18 +91,6 @@ main: kit: entity: assignment: {
     max_teams: {
       h: "Max Teams"
       n: "max_teams"
-      op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$INTEGER`"
-              "`$NULL`"
-            ]
-          ]
-        }
-      }
       r: true
       sh: "The maximum allowable teams for the assignment."
       t: [
@@ -190,78 +166,6 @@ main: kit: entity: assignment: {
 
   name: "assignment"
   op: {
-    list: {
-      name: "list"
-      points: [
-        {
-          co: {
-            id: "GET /classrooms/{classroom_id}/assignments"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "classroom_id"
-                or: "classroom_id"
-                r: true
-                t: "`$INTEGER`"
-              }
-            ]
-            query: [
-              {
-                ex: 1
-                explode: true
-                k: "query"
-                n: "page"
-                or: "page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: 30
-                explode: true
-                k: "query"
-                n: "per_page"
-                or: "per_page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/classrooms/{classroom_id}/assignments"
-          q: {
-            exist: [
-              "classroom_id"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "classrooms"
-            }
-            {
-              var: "classroom_id"
-            }
-            {
-              lit: "assignments"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-      ]
-    }
     load: {
       name: "load"
       points: [
@@ -317,8 +221,5 @@ main: kit: entity: assignment: {
   }
 
 
-  relations: ancestors: [
-    [path("$.main.kit.entity.classroom")]
-  ]
 
 }

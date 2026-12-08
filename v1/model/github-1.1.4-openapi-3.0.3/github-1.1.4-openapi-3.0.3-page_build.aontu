@@ -8,26 +8,66 @@ main: kit: entity: page_build: {
     commit: {
       h: "Commit"
       n: "commit"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+        load: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     created_at: {
       fo: "date-time"
       h: "Created At"
       n: "created_at"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+        load: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     duration: {
       h: "Duration"
       n: "duration"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$INTEGER`"
+        }
+        load: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
       t: "`$INTEGER`"
     }
     error: {
       h: "Error"
       n: "error"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$OBJECT`"
+        }
+        load: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
       t: "`$OBJECT`"
     }
     id: {
@@ -40,7 +80,29 @@ main: kit: entity: page_build: {
     pusher: {
       h: "Pusher"
       n: "pusher"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+        load: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       sh: "A GitHub user."
       t: [
         "`$ONE`"
@@ -60,7 +122,17 @@ main: kit: entity: page_build: {
       fo: "date-time"
       h: "Updated At"
       n: "updated_at"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+        load: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     url: {
@@ -79,6 +151,70 @@ main: kit: entity: page_build: {
 
   name: "page_build"
   op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          co: {
+            id: "POST /repos/{owner}/{repo}/pages/builds"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/repos/{owner}/{repo}/pages/builds"
+          q: {
+            exist: [
+              "owner"
+              "repo"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "pages"
+            }
+            {
+              lit: "builds"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
     list: {
       name: "list"
       points: [

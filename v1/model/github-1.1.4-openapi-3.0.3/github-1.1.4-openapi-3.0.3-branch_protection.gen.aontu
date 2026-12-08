@@ -9,12 +9,14 @@ main: kit: entity: branch_protection: {
       h: "Allow Deletions"
       n: "allow_deletions"
       r: false
+      sh: "Allows deletion of the protected branch by anyone with write access to the repository."
       t: "`$OBJECT`"
     }
     allow_force_pushes: {
       h: "Allow Force Pushes"
       n: "allow_force_pushes"
       r: false
+      sh: "Permits force pushes to the protected branch by anyone with write access to the repository."
       t: "`$OBJECT`"
     }
     allow_fork_syncing: {
@@ -28,6 +30,7 @@ main: kit: entity: branch_protection: {
       h: "Block Creations"
       n: "block_creations"
       r: false
+      sh: "If set to `true`, the `restrictions` branch protection settings which limits who can push will also block pushes which create new branches, unless the push is initiated by a user, team, or app which has the ability to push."
       t: "`$OBJECT`"
     }
     enabled: {
@@ -39,6 +42,18 @@ main: kit: entity: branch_protection: {
     enforce_admins: {
       h: "Enforce Admins"
       n: "enforce_admins"
+      op: {
+        update: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$BOOLEAN`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
       r: false
       sh: "Protected Branch Admin Enforced"
       t: "`$OBJECT`"
@@ -66,17 +81,31 @@ main: kit: entity: branch_protection: {
       h: "Required Conversation Resolution"
       n: "required_conversation_resolution"
       r: false
+      sh: "Requires all conversations on code to be resolved before a pull request can be merged into a branch that matches this rule."
       t: "`$OBJECT`"
     }
     required_linear_history: {
       h: "Required Linear History"
       n: "required_linear_history"
       r: false
+      sh: "Enforces a linear commit Git history, which prevents anyone from pushing merge commits to a branch."
       t: "`$OBJECT`"
     }
     required_pull_request_reviews: {
       h: "Required Pull Request Reviews"
       n: "required_pull_request_reviews"
+      op: {
+        update: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
       r: false
       sh: "Protected Branch Pull Request Review"
       t: "`$OBJECT`"
@@ -95,6 +124,18 @@ main: kit: entity: branch_protection: {
     required_status_checks: {
       h: "Required Status Checks"
       n: "required_status_checks"
+      op: {
+        update: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
       r: false
       sh: "Protected Branch Required Status Check"
       t: "`$OBJECT`"
@@ -102,13 +143,32 @@ main: kit: entity: branch_protection: {
     restrictions: {
       h: "Restrictions"
       n: "restrictions"
+      op: {
+        update: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
       r: false
       sh: "Branch Restriction Policy"
       t: "`$OBJECT`"
     }
     url: {
+      fo: "uri"
       h: "Url"
       n: "url"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       t: "`$STRING`"
     }
@@ -244,6 +304,99 @@ main: kit: entity: branch_protection: {
             param: {
               branch: "branch_id"
             }
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "branches"
+            }
+            {
+              var: "branch_id"
+            }
+            {
+              lit: "protection"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "allow_deletions"
+            "allow_force_pushes"
+            "allow_fork_syncing"
+            "block_creations"
+            "enforce_admins"
+            "lock_branch"
+            "required_conversation_resolution"
+            "required_linear_history"
+            "required_pull_request_reviews"
+            "required_status_checks"
+            "restrictions"
+          ]
+          co: {
+            id: "PUT /repos/{owner}/{repo}/branches/{branch}/protection"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "branch_id"
+                or: "branch"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/repos/{owner}/{repo}/branches/{branch}/protection"
+          q: {
+            exist: [
+              "branch_id"
+              "owner"
+              "repo"
+            ]
+          }
+          r: {
+            param: {
+              branch: "branch_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {

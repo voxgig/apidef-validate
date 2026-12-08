@@ -4,7 +4,7 @@
 #   learnworlds-2-openapi-3.1.0-guide.aontu
 
 guide: {
-  metrics: count: entity: 27
+  metrics: count: entity: 29
   metrics: count: path: 72
   metrics: count: method: 91
 
@@ -176,24 +176,6 @@ guide: {
       op: list: method: *GET  # array-prop:data
       op: list: transform: res: *("`body.data`")|top
       op: list: transform: page: total: *("`body.meta.totalItems`")|top
-    }
-    path: "/v2/users/{id}/courses": {  # ent=course;orig=Courses;tag=user;cmp/resolve=user;path=t/p/t/;path-over-tag;has-cmp=Users
-      rename: param: "id": *"user_id"  # parent:user
-      op: list: method: *GET  # array-prop:data
-      op: list: transform: res: *("`body.data`")|top
-      op: list: transform: page: total: *("`body.meta.totalItems`")|top
-    }
-    path: "/v2/users/{id}/courses/{cid}/progress": {  # ent=course;orig=Courses;cmp/resolve=user_progress;view-of-item=course
-      action: "progress": {}  # ent;course;verb-on-parent;progress;GET
-      rename: param: "cid": *"id"  # id-parent-ent
-      rename: param: "id": *"user_id"  # parent:user
-      op: load: method: *GET  # view
-    }
-    path: "/v2/users/{id}/courses/{cid}/reset": {  # ent=course;orig=Courses;tag=update_user_progress;cmp/resolve=update_user_progress;path=t/p/t/;noun-before-verb=courses;path-over-tag;has-cmp=Update user progress
-      action: "reset": {}  # ent;course;ent-param-2nd-last;reset;POST
-      rename: param: "cid": *"id"  # id-parent-ent
-      rename: param: "id": *"user_id"  # parent:user
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -409,6 +391,27 @@ guide: {
     }
   }
 
+  entity: user_course: {
+    path: "/v2/users/{id}/courses": {  # ent=user_course;orig=Courses;tag=user;cmp/resolve=user;path=t/p/t/;path-over-tag;has-cmp=Users;namespace-collection=user_course
+      rename: param: "id": *"user_id"  # parent:user
+      op: list: method: *GET  # array-prop:data
+      op: list: transform: res: *("`body.data`")|top
+      op: list: transform: page: total: *("`body.meta.totalItems`")|top
+    }
+    path: "/v2/users/{id}/courses/{cid}/progress": {  # ent=user_course;orig=Courses;cmp/resolve=user_progress;view-of-item=course;namespace-collection=user_course
+      action: "progress": {}  # ent;course;verb-on-parent;progress;GET
+      rename: param: "cid": *"id"  # id-parent-ent
+      rename: param: "id": *"user_id"  # parent:user
+      op: load: method: *GET  # view
+    }
+    path: "/v2/users/{id}/courses/{cid}/reset": {  # ent=user_course;orig=Courses;tag=update_user_progress;cmp/resolve=update_user_progress;path=t/p/t/;noun-before-verb=courses;verb-noun=course;namespace-collection=user_course
+      action: "reset": {}  # ent;course;verb-on-parent;reset;POST
+      rename: param: "cid": *"id"  # id-parent-ent
+      rename: param: "id": *"user_id"  # parent:user
+      op: create: method: *POST  # not-load
+    }
+  }
+
   entity: user_group: {
     path: "/v2/user_groups": {  # ent=user_group;orig=User groups;cmp/resolve=user_group;path=t/;path-primary
       op: create: method: *POST  # not-load
@@ -420,14 +423,6 @@ guide: {
       op: load: method: *GET  # end-param
       op: update: method: *PUT  # not-load
     }
-    path: "/v2/users/{id}/user-groups": {  # ent=user_group;orig=User groups;cmp/resolve=user_group_response_copy;path=t/p/t/;path-primary;has-cmp=UserGroupResponse_copy
-      rename: param: "id": *"user_id"  # parent-resource:user
-      op: list: method: *GET  # array
-    }
-    path: "/v2/users/{id}/user-role": {  # ent=user_group;orig=User groups;cmp/resolve=user_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=UserGroupResponse
-      action: "user-role": {}  # ent;user_group;action-not-parent;id;PUT
-      op: update: method: *PUT  # not-load
-    }
   }
 
   entity: user_role: {
@@ -435,10 +430,13 @@ guide: {
       op: list: method: *GET  # array-prop:data
       op: list: transform: res: *("`body.data`")|top
     }
-    path: "/v2/users/{id}/user-role": {  # ent=user_role;orig=User roles;cmp/resolve=user_role_user;path=t/p/t/;path-primary;has-cmp=UserRoleUserResponse
+    path: "/v2/users/{id}/user-role": {  # ent=user_role;orig=User roles;cmp/resolve=user_role_user;path=t/p/t/;path-primary;has-cmp=UserRoleUserResponse;path-methods=user_role/GET
+      # Switched off by the heuristic (same-path). Set `active: true` on it in guide.aontu to send it as an action.
+      action: "user-role": active: *false  # ent;user_group;action-not-parent;id;PUT
       rename: param: "id": *"user_id"  # parent-resource:user
       op: load: method: *GET  # not-list
       op: load: transform: res: *("`body.user_role`")|top
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -447,6 +445,13 @@ guide: {
       op: list: method: *GET  # array-prop:data
       op: list: transform: res: *("`body.data`")|top
       op: list: transform: page: total: *("`body.meta.totalItems`")|top
+    }
+  }
+
+  entity: user_user_group: {
+    path: "/v2/users/{id}/user-groups": {  # ent=user_user_group;orig=User groups;cmp/resolve=user_group_response_copy;path=t/p/t/;path-primary;has-cmp=UserGroupResponse_copy;namespace-collection=user_user_group
+      rename: param: "id": *"user_id"  # parent-resource:user
+      op: list: method: *GET  # array
     }
   }
 

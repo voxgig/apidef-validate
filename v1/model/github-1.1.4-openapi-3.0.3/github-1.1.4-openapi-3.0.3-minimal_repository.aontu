@@ -9,6 +9,7 @@ main: kit: entity: minimal_repository: {
       h: "Allow Auto Merge"
       n: "allow_auto_merge"
       r: false
+      sh: "Either `true` to allow auto-merge on pull requests, or `false` to disallow auto-merge."
       t: "`$BOOLEAN`"
     }
     allow_forking: {
@@ -21,18 +22,21 @@ main: kit: entity: minimal_repository: {
       h: "Allow Merge Commit"
       n: "allow_merge_commit"
       r: false
+      sh: "Either `true` to allow merging pull requests with a merge commit, or `false` to prevent merging pull requests with merge commits."
       t: "`$BOOLEAN`"
     }
     allow_rebase_merge: {
       h: "Allow Rebase Merge"
       n: "allow_rebase_merge"
       r: false
+      sh: "Either `true` to allow rebase-merging pull requests, or `false` to prevent rebase-merging."
       t: "`$BOOLEAN`"
     }
     allow_squash_merge: {
       h: "Allow Squash Merge"
       n: "allow_squash_merge"
       r: false
+      sh: "Either `true` to allow squash-merging pull requests, or `false` to prevent squash-merging."
       t: "`$BOOLEAN`"
     }
     allow_update_branch: {
@@ -58,12 +62,12 @@ main: kit: entity: minimal_repository: {
       h: "Archived"
       n: "archived"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$BOOLEAN`"
         }
       }
-      r: true
+      r: false
       t: "`$BOOLEAN`"
     }
     assignees_url: {
@@ -71,6 +75,13 @@ main: kit: entity: minimal_repository: {
       n: "assignees_url"
       r: true
       t: "`$STRING`"
+    }
+    auto_init: {
+      h: "Auto Init"
+      n: "auto_init"
+      r: false
+      sh: "Pass `true` to create an initial commit with empty README."
+      t: "`$BOOLEAN`"
     }
     blobs_url: {
       h: "Blobs Url"
@@ -88,12 +99,12 @@ main: kit: entity: minimal_repository: {
       h: "Clone Url"
       n: "clone_url"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     code_of_conduct: {
@@ -145,18 +156,12 @@ main: kit: entity: minimal_repository: {
       h: "Created At"
       n: "created_at"
       op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$STRING`"
-              "`$NULL`"
-            ]
-          ]
+        create: {
+          req: true
+          type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     custom_properties: {
@@ -170,12 +175,12 @@ main: kit: entity: minimal_repository: {
       h: "Default Branch"
       n: "default_branch"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     default_branch_only: {
@@ -189,6 +194,7 @@ main: kit: entity: minimal_repository: {
       h: "Delete Branch On Merge"
       n: "delete_branch_on_merge"
       r: false
+      sh: "Either `true` to allow automatically deleting head branches when pull requests are merged, or `false` to prevent automatic deletion."
       t: "`$BOOLEAN`"
     }
     deployments_url: {
@@ -201,7 +207,14 @@ main: kit: entity: minimal_repository: {
     description: {
       h: "Description"
       n: "description"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
+      sh: "A short description of the repository."
       t: [
         "`$ONE`"
         [
@@ -214,12 +227,12 @@ main: kit: entity: minimal_repository: {
       h: "Disabled"
       n: "disabled"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$BOOLEAN`"
         }
       }
-      r: true
+      r: false
       sh: "Returns whether or not this repository disabled."
       t: "`$BOOLEAN`"
     }
@@ -247,24 +260,24 @@ main: kit: entity: minimal_repository: {
       h: "Forks"
       n: "forks"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     forks_count: {
       h: "Forks Count"
       n: "forks_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     forks_url: {
@@ -302,97 +315,79 @@ main: kit: entity: minimal_repository: {
       h: "Git Url"
       n: "git_url"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
+      t: "`$STRING`"
+    }
+    gitignore_template: {
+      h: "Gitignore Template"
+      n: "gitignore_template"
+      r: false
+      sh: "Desired language or platform [.gitignore template](https://github.com/github/gitignore) to apply."
       t: "`$STRING`"
     }
     has_discussions: {
       h: "Has Discussions"
       n: "has_discussions"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$BOOLEAN`"
         }
       }
-      r: true
+      r: false
       t: "`$BOOLEAN`"
     }
     has_downloads: {
       h: "Has Downloads"
       n: "has_downloads"
       r: false
+      sh: "Whether downloads are enabled."
       t: "`$BOOLEAN`"
     }
     has_issues: {
       h: "Has Issues"
       n: "has_issues"
-      op: {
-        list: {
-          req: false
-          type: "`$BOOLEAN`"
-        }
-      }
-      r: true
+      r: false
+      sh: "Either `true` to enable issues for this repository or `false` to disable them."
       t: "`$BOOLEAN`"
     }
     has_pages: {
       h: "Has Pages"
       n: "has_pages"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$BOOLEAN`"
         }
       }
-      r: true
+      r: false
       t: "`$BOOLEAN`"
     }
     has_projects: {
       h: "Has Projects"
       n: "has_projects"
-      op: {
-        list: {
-          req: false
-          type: "`$BOOLEAN`"
-        }
-      }
-      r: true
+      r: false
+      sh: "Either `true` to enable projects for this repository or `false` to disable them."
       t: "`$BOOLEAN`"
     }
     has_wiki: {
       h: "Has Wiki"
       n: "has_wiki"
-      op: {
-        list: {
-          req: false
-          type: "`$BOOLEAN`"
-        }
-      }
-      r: true
+      r: false
+      sh: "Either `true` to enable the wiki for this repository or `false` to disable it."
       t: "`$BOOLEAN`"
     }
     homepage: {
       fo: "uri"
       h: "Homepage"
       n: "homepage"
-      op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$STRING`"
-              "`$NULL`"
-            ]
-          ]
-        }
-      }
-      r: true
+      r: false
+      sh: "A URL with more information about the repository."
       t: [
         "`$ONE`"
         [
@@ -426,6 +421,7 @@ main: kit: entity: minimal_repository: {
       h: "Is Template"
       n: "is_template"
       r: false
+      sh: "Either `true` to make this repo available as a template repository or `false` to prevent it."
       t: "`$BOOLEAN`"
     }
     issue_comment_url: {
@@ -462,8 +458,8 @@ main: kit: entity: minimal_repository: {
       h: "Language"
       n: "language"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: [
             "`$ONE`"
             [
@@ -473,7 +469,7 @@ main: kit: entity: minimal_repository: {
           ]
         }
       }
-      r: true
+      r: false
       t: [
         "`$ONE`"
         [
@@ -493,8 +489,8 @@ main: kit: entity: minimal_repository: {
       h: "License"
       n: "license"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: [
             "`$ONE`"
             [
@@ -504,7 +500,7 @@ main: kit: entity: minimal_repository: {
           ]
         }
       }
-      r: true
+      r: false
       sh: "License Simple"
       t: [
         "`$ONE`"
@@ -513,6 +509,13 @@ main: kit: entity: minimal_repository: {
           "`$NULL`"
         ]
       ]
+    }
+    license_template: {
+      h: "License Template"
+      n: "license_template"
+      r: false
+      sh: "Choose an [open source license template](https://choosealicense.com/) that best suits your needs, and then use the [license keyword](https://docs.github.com/articles/licensing-a-repository/#searching-github-by-license-type) as the…"
+      t: "`$STRING`"
     }
     master_branch: {
       h: "Master Branch"
@@ -552,8 +555,8 @@ main: kit: entity: minimal_repository: {
       h: "Mirror Url"
       n: "mirror_url"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: [
             "`$ONE`"
             [
@@ -563,7 +566,7 @@ main: kit: entity: minimal_repository: {
           ]
         }
       }
-      r: true
+      r: false
       t: [
         "`$ONE`"
         [
@@ -589,12 +592,12 @@ main: kit: entity: minimal_repository: {
       h: "Network Count"
       n: "network_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     node_id: {
@@ -613,24 +616,24 @@ main: kit: entity: minimal_repository: {
       h: "Open Issues"
       n: "open_issues"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     open_issues_count: {
       h: "Open Issues Count"
       n: "open_issues_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     organization: {
@@ -669,7 +672,14 @@ main: kit: entity: minimal_repository: {
     private: {
       h: "Private"
       n: "private"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
+      sh: "Whether the repository is private."
       t: "`$BOOLEAN`"
     }
     pulls_url: {
@@ -683,18 +693,12 @@ main: kit: entity: minimal_repository: {
       h: "Pushed At"
       n: "pushed_at"
       op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$STRING`"
-              "`$NULL`"
-            ]
-          ]
+        create: {
+          req: true
+          type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     releases_url: {
@@ -725,12 +729,12 @@ main: kit: entity: minimal_repository: {
       h: "Size"
       n: "size"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       sh: "The size of the repository, in kilobytes."
       t: "`$INTEGER`"
     }
@@ -759,24 +763,24 @@ main: kit: entity: minimal_repository: {
       h: "Ssh Url"
       n: "ssh_url"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     stargazers_count: {
       h: "Stargazers Count"
       n: "stargazers_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     stargazers_url: {
@@ -796,12 +800,12 @@ main: kit: entity: minimal_repository: {
       h: "Subscribers Count"
       n: "subscribers_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     subscribers_url: {
@@ -823,12 +827,12 @@ main: kit: entity: minimal_repository: {
       h: "Svn Url"
       n: "svn_url"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     tags_url: {
@@ -837,6 +841,13 @@ main: kit: entity: minimal_repository: {
       n: "tags_url"
       r: true
       t: "`$STRING`"
+    }
+    team_id: {
+      h: "Team Id"
+      n: "team_id"
+      r: false
+      sh: "The id of the team that will be granted access to this repository."
+      t: "`$INTEGER`"
     }
     teams_url: {
       fo: "uri"
@@ -887,18 +898,12 @@ main: kit: entity: minimal_repository: {
       h: "Updated At"
       n: "updated_at"
       op: {
-        list: {
-          req: false
-          type: [
-            "`$ONE`"
-            [
-              "`$STRING`"
-              "`$NULL`"
-            ]
-          ]
+        create: {
+          req: true
+          type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       t: "`$STRING`"
     }
     url: {
@@ -909,9 +914,11 @@ main: kit: entity: minimal_repository: {
       t: "`$STRING`"
     }
     use_squash_pr_title_as_default: {
+      de: true
       h: "Use Squash Pr Title As Default"
       n: "use_squash_pr_title_as_default"
       r: false
+      sh: "Either `true` to allow squash-merge commits to use pull request title, or `false` to use commit message."
       t: "`$BOOLEAN`"
     }
     visibility: {
@@ -925,24 +932,24 @@ main: kit: entity: minimal_repository: {
       h: "Watchers"
       n: "watchers"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     watchers_count: {
       h: "Watchers Count"
       n: "watchers_count"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
           type: "`$INTEGER`"
         }
       }
-      r: true
+      r: false
       t: "`$INTEGER`"
     }
     web_commit_signoff_required: {
@@ -1017,6 +1024,83 @@ main: kit: entity: minimal_repository: {
             }
             {
               lit: "forks"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "allow_auto_merge"
+            "allow_merge_commit"
+            "allow_rebase_merge"
+            "allow_squash_merge"
+            "auto_init"
+            "custom_properties"
+            "delete_branch_on_merge"
+            "description"
+            "gitignore_template"
+            "has_downloads"
+            "has_issues"
+            "has_projects"
+            "has_wiki"
+            "homepage"
+            "is_template"
+            "license_template"
+            "merge_commit_message"
+            "merge_commit_title"
+            "name"
+            "private"
+            "squash_merge_commit_message"
+            "squash_merge_commit_title"
+            "team_id"
+            "use_squash_pr_title_as_default"
+            "visibility"
+          ]
+          co: {
+            id: "POST /orgs/{org}/repos"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "org_id"
+                or: "org"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/orgs/{org}/repos"
+          q: {
+            exist: [
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              org: "org_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "repos"
             }
           ]
           t: {
