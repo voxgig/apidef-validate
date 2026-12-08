@@ -1317,3 +1317,24 @@ line applies to apidef's own builds, not to a module that requires it, so
   comparing 789 distinct goldens strictly with none skipped.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.34.0 requires what v0.33.1 did.
+
+## 2026-12-08 — apidef 8.38.1 and go/v0.34.1
+
+The pins move from 8.38.0 to 8.38.1, and from go/v0.34.0 to go/v0.34.1: one
+release on each side, shipped together from one commit (voxgig/apidef#272).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release keeps, of
+the scopes the security lists name, only those the client-credentials flow
+declares, and warns about each one it drops. Like 8.38.0, it reaches only the
+exchange such a flow declares, and no definition here declares one.
+
+### Verification
+
+- v1 `npm test` on 8.38.1 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.34.1, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.34.1 requires what v0.34.0 did.
