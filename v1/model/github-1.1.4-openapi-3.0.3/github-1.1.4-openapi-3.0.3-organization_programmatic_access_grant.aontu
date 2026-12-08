@@ -15,7 +15,13 @@ main: kit: entity: organization_programmatic_access_grant: {
     action: {
       h: "Action"
       n: "action"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "Action to apply to the fine-grained personal access token."
       t: "`$STRING`"
     }
@@ -36,7 +42,13 @@ main: kit: entity: organization_programmatic_access_grant: {
     pat_ids: {
       h: "Pat Ids"
       n: "pat_ids"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
       sh: "The IDs of the fine-grained personal access tokens."
       t: "`$ARRAY`"
     }
@@ -120,6 +132,130 @@ main: kit: entity: organization_programmatic_access_grant: {
     create: {
       name: "create"
       points: [
+        {
+          bf: [
+            "action"
+          ]
+          co: {
+            id: "POST /orgs/{org}/personal-access-tokens/{pat_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "pat_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "org_id"
+                or: "org"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/orgs/{org}/personal-access-tokens/{pat_id}"
+          q: {
+            exist: [
+              "id"
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              org: "org_id"
+              pat_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "personal-access-tokens"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "action"
+            "reason"
+          ]
+          co: {
+            id: "POST /orgs/{org}/personal-access-token-requests/{pat_request_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "pat_request_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "org_id"
+                or: "org"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/orgs/{org}/personal-access-token-requests/{pat_request_id}"
+          q: {
+            "$action": "personal_access_token_requests"
+            exist: [
+              "id"
+              "org_id"
+            ]
+          }
+          r: {
+            param: {
+              org: "org_id"
+              pat_request_id: "id"
+            }
+          }
+          s: [
+            {
+              lit: "orgs"
+            }
+            {
+              var: "org_id"
+            }
+            {
+              lit: "personal-access-token-requests"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
         {
           bf: [
             "action"

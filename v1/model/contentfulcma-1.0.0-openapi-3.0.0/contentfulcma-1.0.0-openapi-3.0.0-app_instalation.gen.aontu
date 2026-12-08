@@ -1,0 +1,102 @@
+# Entity: app_instalation
+
+main: kit: entity: app_instalation: {
+
+  alias: field: {}
+
+  fields: {
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      syn: true
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "app_instalation"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: false
+          co: {
+            id: "POST /organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "app_definition_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "organization_id"
+                or: "organization_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request"
+          q: {
+            "$action": "signed_request"
+            exist: [
+              "id"
+              "organization_id"
+            ]
+          }
+          r: {
+            param: {
+              app_definition_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "organizations"
+            }
+            {
+              var: "organization_id"
+            }
+            {
+              lit: "app_instalations"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "signed_request"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.organization")]
+  ]
+
+}

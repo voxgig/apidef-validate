@@ -24,13 +24,6 @@ main: kit: entity: api_entities_commit: {
       r: false
       t: "`$STRING`"
     }
-    branch: {
-      h: "Branch"
-      n: "branch"
-      r: true
-      sh: "Target branch name"
-      t: "`$STRING`"
-    }
     committed_date: {
       fo: "date-time"
       h: "Committed Date"
@@ -56,13 +49,6 @@ main: kit: entity: api_entities_commit: {
       n: "created_at"
       r: false
       t: "`$STRING`"
-    }
-    dry_run: {
-      h: "Dry Run"
-      n: "dry_run"
-      r: false
-      sh: "Does not commit any changes"
-      t: "`$BOOLEAN`"
     }
     extended_trailers: {
       h: "Extended Trailers"
@@ -124,162 +110,6 @@ main: kit: entity: api_entities_commit: {
     create: {
       name: "create"
       points: [
-        {
-          bf: [
-            "branch"
-            "dry_run"
-          ]
-          co: {
-            id: "POST /api/v4/projects/{id}/repository/commits/{sha}/revert"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "project_id"
-                or: "id"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "sha"
-                or: "sha"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/api/v4/projects/{id}/repository/commits/{sha}/revert"
-          q: {
-            exist: [
-              "project_id"
-              "sha"
-            ]
-          }
-          r: {
-            param: {
-              id: "project_id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "projects"
-            }
-            {
-              var: "project_id"
-            }
-            {
-              lit: "repository"
-            }
-            {
-              lit: "commits"
-            }
-            {
-              var: "sha"
-            }
-            {
-              lit: "revert"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          bf: [
-            "branch"
-            "dry_run"
-            "message"
-          ]
-          co: {
-            id: "POST /api/v4/projects/{id}/repository/commits/{sha}/cherry_pick"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "project_id"
-                or: "id"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "sha"
-                or: "sha"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick"
-          q: {
-            "$action": "cherry_pick"
-            exist: [
-              "project_id"
-              "sha"
-            ]
-          }
-          r: {
-            param: {
-              id: "project_id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "projects"
-            }
-            {
-              var: "project_id"
-            }
-            {
-              lit: "repository"
-            }
-            {
-              lit: "commits"
-            }
-            {
-              var: "sha"
-            }
-            {
-              lit: "cherry_pick"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
         {
           bf: [
             "commits"
@@ -524,7 +354,6 @@ main: kit: entity: api_entities_commit: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.project") path("$.main.kit.entity.merge_request")]
-    [path("$.main.kit.entity.project") path("$.main.kit.entity.commit")]
   ]
 
 }

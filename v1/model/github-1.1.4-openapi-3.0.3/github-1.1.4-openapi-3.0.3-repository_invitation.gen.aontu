@@ -65,13 +65,6 @@ main: kit: entity: repository_invitation: {
       r: true
       t: "`$STRING`"
     }
-    permission: {
-      h: "Permission"
-      n: "permission"
-      r: false
-      sh: "The permission to grant the collaborator."
-      t: "`$STRING`"
-    }
     permissions: {
       h: "Permissions"
       n: "permissions"
@@ -157,57 +150,6 @@ main: kit: entity: repository_invitation: {
         }
       ]
     }
-    patch: {
-      name: "patch"
-      points: [
-        {
-          co: {
-            id: "PATCH /user/repository_invitations/{invitation_id}"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "id"
-                or: "invitation_id"
-                r: true
-                t: "`$INTEGER`"
-              }
-            ]
-          }
-          m: "PATCH"
-          o: "/user/repository_invitations/{invitation_id}"
-          q: {
-            exist: [
-              "id"
-            ]
-          }
-          r: {
-            param: {
-              invitation_id: "id"
-            }
-          }
-          s: [
-            {
-              lit: "user"
-            }
-            {
-              lit: "repository_invitations"
-            }
-            {
-              var: "id"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-      ]
-    }
     remove: {
       name: "remove"
       points: [
@@ -263,11 +205,8 @@ main: kit: entity: repository_invitation: {
       name: "update"
       points: [
         {
-          bf: [
-            "permission"
-          ]
           co: {
-            id: "PUT /repos/{owner}/{repo}/collaborators/{username}"
+            id: "PATCH /user/repository_invitations/{invitation_id}"
             source: "openapi3"
             version: 2
           }
@@ -276,55 +215,34 @@ main: kit: entity: repository_invitation: {
             params: [
               {
                 k: "param"
-                n: "owner"
-                or: "owner"
+                n: "id"
+                or: "invitation_id"
                 r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "username"
-                or: "username"
-                r: true
-                t: "`$STRING`"
+                t: "`$INTEGER`"
               }
             ]
           }
-          m: "PUT"
-          o: "/repos/{owner}/{repo}/collaborators/{username}"
+          m: "PATCH"
+          o: "/user/repository_invitations/{invitation_id}"
           q: {
             exist: [
-              "owner"
-              "repo"
-              "username"
+              "id"
             ]
           }
-          rs: {
-            kind: "json"
-            media: "application/json"
+          r: {
+            param: {
+              invitation_id: "id"
+            }
           }
           s: [
             {
-              lit: "repos"
+              lit: "user"
             }
             {
-              var: "owner"
+              lit: "repository_invitations"
             }
             {
-              var: "repo"
-            }
-            {
-              lit: "collaborators"
-            }
-            {
-              var: "username"
+              var: "id"
             }
           ]
           t: {
@@ -337,8 +255,5 @@ main: kit: entity: repository_invitation: {
   }
 
 
-  relations: ancestors: [
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.collaborator")]
-  ]
 
 }

@@ -4,26 +4,16 @@
 #   gitlab-v4-swagger-2.0-guide.aontu
 
 guide: {
-  metrics: count: entity: 229
+  metrics: count: entity: 250
   metrics: count: path: 861
   metrics: count: method: 1106
 
   entity: access_request: {
-    path: "/api/v4/groups/{id}/access_requests/{user_id}": {  # ent=access_request;orig=access_requests;tag=access_request;cmp/resolve=access_request;path=t/p/;path-primary
-      rename: param: "id": *"group_id"  # parent:group
-      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/access_request
-      op: remove: method: *DELETE  # not-load
-    }
     path: "/api/v4/groups/{id}/access_requests/{user_id}/approve": {  # ent=access_request;orig=access_requests;cmp/resolve=api_entities_access_requester;sub-write=access_request
       action: "approve": {}  # ent;access_request;verb-on-parent;approve;PUT
       rename: param: "id": *"group_id"  # parent:group
       rename: param: "user_id": *"id"  # id-parent-ent
       op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/access_requests/{user_id}": {  # ent=access_request;orig=access_requests;tag=access_request;cmp/resolve=access_request;path=t/p/;path-primary
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/access_request
-      op: remove: method: *DELETE  # not-load
     }
     path: "/api/v4/projects/{id}/access_requests/{user_id}/approve": {  # ent=access_request;orig=access_requests;cmp/resolve=api_entities_access_requester;sub-write=access_request
       action: "approve": {}  # ent;access_request;verb-on-parent;approve;PUT
@@ -33,11 +23,64 @@ guide: {
     }
   }
 
-  entity: allowlist: {
-    path: "/api/v4/projects/{id}/job_token_scope/allowlist/{target_project_id}": {  # ent=allowlist;orig=projects_job_token_scope;tag=projects_job_token_scope;cmp/resolve=projects_job_token_scope;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "target_project_id": *"id"  # end-id;DELETE;parent=true/allowlist
+  entity: admin_cluster: {
+    path: "/api/v4/admin/clusters": {  # ent=admin_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/;path-over-wrapper=API_Entities_Cluster;namespace-collection=admin_cluster
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/admin/clusters/add": {  # ent=admin_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/;noun-before-verb=clusters;verb-noun=cluster;namespace-collection=admin_cluster
+      action: "add": {}  # ent;cluster;no-param;add;POST
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/admin/clusters/{cluster_id}": {  # ent=admin_cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary;namespace-collection=admin_cluster
+      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
+      op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
+  entity: alert_management_alert_metric_image: {
+    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images": {  # ent=alert_management_alert_metric_image;orig=API_Entities_MetricImage;cmp/resolve=api_entities_metric_image;path=t/p/t/;path-over-wrapper=API_Entities_MetricImage;has-cmp=API_Entities_MetricImage;namespace-collection=alert_management_alert_metric_image
+      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize": {  # ent=alert_management_alert_metric_image;orig=API_Entities_MetricImage;tag=alert_management;cmp/resolve=alert_management;verb-of-item=metric_image;namespace-collection=alert_management_alert_metric_image
+      action: "authorize": {}  # ent;metric_image;verb-on-parent;authorize;POST
+      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}": {  # ent=alert_management_alert_metric_image;orig=API_Entities_MetricImage;tag=alert_management;cmp/resolve=alert_management;path=t/p/;path-over-tag;namespace-collection=alert_management_alert_metric_image
+      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "metric_image_id": *"id"  # end-id;PUT;parent=true/metric_image
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
+  entity: api_commit: {
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick": {  # ent=api_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_commit;has-cmp=API_Entities_Commit
+      action: "cherry_pick": {}  # ent;api_commit;shared-selector;/api/v4/projects/{id}/repository/commits/{sha}/revert
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/revert": {  # ent=api_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_commit;has-cmp=API_Entities_Commit
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: api_debian_distribution: {
+    path: "/api/v4/groups/{id}/-/debian_distributions/{codename}/key.asc": {  # ent=api_debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_debian_distribution;has-cmp=API_Entities_Packages_Debian_Distribution
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # not-list
+    }
+    path: "/api/v4/projects/{id}/debian_distributions/{codename}/key.asc": {  # ent=api_debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_debian_distribution;has-cmp=API_Entities_Packages_Debian_Distribution
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # not-list
     }
   }
 
@@ -48,18 +91,21 @@ guide: {
       op: list: method: *GET  # array-prop:custom_attributes
       op: list: transform: res: *("`body.custom_attributes`")|top
     }
+    path: "/api/v4/groups/{id}/access_requests/{user_id}": {  # ent=api_entities_access_requester;orig=API_Entities_AccessRequester;tag=access_request;cmp/resolve=access_request;path=t/p/;path-primary;path-methods=api_entities_access_requester/GET
+      rename: param: "id": *"group_id"  # parent:group
+      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/access_request
+      op: remove: method: *DELETE  # not-load
+    }
     path: "/api/v4/projects/{id}/access_requests": {  # ent=api_entities_access_requester;orig=API_Entities_AccessRequester;cmp/resolve=api_entities_access_requester;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_AccessRequester
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array-prop:custom_attributes
       op: list: transform: res: *("`body.custom_attributes`")|top
     }
-  }
-
-  entity: api_entities_basic_group_detail: {
-    path: "/api/v4/projects/{id}/job_token_scope/groups_allowlist": {  # ent=api_entities_basic_group_detail;orig=API_Entities_BasicGroupDetails;cmp/resolve=api_entities_basic_group_detail;path=t/;cmp-primary;cmp-infreq
+    path: "/api/v4/projects/{id}/access_requests/{user_id}": {  # ent=api_entities_access_requester;orig=API_Entities_AccessRequester;tag=access_request;cmp/resolve=access_request;path=t/p/;path-primary;path-methods=api_entities_access_requester/GET
       rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
+      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/access_request
+      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -69,10 +115,22 @@ guide: {
       op: create: method: *POST  # not-load
       op: load: method: *GET  # not-list
     }
-    path: "/api/v4/projects/{id}/job_token_scope/groups_allowlist": {  # ent=api_entities_basic_project_detail;orig=API_Entities_BasicProjectDetails;cmp/resolve=api_entities_basic_project_detail;path=t/;cmp-primary;cmp-infreq
+    path: "/api/v4/projects/{id}/job_token_scope/allowlist/{target_project_id}": {  # ent=api_entities_basic_project_detail;orig=API_Entities_BasicProjectDetails;tag=projects_job_token_scope;cmp/resolve=projects_job_token_scope;path=t/p/;path-over-tag;path-methods=api_entities_basic_project_detail/GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "target_project_id": *"id"  # end-id;DELETE;parent=true/allowlist
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/api/v4/projects/{id}/job_token_scope/groups_allowlist": {  # ent=api_entities_basic_project_detail;orig=API_Entities_BasicProjectDetails;cmp/resolve=api_entities_basic_project_detail;path=t/;cmp-primary;cmp-infreq;path-methods=api_entities_basic_project_detail/GET
       action: "groups_allowlist": {}  # ent;api_entities_basic_project_detail;shared-selector;/api/v4/projects/{id}/job_token_scope/allowlist
       rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
       op: load: method: *GET  # not-list
+    }
+    path: "/api/v4/projects/{id}/job_token_scope/groups_allowlist/{target_group_id}": {  # ent=api_entities_basic_project_detail;orig=API_Entities_BasicProjectDetails;tag=projects_job_token_scope;cmp/resolve=projects_job_token_scope;path=t/p/;path-over-tag;path-methods=api_entities_basic_project_detail/GET
+      action: "groups_allowlist": {}  # ent;api_entities_basic_project_detail;shared-selector;/api/v4/projects/{id}/job_token_scope/allowlist/{target_project_id}
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "target_group_id": *"id"  # end-id;DELETE;parent=true/groups_allowlist
+      op: remove: method: *DELETE  # not-load
     }
     path: "/api/v4/users/{user_id}/contributed_projects": {  # ent=api_entities_basic_project_detail;orig=API_Entities_BasicProjectDetails;cmp/resolve=api_entities_basic_project_detail;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_BasicProjectDetails
       action: "contributed_projects": {}  # ent;api_entities_basic_project_detail;shared-selector;/api/v4/users/{user_id}/starred_projects
@@ -87,25 +145,6 @@ guide: {
     path: "/api/v4/integrations/jira_connect/subscriptions": {  # ent=api_entities_basic_success;orig=API_Entities_BasicSuccess;cmp/resolve=api_entities_basic_success;path=t/;cmp-primary;cmp-infreq
       op: create: method: *POST  # not-load
       op: create: transform: res: *("`body.success`")|top
-    }
-  }
-
-  entity: api_entities_ci_job: {
-    path: "/api/v4/job/allowed_agents": {  # ent=api_entities_ci_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array-prop:artifacts;array-prop:tag_list
-    }
-    path: "/api/v4/projects/{id}/jobs/{job_id}/artifacts/keep": {  # ent=api_entities_ci_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/;cmp-primary;cmp-infreq
-      action: "artifacts_keep": {}  # ent;api_entities_ci_job;shared-selector;/api/v4/projects/{id}/jobs/{job_id}/erase
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/jobs/{job_id}/erase": {  # ent=api_entities_ci_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Ci_Job
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/jobs/{job_id}/trace": {  # ent=api_entities_ci_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Ci_Job
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # not-list
     }
   }
 
@@ -128,12 +167,6 @@ guide: {
     }
   }
 
-  entity: api_entities_ci_runner: {
-    path: "/api/v4/runners/all": {  # ent=api_entities_ci_runner;orig=API_Entities_Ci_Runner;cmp/resolve=api_entities_ci_runner;path=t/;cmp-primary;cmp-infreq
-      op: load: method: *GET  # not-list
-    }
-  }
-
   entity: api_entities_commit: {
     path: "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/context_commits": {  # ent=api_entities_commit;orig=API_Entities_Commit;tag=merge_request;cmp/resolve=merge_request;singleton=api_entities_commit
       action: "context_commit": {}  # ent;api_entities_commit;ent-param-2nd-last;context_commits;DELETE
@@ -142,15 +175,6 @@ guide: {
       op: create: method: *POST  # not-load
       op: load: method: *GET
       op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/cherry_pick": {  # ent=api_entities_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Commit
-      action: "cherry_pick": {}  # ent;api_entities_commit;shared-selector;/api/v4/projects/{id}/repository/commits/{sha}/revert
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/revert": {  # ent=api_entities_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Commit
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -175,15 +199,6 @@ guide: {
     }
   }
 
-  entity: api_entities_error_tracking_project_setting: {
-    path: "/api/v4/projects/{id}/error_tracking/settings": {  # ent=api_entities_error_tracking_project_setting;orig=API_Entities_ErrorTracking_ProjectSetting;cmp/resolve=api_entities_error_tracking_project_setting;singleton=api_entities_error_tracking_project_setting
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET
-      op: patch: method: *PATCH  # not-load
-      op: update: method: *PUT  # not-load
-    }
-  }
-
   entity: api_entities_go_module_version: {
     path: "/api/v4/projects/{id}/packages/go/*module_name/@v/{module_version}.info": {  # ent=api_entities_go_module_version;orig=API_Entities_GoModuleVersion;cmp/resolve=api_entities_go_module_version;short-literal;answers=api_entities_go_module_version
       rename: param: "id": *"project_id"  # parent:project
@@ -192,30 +207,6 @@ guide: {
   }
 
   entity: api_entities_group: {
-    path: "/api/v4/groups/{id}/descendant_groups": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Group
-      action: "descendant_groups": {}  # ent;api_entities_group;shared-selector;/api/v4/groups/{id}/subgroups
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/groups/{id}/groups/shared": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/;cmp-primary;cmp-infreq
-      action: "shared": {}  # ent;api_entities_group;shared-selector;/api/v4/groups/{id}/subgroups
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/groups/{id}/invited_groups": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Group
-      action: "invited_groups": {}  # ent;api_entities_group;shared-selector;/api/v4/groups/{id}/subgroups
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/groups/{id}/subgroups": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Group
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/groups/{id}/transfer_locations": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Group
-      action: "transfer_locations": {}  # ent;api_entities_group;shared-selector;/api/v4/groups/{id}/subgroups
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
     path: "/api/v4/projects/{id}/invited_groups": {  # ent=api_entities_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Group
       rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
@@ -227,13 +218,12 @@ guide: {
   }
 
   entity: api_entities_group_detail: {
-    path: "/api/v4/groups/{id}/projects/{project_id}": {  # ent=api_entities_group_detail;orig=API_Entities_GroupDetail;cmp/resolve=api_entities_group_detail;path=t/p/;cmp-primary;cmp-infreq
-      rename: param: "id": *"group_id"  # parent:group
-      op: create: method: *POST  # not-load
-    }
     path: "/api/v4/groups/{id}/share": {  # ent=api_entities_group_detail;orig=API_Entities_GroupDetail;cmp/resolve=api_entities_group_detail;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_GroupDetail
       rename: param: "id": *"group_id"  # parent:group
       op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/groups/{id}/share/{group_id}": {  # ent=api_entities_group_detail;orig=API_Entities_GroupDetail;tag=group;cmp/resolve=group;path=t/p/;cmp-primary;cmp-infreq;path-methods=api_entities_group_detail/majority
+      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -1064,23 +1054,12 @@ guide: {
   entity: api_entities_member: {
     path: "/api/v4/groups/{id}/billable_members": {  # ent=api_entities_member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Member
       rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array-prop:custom_attributes
+      op: load: method: *GET  # array-prop:custom_attributes;one-record
     }
-    path: "/api/v4/groups/{id}/members/all/{user_id}": {  # ent=api_entities_member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/;cmp-record=API_Entities_Member;collection-action=all
-      action: "all": {}  # ent;api_entities_member;collection;all;GET
+    path: "/api/v4/groups/{id}/billable_members/{user_id}": {  # ent=api_entities_member;orig=API_Entities_Member;tag=group;cmp/resolve=group;path=t/p/;path-over-tag;path-methods=api_entities_member/GET
       rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # end-param
-    }
-    path: "/api/v4/groups/{id}/members/{user_id}/override": {  # ent=api_entities_member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Member
-      rename: param: "id": *"group_id"  # parent:group
-      rename: param: "user_id": *"member_id"  # parent:member
-      op: create: method: *POST  # not-load
+      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/billable_member
       op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/members/all/{user_id}": {  # ent=api_entities_member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/;cmp-record=API_Entities_Member;collection-action=all
-      action: "all": {}  # ent;api_entities_member;collection;all;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # end-param
     }
   }
 
@@ -1188,30 +1167,28 @@ guide: {
     }
   }
 
-  entity: api_entities_npm_package: {
-    path: "/api/v4/groups/{id}/-/packages/npm/*package_name": {  # ent=api_entities_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # not-list
-    }
-    path: "/api/v4/packages/npm/*package_name": {  # ent=api_entities_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq
-      op: load: method: *GET  # not-list
-    }
-    path: "/api/v4/projects/{id}/packages/npm/*package_name": {  # ent=api_entities_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # not-list
-    }
-  }
-
   entity: api_entities_npm_package_tag: {
     path: "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags": {  # ent=api_entities_npm_package_tag;orig=API_Entities_NpmPackageTag;cmp/resolve=api_entities_npm_package_tag;path=t/;cmp-primary;cmp-infreq
       rename: param: "id": *"group_id"  # parent:group
       op: load: method: *GET  # not-list
       op: load: transform: res: *("`body.dist_tags`")|top
     }
+    path: "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags/{tag}": {  # ent=api_entities_npm_package_tag;orig=API_Entities_NpmPackageTag;tag=npm_package;cmp/resolve=npm_package;path=t/p/;path-over-tag;path-methods=api_entities_npm_package_tag/GET
+      rename: param: "id": *"group_id"  # parent:group
+      rename: param: "tag": *"id"  # end-id;PUT;parent=true/dist_tag
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
     path: "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags": {  # ent=api_entities_npm_package_tag;orig=API_Entities_NpmPackageTag;cmp/resolve=api_entities_npm_package_tag;path=t/;cmp-primary;cmp-infreq
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # not-list
       op: load: transform: res: *("`body.dist_tags`")|top
+    }
+    path: "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags/{tag}": {  # ent=api_entities_npm_package_tag;orig=API_Entities_NpmPackageTag;tag=npm_package;cmp/resolve=npm_package;path=t/p/;path-over-tag;path-methods=api_entities_npm_package_tag/GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "tag": *"id"  # end-id;PUT;parent=true/dist_tag
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -1222,68 +1199,24 @@ guide: {
     }
   }
 
-  entity: api_entities_packages_debian_distribution: {
-    path: "/api/v4/groups/{id}/-/debian_distributions/{codename}/key.asc": {  # ent=api_entities_packages_debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Packages_Debian_Distribution
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # not-list
-    }
-    path: "/api/v4/projects/{id}/debian_distributions/{codename}/key.asc": {  # ent=api_entities_packages_debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Packages_Debian_Distribution
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # not-list
-    }
-  }
-
-  entity: api_entities_personal_access_token: {
-    path: "/api/v4/personal_access_tokens/self/associations": {  # ent=api_entities_personal_access_token;orig=API_Entities_PersonalAccessToken;cmp/resolve=api_entities_personal_access_token;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array-prop:scopes
-      op: list: transform: res: *("`body.scopes`")|top
-    }
-  }
-
   entity: api_entities_personal_access_token_with_last_used_ip: {
     path: "/api/v4/personal_access_tokens/self": {  # ent=api_entities_personal_access_token_with_last_used_ip;orig=API_Entities_PersonalAccessTokenWithLastUsedIps;tag=personal_access_token;cmp/resolve=personal_access_token;same-path-tag=api_entities_personal_access_token_with_last_used_ip/GET
       op: load: method: *GET  # not-list
       op: remove: method: *DELETE  # not-load
     }
-    path: "/api/v4/personal_access_tokens/self/rotate": {  # ent=api_entities_personal_access_token_with_last_used_ip;orig=API_Entities_PersonalAccessTokenWithLastUsedIps;cmp/resolve=api_entities_personal_access_token_with_token;path=t/;cmp-primary;cmp-infreq;command=api_v4_personal_access_tokens_self_rotate
-      action: "rotate": {}  # ent;api_entities_personal_access_token_with_last_used_ip;command;api_v4_personal_access_tokens_self_rotate
+    path: "/api/v4/personal_access_tokens/self/rotate": {  # ent=api_entities_personal_access_token_with_last_used_ip;orig=API_Entities_PersonalAccessTokenWithLastUsedIps;cmp/resolve=api_entities_personal_access_token_with_token;path=t/;noun-before-verb=self;verb-noun=self
+      action: "rotate": {}  # ent;self;no-param;rotate;POST
       op: create: method: *POST  # not-load
     }
   }
 
-  entity: api_entities_project: {
-    path: "/api/v4/groups/{id}/projects/shared": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/;cmp-primary;cmp-infreq
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/user/{user_id}": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/;cmp-primary;cmp-infreq
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/fork": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Project
+  entity: api_entities_project_group_link: {
+    path: "/api/v4/projects/{id}/share": {  # ent=api_entities_project_group_link;orig=API_Entities_ProjectGroupLink;cmp/resolve=api_entities_project_group_link;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_ProjectGroupLink
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/fork/{forked_from_id}": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/;cmp-primary;cmp-infreq
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/forks": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Project
-      rename: param: "id": *"project_id"  # parent:project
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/star": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Project
-      action: "star": {}  # ent;api_entities_project;shared-selector;/api/v4/projects/{id}/fork
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/transfer": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Project
-      rename: param: "id": *"project_id"  # parent:project
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/unstar": {  # ent=api_entities_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Project
-      action: "unstar": {}  # ent;api_entities_project;shared-selector;/api/v4/projects/{id}/fork
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
+    path: "/api/v4/projects/{id}/share/{group_id}": {  # ent=api_entities_project_group_link;orig=API_Entities_ProjectGroupLink;tag=project;cmp/resolve=project;path=t/p/;cmp-primary;cmp-infreq;path-methods=api_entities_project_group_link/majority
+      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -1297,19 +1230,7 @@ guide: {
     }
     path: "/api/v4/projects/{id}/relation-imports": {  # ent=api_entities_project_import_status;orig=API_Entities_ProjectImportStatus;cmp/resolve=api_entities_project_import_status;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_ProjectImportStatus
       rename: param: "id": *"project_id"  # parent:project
-      op: list: method: *GET  # array-prop:failed_relations
-    }
-  }
-
-  entity: api_entities_project_snippet: {
-    path: "/api/v4/projects/{id}/snippets/{snippet_id}/files/{ref}/{file_path}/raw": {  # ent=api_entities_project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=p/t/;cmp-primary;cmp-infreq
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "ref": *"file_id"  # not-primary
-      op: load: method: *GET  # not-list
-    }
-    path: "/api/v4/projects/{id}/snippets/{snippet_id}/raw": {  # ent=api_entities_project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_ProjectSnippet
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # not-list
+      op: load: method: *GET  # array-prop:failed_relations;one-record
     }
   }
 
@@ -1317,26 +1238,6 @@ guide: {
     path: "/api/v4/projects/{id}/transfer_locations": {  # ent=api_entities_public_group_detail;orig=API_Entities_PublicGroupDetails;cmp/resolve=api_entities_public_group_detail;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_PublicGroupDetails
       rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
-    }
-  }
-
-  entity: api_entities_related_issue: {
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/links": {  # ent=api_entities_related_issue;orig=API_Entities_RelatedIssue;cmp/resolve=api_entities_related_issue;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_RelatedIssue
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      op: list: method: *GET  # array
-    }
-  }
-
-  entity: api_entities_snippet: {
-    path: "/api/v4/snippets/all": {  # ent=api_entities_snippet;orig=API_Entities_Snippet;cmp/resolve=api_entities_snippet;path=t/;cmp-primary;cmp-infreq
-      op: list: method: *GET  # array
-    }
-  }
-
-  entity: api_entities_suggestion: {
-    path: "/api/v4/suggestions/batch_apply": {  # ent=api_entities_suggestion;orig=API_Entities_Suggestion;cmp/resolve=api_entities_suggestion;path=t/;cmp-primary;cmp-infreq
-      op: update: method: *PUT  # not-load
     }
   }
 
@@ -1360,9 +1261,8 @@ guide: {
 
   entity: api_entities_user_public: {
     path: "/api/v4/groups/{id}/provisioned_users": {  # ent=api_entities_user_public;orig=API_Entities_UserPublic;cmp/resolve=api_entities_user_public;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_UserPublic
-      action: "provisioned_users": {}  # ent;api_entities_user_public;shared-selector;/api/v4/groups/{id}/saml_users
       rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array-prop:custom_attributes
+      op: load: method: *GET  # array-prop:custom_attributes;one-record
     }
     path: "/api/v4/groups/{id}/saml_users": {  # ent=api_entities_user_public;orig=API_Entities_UserPublic;cmp/resolve=api_entities_user_public;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_UserPublic
       rename: param: "id": *"group_id"  # parent:group
@@ -1370,9 +1270,166 @@ guide: {
     }
   }
 
-  entity: api_v4_admin_migrations_timestamp_mark: {
-    path: "/api/v4/admin/migrations/{timestamp}/mark": {  # ent=api_v4_admin_migrations_timestamp_mark;orig=migrations;tag=migration;cmp/resolve=migration;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=migrations;command=api_v4_admin_migrations_timestamp_mark
+  entity: api_error_tracking_project_setting: {
+    path: "/api/v4/projects/{id}/error_tracking/settings": {  # ent=api_error_tracking_project_setting;orig=API_Entities_ErrorTracking_ProjectSetting;cmp/resolve=api_entities_error_tracking_project_setting;singleton=api_error_tracking_project_setting
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET
+      op: patch: method: *PATCH  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
+  entity: api_group: {
+    path: "/api/v4/groups/{id}/descendant_groups": {  # ent=api_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_group;has-cmp=API_Entities_Group
+      action: "descendant_groups": {}  # ent;api_group;shared-selector;/api/v4/groups/{id}/subgroups
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/groups/shared": {  # ent=api_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/;cmp-primary;cmp-infreq;shown=api_group
+      action: "shared": {}  # ent;api_group;shared-selector;/api/v4/groups/{id}/subgroups
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/invited_groups": {  # ent=api_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_group;has-cmp=API_Entities_Group
+      action: "invited_groups": {}  # ent;api_group;shared-selector;/api/v4/groups/{id}/subgroups
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/subgroups": {  # ent=api_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_group;has-cmp=API_Entities_Group
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/transfer_locations": {  # ent=api_group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_group;has-cmp=API_Entities_Group
+      action: "transfer_locations": {}  # ent;api_group;shared-selector;/api/v4/groups/{id}/subgroups
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: api_issue: {
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/links": {  # ent=api_issue;orig=API_Entities_RelatedIssue;cmp/resolve=api_entities_related_issue;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_issue;has-cmp=API_Entities_RelatedIssue;path-methods=api_issue/GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "issue_iid": *"issue_id"  # parent:issue
       op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}": {  # ent=api_issue;orig=API_Entities_RelatedIssue;tag=issue_link;cmp/resolve=issue_link;path=t/p/;path-over-tag;path-methods=api_issue/GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "issue_iid": *"issue_id"  # parent:issue
+      rename: param: "issue_link_id": *"id"  # end-id;GET;parent=true/link
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: api_job: {
+    path: "/api/v4/job/allowed_agents": {  # ent=api_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/;cmp-primary;cmp-infreq;shown=api_job
+      op: load: method: *GET  # array-prop:artifacts;array-prop:tag_list;one-record
+    }
+    path: "/api/v4/projects/{id}/jobs/{job_id}/artifacts/keep": {  # ent=api_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/;cmp-primary;cmp-infreq;shown=api_job
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/jobs/{job_id}/trace": {  # ent=api_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_job;has-cmp=API_Entities_Ci_Job
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: api_member: {
+    path: "/api/v4/groups/{id}/members/{user_id}/override": {  # ent=api_member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_member;has-cmp=API_Entities_Member
+      rename: param: "id": *"group_id"  # parent:group
+      rename: param: "user_id": *"member_id"  # parent:member
+      op: create: method: *POST  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: api_npm_package: {
+    path: "/api/v4/groups/{id}/-/packages/npm/*package_name": {  # ent=api_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq;shown=api_npm_package
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # not-list
+    }
+    path: "/api/v4/packages/npm/*package_name": {  # ent=api_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq;shown=api_npm_package
+      op: load: method: *GET  # not-list
+    }
+    path: "/api/v4/projects/{id}/packages/npm/*package_name": {  # ent=api_npm_package;orig=API_Entities_NpmPackage;cmp/resolve=api_entities_npm_package;path=t/;cmp-primary;cmp-infreq;shown=api_npm_package
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: api_personal_access_token: {
+    path: "/api/v4/personal_access_tokens/self/associations": {  # ent=api_personal_access_token;orig=API_Entities_PersonalAccessToken;cmp/resolve=api_entities_personal_access_token;path=t/;cmp-primary;cmp-infreq;shown=api_personal_access_token
+      op: list: method: *GET  # array-prop:scopes
+      op: list: transform: res: *("`body.scopes`")|top
+    }
+  }
+
+  entity: api_project: {
+    path: "/api/v4/groups/{id}/projects/shared": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/;cmp-primary;cmp-infreq;shown=api_project
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/user/{user_id}": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/;cmp-primary;cmp-infreq;shown=api_project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/fork": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project;has-cmp=API_Entities_Project;path-methods=api_project/majority
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/api/v4/projects/{id}/fork/{forked_from_id}": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/;cmp-primary;cmp-infreq;shown=api_project
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/forks": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project;has-cmp=API_Entities_Project
+      rename: param: "id": *"project_id"  # parent:project
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/star": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project;has-cmp=API_Entities_Project
+      action: "star": {}  # ent;api_project;shared-selector;/api/v4/projects/{id}/fork
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/transfer": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project;has-cmp=API_Entities_Project
+      rename: param: "id": *"project_id"  # parent:project
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/unstar": {  # ent=api_project;orig=API_Entities_Project;cmp/resolve=api_entities_project;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project;has-cmp=API_Entities_Project
+      action: "unstar": {}  # ent;api_project;shared-selector;/api/v4/projects/{id}/fork
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: api_project_snippet: {
+    path: "/api/v4/projects/{id}/snippets/{snippet_id}/files/{ref}/{file_path}/raw": {  # ent=api_project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=p/t/;cmp-primary;cmp-infreq;shown=api_project_snippet
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "ref": *"file_id"  # not-primary
+      op: load: method: *GET  # not-list
+    }
+    path: "/api/v4/projects/{id}/snippets/{snippet_id}/raw": {  # ent=api_project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_project_snippet;has-cmp=API_Entities_ProjectSnippet
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: api_runner: {
+    path: "/api/v4/runners/all": {  # ent=api_runner;orig=API_Entities_Ci_Runner;cmp/resolve=api_entities_ci_runner;path=t/;cmp-primary;cmp-infreq;shown=api_runner
+      op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: api_snippet: {
+    path: "/api/v4/snippets/all": {  # ent=api_snippet;orig=API_Entities_Snippet;cmp/resolve=api_entities_snippet;path=t/;cmp-primary;cmp-infreq;shown=api_snippet
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: api_suggestion: {
+    path: "/api/v4/suggestions/batch_apply": {  # ent=api_suggestion;orig=API_Entities_Suggestion;cmp/resolve=api_entities_suggestion;path=t/;cmp-primary;cmp-infreq;shown=api_suggestion
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -1402,13 +1459,6 @@ guide: {
 
   entity: api_v4_geo_status: {
     path: "/api/v4/geo/status": {  # ent=api_v4_geo_status;orig=EE_API_Entities_GeoNodeStatus;cmp/resolve=ee_api_entities_geo_node_status;path=t/;path-over-wrapper=EE_API_Entities_GeoNodeStatus;command=api_v4_geo_status
-      op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: api_v4_groups_id_access_tokens_self_rotate: {
-    path: "/api/v4/groups/{id}/access_tokens/self/rotate": {  # ent=api_v4_groups_id_access_tokens_self_rotate;orig=API_Entities_ResourceAccessTokenWithToken;cmp/resolve=api_entities_resource_access_token_with_token;path=t/;cmp-primary;cmp-infreq;command=api_v4_groups_id_access_tokens_self_rotate
-      rename: param: "id": *"group_id"  # parent:group
       op: create: method: *POST  # not-load
     }
   }
@@ -1456,16 +1506,12 @@ guide: {
   }
 
   entity: api_v4_namespaces_id_storage_limit_exclusion: {
-    path: "/api/v4/namespaces/{id}/storage/limit_exclusion": {  # ent=api_v4_namespaces_id_storage_limit_exclusion;orig=API_Entities_Namespaces_Storage_LimitExclusion;cmp/resolve=api_entities_namespaces_storage_limit_exclusion;path=t/;path-over-wrapper=API_Entities_Namespaces_Storage_LimitExclusion;command=api_v4_namespaces_id_storage_limit_exclusion
+    path: "/api/v4/namespaces/{id}/storage/limit_exclusion": {  # ent=api_v4_namespaces_id_storage_limit_exclusion;orig=API_Entities_Namespaces_Storage_LimitExclusion;cmp/resolve=api_entities_namespaces_storage_limit_exclusion;path=t/;path-over-wrapper=API_Entities_Namespaces_Storage_LimitExclusion;command=api_v4_namespaces_id_storage_limit_exclusion;path-methods=api_v4_namespaces_id_storage_limit_exclusion/majority
+      # Switched off by the heuristic (same-path). Set `active: true` on it in guide.aontu to send it as an action.
+      action: "storage_limit_exclusion": active: *false  # ent;namespace;ent-param-3rd-last;storage/limit_exclusion;DELETE
       rename: param: "id": *"namespace_id"  # parent:namespace
       op: create: method: *POST  # not-load
-    }
-  }
-
-  entity: api_v4_projects_id_access_tokens_self_rotate: {
-    path: "/api/v4/projects/{id}/access_tokens/self/rotate": {  # ent=api_v4_projects_id_access_tokens_self_rotate;orig=API_Entities_ResourceAccessTokenWithToken;cmp/resolve=api_entities_resource_access_token_with_token;path=t/;cmp-primary;cmp-infreq;command=api_v4_projects_id_access_tokens_self_rotate
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
+      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -1557,6 +1603,12 @@ guide: {
     path: "/api/v4/applications/{id}/renew-secret": {  # ent=application;orig=API_Entities_Application;cmp/resolve=api_entities_application_with_secret;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_ApplicationWithSecret
       action: "renew_secret": {}  # ent;application;command;api_entities_application_with_secret
       op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: application_statistic: {
+    path: "/api/v4/application/statistics": {  # ent=application_statistic;orig=API_Entities_ApplicationStatistics;cmp/resolve=api_entities_application_statistic;path=t/;path-over-wrapper=API_Entities_ApplicationStatistics;namespace-collection=application_statistic
+      op: load: method: *GET  # not-list
     }
   }
 
@@ -1818,11 +1870,28 @@ guide: {
     }
   }
 
-  entity: billable_member: {
-    path: "/api/v4/groups/{id}/billable_members/{user_id}": {  # ent=billable_member;orig=groups;tag=group;cmp/resolve=group;path=t/p/;path-over-tag
+  entity: binary_package: {
+    path: "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {  # ent=binary_package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag;namespace-collection=binary_package
+      rename: param: "component": *"distribution_id"  # not-primary
       rename: param: "id": *"group_id"  # parent:group
-      rename: param: "user_id": *"id"  # end-id;DELETE;parent=true/billable_member
-      op: remove: method: *DELETE  # not-load
+      op: load: method: *GET  # no-schema
+    }
+    path: "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {  # ent=binary_package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag;namespace-collection=binary_package
+      action: "debian_installer": {}  # ent;binary_package;shared-selector;/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages
+      rename: param: "component": *"distribution_id"  # not-primary
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # no-schema
+    }
+    path: "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {  # ent=binary_package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag;namespace-collection=binary_package
+      rename: param: "component": *"distribution_id"  # not-primary
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # no-schema
+    }
+    path: "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {  # ent=binary_package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag;namespace-collection=binary_package
+      action: "debian_installer": {}  # ent;binary_package;shared-selector;/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages
+      rename: param: "component": *"distribution_id"  # not-primary
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # no-schema
     }
   }
 
@@ -1858,8 +1927,8 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/repository/branches/{branch}/unprotect": {  # ent=branch;orig=API_Entities_Branch;cmp/resolve=api_entities_branch;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Branch
-      action: "unprotect": {}  # ent;branch;command;api_entities_branch
+    path: "/api/v4/projects/{id}/repository/branches/{branch}/unprotect": {  # ent=branch;orig=API_Entities_Branch;cmp/resolve=api_entities_branch;path=t/p/t/;cmp-primary;cmp-infreq;shown=api_branch;has-cmp=API_Entities_Branch
+      action: "unprotect": {}  # ent;branch;command;api_branch
       rename: param: "branch": *"id"  # end-id;GET;parent=true/branch
       rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
@@ -1960,54 +2029,6 @@ guide: {
     }
   }
 
-  entity: cluster: {
-    path: "/api/v4/admin/clusters": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/;path-over-wrapper=API_Entities_Cluster
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/admin/clusters/add": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/;noun-before-verb=clusters;verb-noun=cluster
-      action: "add": {}  # ent;cluster;no-param;add;POST
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/admin/clusters/{cluster_id}": {  # ent=cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary
-      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/groups/{id}/clusters": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/p/t/;path-over-wrapper=API_Entities_ClusterGroup;has-cmp=API_Entities_Cluster
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/groups/{id}/clusters/user": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster_group;path=t/;cmp-primary;cmp-infreq;command=api_v4_groups_id_clusters_user
-      action: "user": {}  # ent;cluster;command;api_v4_groups_id_clusters_user
-      rename: param: "id": *"group_id"  # parent:group
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/groups/{id}/clusters/{cluster_id}": {  # ent=cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary
-      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/clusters": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/p/t/;path-over-wrapper=API_Entities_ClusterProject;has-cmp=API_Entities_Cluster
-      rename: param: "id": *"project_id"  # parent:project
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/clusters/user": {  # ent=cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster_project;path=t/;cmp-primary;cmp-infreq;command=api_v4_projects_id_clusters_user
-      action: "user": {}  # ent;cluster;command;api_v4_projects_id_clusters_user
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/clusters/{cluster_id}": {  # ent=cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary
-      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-  }
-
   entity: cluster_agent: {
     path: "/api/v4/projects/{id}/cluster_agents": {  # ent=cluster_agent;orig=API_Entities_Clusters_Agent;cmp/resolve=api_entities_clusters_agent;path=t/p/t/;path-over-wrapper=API_Entities_Clusters_Agent;has-cmp=API_Entities_Clusters_Agent
       rename: param: "id": *"project_id"  # parent:project
@@ -2026,42 +2047,19 @@ guide: {
     path: "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/commits": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit;path=t/p/t/;path-over-wrapper=API_Entities_Commit;has-cmp=API_Entities_Commit
       rename: param: "id": *"project_id"  # parent:project
       rename: param: "merge_request_iid": *"merge_request_id"  # parent:merge_request
-      op: list: method: *GET  # array-prop:parent_ids
+      op: load: method: *GET  # array-prop:parent_ids;one-record
     }
-    path: "/api/v4/projects/{id}/repository/commits": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_detail;path=t/;path-over-wrapper=API_Entities_CommitDetail
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_detail;path=t/p/;path-over-wrapper=API_Entities_CommitDetail
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "sha": *"id"  # end-id;GET;parent=true/commit
-      op: load: method: *GET  # end-param
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/diff": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_diff;view-of-item=commit
-      action: "diff": {}  # ent;commit;verb-on-parent;diff;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/merge_requests": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_merge_request_basic;verb-of-item=commit
-      action: "merge_requests": {}  # ent;commit;verb-on-parent;merge_requests;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/sequence": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_sequence;view-of-item=commit
-      action: "sequence": {}  # ent;commit;verb-on-parent;sequence;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/repository/commits/{sha}/signature": {  # ent=commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_signature;view-of-item=commit
-      action: "signature": {}  # ent;commit;verb-on-parent;signature;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
+  }
+
+  entity: composer_package: {
+    path: "/api/v4/group/{id}/-/packages/composer/packages": {  # ent=composer_package;orig=composer_packages;tag=composer_package;cmp/resolve=composer_package;path=t/;path-over-tag;namespace-collection=composer_package
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # no-schema
     }
   }
 
   entity: conan: {
-    path: "/api/v4/packages/conan/v1/conans/search": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=t/;noun-before-verb=conans;path-primary;resplit-from-cmp=conan
+    path: "/api/v4/packages/conan/v1/conans/search": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=t/;noun-before-verb=conans;verb-noun=conan;resplit-from-cmp=conan
       action: "search": {}  # ent;conan;no-param;search;GET
       op: load: method: *GET  # no-schema
     }
@@ -2089,7 +2087,7 @@ guide: {
       op: create: method: *POST  # not-load
       op: create: transform: res: *("`body.upload_urls`")|top
     }
-    path: "/api/v4/packages/conan/v1/ping": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=t/;noun-before-verb=conan;path-primary;resplit-from-cmp=conan
+    path: "/api/v4/packages/conan/v1/ping": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=t/;noun-before-verb=conan;verb-noun=conan;resplit-from-cmp=conan
       op: load: method: *GET  # no-schema
     }
     path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/p;path-primary;resplit-from-cmp=conan
@@ -2120,10 +2118,57 @@ guide: {
       op: create: method: *POST  # not-load
       op: create: transform: res: *("`body.upload_urls`")|top
     }
-    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/search": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=conans;path-primary;resplit-from-cmp=conan
+    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/search": {  # ent=conan;orig=conan_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=conans;verb-noun=conan;resplit-from-cmp=conan
       action: "search": {}  # ent;conan;ent-keys-before-last;search;GET
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # no-schema
+    }
+  }
+
+  entity: conan_package: {
+    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_snapshot;path=t/p/;path-over-wrapper=API_Entities_Packages_Conan_PackageSnapshot;namespace-collection=conan_package
+      rename: param: "conan_package_reference": *"id"  # end-id;GET;parent=true/package
+      op: load: method: *GET  # end-param
+      op: load: transform: res: *("`body.package_snapshot`")|top
+    }
+    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;view-of-item=package;namespace-collection=conan_package
+      action: "digest": {}  # ent;package;verb-on-parent;digest;GET
+      op: load: method: *GET  # view
+      op: load: transform: res: *("`body.package_urls`")|top
+    }
+    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;verb-of-item=package;namespace-collection=conan_package
+      action: "download_urls": {}  # ent;package;verb-on-parent;download_urls;GET
+      op: load: method: *GET  # view
+      op: load: transform: res: *("`body.package_urls`")|top
+    }
+    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_upload_url;verb-of-item=package;namespace-collection=conan_package
+      action: "upload_urls": {}  # ent;package;verb-on-parent;upload_urls;POST
+      op: create: method: *POST  # not-load
+      op: create: transform: res: *("`body.upload_urls`")|top
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_snapshot;path=t/p/;path-over-wrapper=API_Entities_Packages_Conan_PackageSnapshot;namespace-collection=conan_package
+      rename: param: "conan_package_reference": *"id"  # end-id;GET;parent=true/package
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # end-param
+      op: load: transform: res: *("`body.package_snapshot`")|top
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;view-of-item=package;namespace-collection=conan_package
+      action: "digest": {}  # ent;package;verb-on-parent;digest;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+      op: load: transform: res: *("`body.package_urls`")|top
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;verb-of-item=package;namespace-collection=conan_package
+      action: "download_urls": {}  # ent;package;verb-on-parent;download_urls;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+      op: load: transform: res: *("`body.package_urls`")|top
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {  # ent=conan_package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_upload_url;verb-of-item=package;namespace-collection=conan_package
+      action: "upload_urls": {}  # ent;package;verb-on-parent;upload_urls;POST
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: create: transform: res: *("`body.upload_urls`")|top
     }
   }
 
@@ -2131,6 +2176,12 @@ guide: {
     path: "/api/v4/projects/{id}/packages/cargo/config.json": {  # ent=config;orig=cargo_packages;tag=cargo_package;cmp/resolve=cargo_package;path=t/;path-over-tag
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # no-schema
+    }
+  }
+
+  entity: container_registry_event_event: {
+    path: "/api/v4/container_registry_event/events": {  # ent=container_registry_event_event;orig=container_registry_event;tag=container_registry_event;cmp/resolve=container_registry_event;path=t/;path-over-tag;namespace-collection=container_registry_event_event
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -2197,7 +2248,7 @@ guide: {
     path: "/api/v4/groups/{id}/-/debian_distributions": {  # ent=debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/;path-over-wrapper=API_Entities_Packages_Debian_Distribution
       rename: param: "id": *"group_id"  # parent:group
       op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:architectures;array-prop:components
+      op: load: method: *GET  # array-prop:architectures;array-prop:components;one-record
     }
     path: "/api/v4/groups/{id}/-/debian_distributions/{codename}": {  # ent=debian_distribution;orig=API_Entities_Packages_Debian_Distribution;tag=debian_distribution;cmp/resolve=debian_distribution;path=t/p/;path-primary
       rename: param: "codename": *"id"  # end-id;GET;parent=true/debian_distribution
@@ -2209,7 +2260,7 @@ guide: {
     path: "/api/v4/projects/{id}/debian_distributions": {  # ent=debian_distribution;orig=API_Entities_Packages_Debian_Distribution;cmp/resolve=api_entities_packages_debian_distribution;path=t/p/t/;path-over-wrapper=API_Entities_Packages_Debian_Distribution;has-cmp=API_Entities_Packages_Debian_Distribution
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:architectures;array-prop:components
+      op: load: method: *GET  # array-prop:architectures;array-prop:components;one-record
     }
     path: "/api/v4/projects/{id}/debian_distributions/{codename}": {  # ent=debian_distribution;orig=API_Entities_Packages_Debian_Distribution;tag=debian_distribution;cmp/resolve=debian_distribution;path=t/p/;path-primary
       rename: param: "codename": *"id"  # end-id;GET;parent=true/debian_distribution
@@ -2237,24 +2288,6 @@ guide: {
     path: "/api/v4/deploy_keys": {  # ent=deploy_key;orig=API_Entities_DeployKey;cmp/resolve=api_entities_deploy_key;path=t/;path-over-wrapper=API_Entities_DeployKey
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/deploy_keys": {  # ent=deploy_key;orig=API_Entities_DeployKey;cmp/resolve=api_entities_deploy_keys_project;path=t/p/t/;path-over-wrapper=API_Entities_DeployKeysProject;has-cmp=API_Entities_DeployKeysProject
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/deploy_keys/{key_id}": {  # ent=deploy_key;orig=API_Entities_DeployKey;tag=deploy_key;cmp/resolve=deploy_key;path=t/p/;path-primary
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "key_id": *"id"  # end-id;GET;parent=true/deploy_key
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/deploy_keys/{key_id}/enable": {  # ent=deploy_key;orig=API_Entities_DeployKey;cmp/resolve=api_entities_deploy_key;path=t/p/t/;noun-before-verb=deploy_keys;verb-noun=deploy_key
-      action: "enable": {}  # ent;deploy_key;verb-on-parent;enable;POST
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "key_id": *"id"  # id-parent-ent
-      op: create: method: *POST  # not-load
     }
   }
 
@@ -2316,23 +2349,11 @@ guide: {
   }
 
   entity: dist_tag: {
-    path: "/api/v4/groups/{id}/-/packages/npm/-/package/*package_name/dist-tags/{tag}": {  # ent=dist_tag;orig=npm_packages;tag=npm_package;cmp/resolve=npm_package;path=t/p/;path-over-tag
-      rename: param: "id": *"group_id"  # parent:group
-      rename: param: "tag": *"id"  # end-id;PUT;parent=true/dist_tag
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
     path: "/api/v4/packages/npm/-/package/*package_name/dist-tags": {  # ent=dist_tag;orig=npm_packages;cmp/resolve=api_entities_npm_package_tag;path=t/;cmp-primary;cmp-infreq
       op: load: method: *GET  # not-list
       op: load: transform: res: *("`body.dist_tags`")|top
     }
     path: "/api/v4/packages/npm/-/package/*package_name/dist-tags/{tag}": {  # ent=dist_tag;orig=npm_packages;tag=npm_package;cmp/resolve=npm_package;path=t/p/;path-over-tag
-      rename: param: "tag": *"id"  # end-id;PUT;parent=true/dist_tag
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/packages/npm/-/package/*package_name/dist-tags/{tag}": {  # ent=dist_tag;orig=npm_packages;tag=npm_package;cmp/resolve=npm_package;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
       rename: param: "tag": *"id"  # end-id;PUT;parent=true/dist_tag
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
@@ -2384,7 +2405,7 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/draft_notes/{draft_note_id}/publish": {  # ent=draft_note;orig=API_Entities_DraftNote;tag=project;cmp/resolve=project;path=t/p/t/;noun-before-verb=draft_notes;verb-on-parent=draft_note
+    path: "/api/v4/projects/{id}/merge_requests/{merge_request_iid}/draft_notes/{draft_note_id}/publish": {  # ent=draft_note;orig=API_Entities_DraftNote;tag=project;cmp/resolve=project;path=t/p/t/;noun-before-verb=draft_notes;verb-noun=draft_note
       action: "publish": {}  # ent;draft_note;verb-on-parent;publish;PUT
       rename: param: "draft_note_id": *"id"  # id-parent-ent
       rename: param: "id": *"project_id"  # parent:project
@@ -2448,15 +2469,8 @@ guide: {
   }
 
   entity: event: {
-    path: "/api/v4/container_registry_event/events": {  # ent=event;orig=container_registry_event;tag=container_registry_event;cmp/resolve=container_registry_event;path=t/;path-over-tag
-      op: create: method: *POST  # not-load
-    }
     path: "/api/v4/events": {  # ent=event;orig=container_registry_event;cmp/resolve=api_entities_event;path=t/;path-over-wrapper=API_Entities_Event
       op: list: method: *GET  # array
-    }
-    path: "/api/v4/integrations/slack/events": {  # ent=event;orig=container_registry_event;tag=integration;cmp/resolve=integration;path=t/;path-over-tag
-      action: "integrations_slack": {}  # ent;event;shared-selector;/api/v4/container_registry_event/events
-      op: create: method: *POST  # not-load
     }
     path: "/api/v4/projects/{id}/events": {  # ent=event;orig=container_registry_event;cmp/resolve=api_entities_event;path=t/p/t/;path-over-wrapper=API_Entities_Event;has-cmp=API_Entities_Event
       rename: param: "id": *"project_id"  # parent:project
@@ -2466,8 +2480,8 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # no-schema
     }
-    path: "/api/v4/projects/{id}/hooks/{hook_id}/events/{hook_log_id}/resend": {  # ent=event;orig=container_registry_event;tag=project;cmp/resolve=project;path=t/p/t/;noun-before-verb=events;path-over-tag;has-cmp=projects
-      action: "resend": {}  # ent;event;ent-param-2nd-last;resend;POST
+    path: "/api/v4/projects/{id}/hooks/{hook_id}/events/{hook_log_id}/resend": {  # ent=event;orig=container_registry_event;tag=project;cmp/resolve=project;path=t/p/t/;noun-before-verb=events;verb-noun=event
+      action: "resend": {}  # ent;event;verb-on-parent;resend;POST
       rename: param: "hook_log_id": *"id"  # id-parent-ent
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
@@ -2553,12 +2567,12 @@ guide: {
       rename: param: "id": *"group_id"  # parent:group
       op: load: method: *GET  # view
     }
-    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/;noun-before-verb=files;path-over-tag
+    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/;noun-before-verb=files;verb-noun=file
       rename: param: "file_name": *"id"  # end-id;GET;parent=true/export
       op: load: method: *GET  # end-param
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=export;verb-on-parent=file
+    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=export;verb-noun=file
       action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
       op: update: method: *PUT  # not-load
     }
@@ -2566,20 +2580,29 @@ guide: {
       op: load: method: *GET  # no-schema
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/;noun-before-verb=files;path-over-tag
+    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=package;verb-noun=file
+      action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/;noun-before-verb=files;verb-noun=file
       action: "v1_export": {}  # ent;file;shared-selector;/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}
       rename: param: "file_name": *"id"  # end-id;GET;parent=true/export
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # end-param
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=export;verb-on-parent=file
+    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/export/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=export;verb-noun=file
       action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
       rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
     }
     path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/p;path-over-tag
       op: load: method: *GET  # no-schema
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=package;verb-noun=file
+      action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
+      rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
     }
     path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files": {  # ent=file;orig=pypi_packages;cmp/resolve=api_entities_packages_conan_files_list;path=t/p/t/;path-over-wrapper=API_Entities_Packages_Conan_FilesList;has-cmp=API_Entities_Packages_Conan_FilesList
@@ -2593,7 +2616,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=files;verb-on-parent=file
+    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/files/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=files;verb-noun=file
       action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
       rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
@@ -2611,7 +2634,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=files;verb-on-parent=file
+    path: "/api/v4/projects/{id}/packages/conan/v2/conans/{package_name}/{package_version}/{package_username}/{package_channel}/revisions/{recipe_revision}/packages/{conan_package_reference}/revisions/{package_revision}/files/{file_name}/authorize": {  # ent=file;orig=pypi_packages;tag=conan_package;cmp/resolve=conan_package;path=t/p/t/;noun-before-verb=files;verb-noun=file
       action: "authorize": {}  # ent;file;verb-on-parent;authorize;PUT
       rename: param: "conan_package_reference": *"package_id"  # not-primary
       rename: param: "id": *"project_id"  # parent:project
@@ -2625,26 +2648,6 @@ guide: {
     path: "/api/v4/projects/{id}/packages/terraform/modules/{module_name}/{module_system}/*module_version/file": {  # ent=file;orig=pypi_packages;tag=terraform_registry;cmp/resolve=terraform_registry;path=t/;path-over-tag
       rename: param: "id": *"project_id"  # parent:project
       op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/files/{file_path}": {  # ent=file;orig=pypi_packages;tag=project;cmp/resolve=project;path=t/p/;path-over-tag
-      rename: param: "file_path": *"id"  # end-id;GET;parent=true/file
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: head: method: *HEAD  # not-load
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/files/{file_path}/blame": {  # ent=file;orig=pypi_packages;tag=project;cmp/resolve=project;view-of-item=file
-      action: "blame": {}  # ent;file;verb-on-parent;blame;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: head: method: *HEAD  # not-load
-      op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/repository/files/{file_path}/raw": {  # ent=file;orig=pypi_packages;tag=project;cmp/resolve=project;view-of-item=file
-      action: "raw": {}  # ent;file;verb-on-parent;raw;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
     }
   }
 
@@ -2660,13 +2663,6 @@ guide: {
     path: "/api/v4/projects/{id}/packages/rpm/repodata/*file_name": {  # ent=file_name;orig=npm_packages;tag=rpm_package;cmp/resolve=rpm_package;path=t/;path-over-tag
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # no-schema
-    }
-  }
-
-  entity: fork: {
-    path: "/api/v4/projects/{id}/fork": {  # ent=fork;orig=projects;tag=project;cmp/resolve=project;path=t/p/t/;path-over-tag;has-cmp=projects
-      rename: param: "id": *"project_id"  # parent:project
-      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -2695,11 +2691,6 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/packages/rubygems/gems/{file_name}": {  # ent=gem;orig=rubygem_packages;tag=rubygem_package;cmp/resolve=rubygem_package;path=t/p/;path-over-tag
-      rename: param: "file_name": *"id"  # end-id;GET;parent=true/gem
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # end-param
-    }
   }
 
   entity: geo: {
@@ -2708,19 +2699,12 @@ guide: {
     }
   }
 
-  entity: graphql: {
-    path: "/api/v4/geo/node_proxy/{id}/graphql": {  # ent=graphql;orig=geo;tag=geo;cmp/resolve=geo;path=t/p/t/;path-over-tag;has-cmp=geo
-      rename: param: "id": *"node_proxy_id"  # parent:node_proxy
-      op: create: method: *POST  # not-load
-    }
-  }
-
   entity: group: {
     path: "/api/v4/groups": {  # ent=group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/;path-over-wrapper=API_Entities_GroupDetail
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
     }
-    path: "/api/v4/groups/import": {  # ent=group;orig=API_Entities_Group;tag=group_import;cmp/resolve=group_import;path=t/;noun-before-verb=groups;path-primary;resplit-from-cmp=group
+    path: "/api/v4/groups/import": {  # ent=group;orig=API_Entities_Group;tag=group_import;cmp/resolve=group_import;path=t/;noun-before-verb=groups;verb-noun=group;resplit-from-cmp=group
       action: "import": {}  # ent;group;no-param;import;POST
       op: create: method: *POST  # not-load
     }
@@ -2737,6 +2721,10 @@ guide: {
       action: "_package_nuget_query": {}  # ent;group;verb-on-parent;query;GET
       op: load: method: *GET  # view
     }
+    path: "/api/v4/groups/{id}/access_tokens/self/rotate": {  # ent=group;orig=API_Entities_Group;cmp/resolve=api_entities_resource_access_token_with_token;verb-of-item=group
+      action: "access_token_self_rotate": {}  # ent;group;verb-on-parent;rotate;POST
+      op: create: method: *POST  # not-load
+    }
     path: "/api/v4/groups/{id}/archive": {  # ent=group;orig=API_Entities_Group;cmp/resolve=api_entities_group;path=t/p/t/;noun-before-verb=groups;verb-noun=group
       action: "archive": {}  # ent;group;verb-on-parent;archive;POST
       op: create: method: *POST  # not-load
@@ -2750,7 +2738,7 @@ guide: {
       op: remove: method: *DELETE  # not-load
     }
     path: "/api/v4/groups/{id}/export": {  # ent=group;orig=API_Entities_Group;tag=group_export;cmp/resolve=group_export;collection-tag=group;resplit-from-cmp=group
-      action: "export": {}  # ent;group;ent-param-2nd-last;export;POST
+      action: "export": {}  # ent;group;verb-on-parent;export;POST
       op: create: method: *POST  # not-load
     }
     path: "/api/v4/groups/{id}/export/download": {  # ent=group;orig=API_Entities_Group;tag=group_export;cmp/resolve=group_export;collection-tag=group;resplit-from-cmp=group
@@ -2761,7 +2749,7 @@ guide: {
       action: "issues_statistic": {}  # ent;group;ent-param-2nd-last;issues_statistics;GET
       op: load: method: *GET  # no-schema
     }
-    path: "/api/v4/groups/{id}/ldap_sync": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;path=t/p/t/;verb-on-parent=group
+    path: "/api/v4/groups/{id}/ldap_sync": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;command-of-item=group
       action: "ldap_sync": {}  # ent;group;verb-on-parent;ldap_sync;POST
       op: create: method: *POST  # not-load
     }
@@ -2773,12 +2761,9 @@ guide: {
       action: "pending_member": {}  # ent;group;ent-param-2nd-last;pending_members;GET
       op: load: method: *GET  # no-schema
     }
-    path: "/api/v4/groups/{id}/restore": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;path=t/p/t/;noun-before-verb=groups;verb-on-parent=group
+    path: "/api/v4/groups/{id}/restore": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;path=t/p/t/;noun-before-verb=groups;verb-noun=group
       action: "restore": {}  # ent;group;verb-on-parent;restore;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/groups/{id}/share/{group_id}": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;path=t/p/;cmp-primary;cmp-infreq
-      op: remove: method: *DELETE  # not-load
     }
     path: "/api/v4/groups/{id}/tokens/revoke": {  # ent=group;orig=API_Entities_Group;tag=group;cmp/resolve=group;verb-of-item=group
       action: "token_revoke": {}  # ent;group;verb-on-parent;revoke;POST
@@ -2792,17 +2777,35 @@ guide: {
       action: "unarchive": {}  # ent;group;verb-on-parent;unarchive;POST
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/groups": {  # ent=group;orig=API_Entities_Group;cmp/resolve=api_entities_public_group_detail;path=t/p/t/;path-over-wrapper=API_Entities_PublicGroupDetails;has-cmp=API_Entities_PublicGroupDetails
-      rename: param: "id": *"project_id"  # parent:project
+  }
+
+  entity: group_cluster: {
+    path: "/api/v4/groups/{id}/clusters": {  # ent=group_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/p/t/;path-over-wrapper=API_Entities_ClusterGroup;has-cmp=API_Entities_Cluster;namespace-collection=group_cluster
+      rename: param: "id": *"group_id"  # parent:group
       op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/clusters/user": {  # ent=group_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster_group;path=t/;cmp-primary;cmp-infreq;shown=api_cluster_group;command=api_v4_groups_id_clusters_user;namespace-collection=group_cluster
+      action: "user": {}  # ent;cluster;command;api_v4_groups_id_clusters_user
+      rename: param: "id": *"group_id"  # parent:group
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/groups/{id}/clusters/{cluster_id}": {  # ent=group_cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary;namespace-collection=group_cluster
+      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
-  entity: groups_allowlist: {
-    path: "/api/v4/projects/{id}/job_token_scope/groups_allowlist/{target_group_id}": {  # ent=groups_allowlist;orig=projects_job_token_scope;tag=projects_job_token_scope;cmp/resolve=projects_job_token_scope;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "target_group_id": *"id"  # end-id;DELETE;parent=true/groups_allowlist
-      op: remove: method: *DELETE  # not-load
+  entity: group_project: {
+    path: "/api/v4/groups/{id}/projects": {  # ent=group_project;orig=feature_flags;cmp/resolve=api_entities_project;path=t/p/t/;path-over-wrapper=API_Entities_Project;has-cmp=API_Entities_Project;namespace-collection=group_project
+      rename: param: "id": *"group_id"  # parent:group
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/groups/{id}/projects/{project_id}": {  # ent=group_project;orig=feature_flags;cmp/resolve=api_entities_group_detail;path=t/p/;cmp-primary;cmp-infreq;path-methods=project/GET;namespace-collection=group_project
+      rename: param: "id": *"group_id"  # parent:group
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -2826,29 +2829,17 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/hooks": {  # ent=hook;orig=API_Entities_Hook;cmp/resolve=api_entities_project_hook;path=t/p/t/;path-over-wrapper=API_Entities_ProjectHook;has-cmp=API_Entities_ProjectHook
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/hooks/{hook_id}": {  # ent=hook;orig=API_Entities_Hook;tag=project_hook;cmp/resolve=project_hook;path=t/p/;path-over-tag
-      rename: param: "hook_id": *"id"  # end-id;GET;parent=true/hook
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
   }
 
   entity: import: {
-    path: "/api/v4/groups/import/authorize": {  # ent=import;orig=group_import;tag=group_import;cmp/resolve=group_import;path=t/;noun-before-verb=import;path-over-tag
+    path: "/api/v4/groups/import/authorize": {  # ent=import;orig=group_import;tag=group_import;cmp/resolve=group_import;path=t/;noun-before-verb=import;verb-noun=import
       action: "authorize": {}  # ent;import;no-param;authorize;POST
       op: create: method: *POST  # not-load
     }
     path: "/api/v4/import/github/gists": {  # ent=import;orig=group_import;tag=import;cmp/resolve=import;path=t/;cmp-primary;cmp-infreq
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/import/authorize": {  # ent=import;orig=group_import;tag=project_import;cmp/resolve=project_import;path=t/;noun-before-verb=import;path-over-tag
+    path: "/api/v4/projects/import/authorize": {  # ent=import;orig=group_import;tag=project_import;cmp/resolve=project_import;path=t/;noun-before-verb=import;verb-noun=import
       action: "authorize": {}  # ent;import;no-param;authorize;POST
       op: create: method: *POST  # not-load
     }
@@ -2969,10 +2960,10 @@ guide: {
   entity: issue: {
     path: "/api/v4/groups/{id}/issues": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/p/t/;path-over-wrapper=API_Entities_Issue;has-cmp=API_Entities_Issue
       rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array-prop:labels
+      op: load: method: *GET  # array-prop:labels;one-record
     }
     path: "/api/v4/issues": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/;path-over-wrapper=API_Entities_Issue
-      op: list: method: *GET  # array-prop:labels
+      op: load: method: *GET  # array-prop:labels;one-record
     }
     path: "/api/v4/issues/{id}": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/p/;path-over-wrapper=API_Entities_Issue
       op: load: method: *GET  # end-param
@@ -2980,7 +2971,7 @@ guide: {
     path: "/api/v4/projects/{id}/issues": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/p/t/;path-over-wrapper=API_Entities_Issue;has-cmp=API_Entities_Issue
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
-      op: list: method: *GET  # array-prop:labels
+      op: load: method: *GET  # array-prop:labels;one-record
     }
     path: "/api/v4/projects/{id}/issues/{issue_iid}": {  # ent=issue;orig=API_Entities_Issue;tag=project;cmp/resolve=project;path=t/p/;path-over-tag
       rename: param: "id": *"project_id"  # parent:project
@@ -2995,10 +2986,10 @@ guide: {
       rename: param: "issue_iid": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/clone": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Issue
-      action: "clone": {}  # ent;issue;command;api_entities_issue
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/clone": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;command-of-item=issue
+      action: "clone": {}  # ent;issue;verb-on-parent;clone;POST
       rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"id"  # end-id;GET;parent=true/issue
+      rename: param: "issue_iid": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
     path: "/api/v4/projects/{id}/issues/{issue_iid}/move": {  # ent=issue;orig=API_Entities_Issue;cmp/resolve=api_entities_issue;path=t/p/t/;noun-before-verb=issues;verb-noun=issue
@@ -3030,6 +3021,28 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       rename: param: "issue_iid": *"id"  # id-parent-ent
       op: load: method: *GET  # view
+    }
+  }
+
+  entity: issue_metric_image: {
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images": {  # ent=issue_metric_image;orig=API_Entities_MetricImage;cmp/resolve=ee_api_entities_issuable_metric_image;path=t/p/t/;path-over-wrapper=EE_API_Entities_IssuableMetricImage;has-cmp=EE_API_Entities_IssuableMetricImage;namespace-collection=issue_metric_image
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "issue_iid": *"issue_id"  # parent:issue
+      op: create: method: *POST  # not-load
+      op: load: method: *GET  # no-schema
+    }
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/authorize": {  # ent=issue_metric_image;orig=API_Entities_MetricImage;tag=project;cmp/resolve=project;verb-of-item=metric_image;namespace-collection=issue_metric_image
+      action: "authorize": {}  # ent;metric_image;verb-on-parent;authorize;POST
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "issue_iid": *"issue_id"  # parent:issue
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/{metric_image_id}": {  # ent=issue_metric_image;orig=API_Entities_MetricImage;cmp/resolve=ee_api_entities_issuable_metric_image;path=t/p/;path-over-wrapper=EE_API_Entities_IssuableMetricImage;namespace-collection=issue_metric_image
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "issue_iid": *"issue_id"  # parent:issue
+      rename: param: "metric_image_id": *"id"  # end-id;PUT;parent=true/metric_image
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
     }
   }
 
@@ -3065,6 +3078,12 @@ guide: {
       rename: param: "job_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
+    path: "/api/v4/projects/{id}/jobs/{job_id}/erase": {  # ent=job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;command-of-item=job
+      action: "erase": {}  # ent;job;verb-on-parent;erase;POST
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "job_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
     path: "/api/v4/projects/{id}/jobs/{job_id}/retry": {  # ent=job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/p/t/;noun-before-verb=jobs;verb-noun=job
       action: "retry": {}  # ent;job;verb-on-parent;retry;POST
       rename: param: "id": *"project_id"  # parent:project
@@ -3074,10 +3093,6 @@ guide: {
     path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/jobs": {  # ent=job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job;path=t/p/t/;path-over-wrapper=API_Entities_Ci_Job;has-cmp=API_Entities_Ci_Job
       rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
-    }
-    path: "/api/v4/runners/{id}/jobs": {  # ent=job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job_basic_with_project;path=t/p/t/;path-over-wrapper=API_Entities_Ci_JobBasicWithProject;has-cmp=API_Entities_Ci_JobBasicWithProject
-      rename: param: "id": *"runner_id"  # parent:runner
-      op: load: method: *GET  # not-list
     }
   }
 
@@ -3091,7 +3106,7 @@ guide: {
 
   entity: key: {
     path: "/api/v4/keys": {  # ent=key;orig=API_Entities_UserWithAdmin;cmp/resolve=api_entities_user_with_admin;path=t/;path-over-wrapper=API_Entities_SSHKeyWithUser
-      op: list: method: *GET  # array-prop:custom_attributes
+      op: load: method: *GET  # array-prop:custom_attributes;one-record
     }
     path: "/api/v4/keys/{id}": {  # ent=key;orig=API_Entities_UserWithAdmin;cmp/resolve=api_entities_ssh_key_with_user;path=t/p/;path-over-wrapper=API_Entities_SSHKeyWithUser
       op: load: method: *GET  # end-param
@@ -3113,18 +3128,6 @@ guide: {
   }
 
   entity: link: {
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/links": {  # ent=link;orig=API_Entities_IssueLink;cmp/resolve=api_entities_issue_link;path=t/p/t/;path-over-wrapper=API_Entities_IssueLink;has-cmp=API_Entities_IssueLink
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/links/{issue_link_id}": {  # ent=link;orig=API_Entities_IssueLink;tag=issue_link;cmp/resolve=issue_link;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      rename: param: "issue_link_id": *"id"  # end-id;GET;parent=true/link
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-    }
     path: "/api/v4/projects/{id}/releases/{tag_name}/assets/links": {  # ent=link;orig=API_Entities_IssueLink;cmp/resolve=api_entities_releases_link;path=t/;path-over-wrapper=API_Entities_Releases_Link
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
@@ -3140,9 +3143,6 @@ guide: {
   }
 
   entity: manager: {
-    path: "/api/v4/runners/managers": {  # ent=manager;orig=runners;tag=runner;cmp/resolve=runner;path=t/;path-over-tag
-      op: remove: method: *DELETE  # not-load
-    }
     path: "/api/v4/runners/{id}/managers": {  # ent=manager;orig=runners;cmp/resolve=api_entities_ci_runner_manager;path=t/p/t/;path-over-wrapper=API_Entities_Ci_RunnerManager;has-cmp=API_Entities_Ci_RunnerManager
       rename: param: "id": *"runner_id"  # parent:runner
       op: load: method: *GET  # not-list
@@ -3168,12 +3168,17 @@ guide: {
       rename: param: "id": *"group_id"  # parent:group
       op: list: method: *GET  # array
     }
+    path: "/api/v4/groups/{id}/members/all/{user_id}": {  # ent=member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/;cmp-record=API_Entities_Member;collection-action=all;shown=api_member;path-methods=member/GET
+      action: "all": {}  # ent;api_member;collection;all;GET
+      rename: param: "id": *"group_id"  # parent:group
+      op: load: method: *GET  # end-param
+    }
     path: "/api/v4/groups/{id}/members/approve_all": {  # ent=member;orig=API_Entities_Member;tag=group;cmp/resolve=group;verb-of-item=member
       action: "approve_all": {}  # ent;member;verb-on-parent;approve_all;POST
       rename: param: "id": *"group_id"  # parent:group
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/groups/{id}/members/{member_id}/approve": {  # ent=member;orig=API_Entities_Member;tag=group;cmp/resolve=group;path=t/p/t/;noun-before-verb=members;verb-on-parent=member
+    path: "/api/v4/groups/{id}/members/{member_id}/approve": {  # ent=member;orig=API_Entities_Member;tag=group;cmp/resolve=group;path=t/p/t/;noun-before-verb=members;verb-noun=member
       action: "approve": {}  # ent;member;verb-on-parent;approve;PUT
       rename: param: "id": *"group_id"  # parent:group
       rename: param: "member_id": *"id"  # id-parent-ent
@@ -3201,6 +3206,11 @@ guide: {
       action: "all": {}  # ent;member;verb-on-parent;all;GET
       rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/members/all/{user_id}": {  # ent=member;orig=API_Entities_Member;cmp/resolve=api_entities_member;path=t/p/;cmp-record=API_Entities_Member;collection-action=all;shown=api_member;path-methods=member/GET
+      action: "all": {}  # ent;api_member;collection;all;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # end-param
     }
     path: "/api/v4/projects/{id}/members/{user_id}": {  # ent=member;orig=API_Entities_Member;tag=member;cmp/resolve=member;path=t/p/;path-primary
       rename: param: "id": *"project_id"  # parent:project
@@ -3258,57 +3268,16 @@ guide: {
     }
   }
 
-  entity: metric: {
-    path: "/api/v4/feature_flags/unleash/{project_id}/client/metrics": {  # ent=metric;orig=feature_flags;tag=feature_flag;cmp/resolve=feature_flag;path=t/;path-over-tag
-      rename: param: "project_id": *"unleash_id"  # parent:unleash
-      op: create: method: *POST  # not-load
-    }
-  }
-
   entity: metric_definition: {
     path: "/api/v4/usage_data/metric_definitions": {  # ent=metric_definition;orig=usage_data;tag=usage_data;cmp/resolve=usage_data;path=t/;path-over-tag
       op: load: method: *GET  # no-schema
     }
   }
 
-  entity: metric_image: {
-    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images": {  # ent=metric_image;orig=API_Entities_MetricImage;cmp/resolve=api_entities_metric_image;path=t/p/t/;path-over-wrapper=API_Entities_MetricImage;has-cmp=API_Entities_MetricImage
-      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
-      rename: param: "id": *"project_id"  # parent:project
+  entity: migration: {
+    path: "/api/v4/admin/migrations/{timestamp}/mark": {  # ent=migration;orig=migrations;tag=migration;cmp/resolve=migration;command-of-item=migration
+      action: "mark": {}  # ent;migration;verb-on-parent;mark;POST
       op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/authorize": {  # ent=metric_image;orig=API_Entities_MetricImage;tag=alert_management;cmp/resolve=alert_management;verb-of-item=metric_image
-      action: "authorize": {}  # ent;metric_image;verb-on-parent;authorize;POST
-      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/alert_management_alerts/{alert_iid}/metric_images/{metric_image_id}": {  # ent=metric_image;orig=API_Entities_MetricImage;tag=alert_management;cmp/resolve=alert_management;path=t/p/;path-over-tag
-      rename: param: "alert_iid": *"alert_management_alert_id"  # parent:alert_management_alert
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "metric_image_id": *"id"  # end-id;PUT;parent=true/metric_image
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images": {  # ent=metric_image;orig=API_Entities_MetricImage;cmp/resolve=ee_api_entities_issuable_metric_image;path=t/p/t/;path-over-wrapper=EE_API_Entities_IssuableMetricImage;has-cmp=EE_API_Entities_IssuableMetricImage
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      op: create: method: *POST  # not-load
-      op: load: method: *GET  # no-schema
-    }
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/authorize": {  # ent=metric_image;orig=API_Entities_MetricImage;tag=project;cmp/resolve=project;verb-of-item=metric_image
-      action: "authorize": {}  # ent;metric_image;verb-on-parent;authorize;POST
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/issues/{issue_iid}/metric_images/{metric_image_id}": {  # ent=metric_image;orig=API_Entities_MetricImage;cmp/resolve=ee_api_entities_issuable_metric_image;path=t/p/;path-over-wrapper=EE_API_Entities_IssuableMetricImage
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "issue_iid": *"issue_id"  # parent:issue
-      rename: param: "metric_image_id": *"id"  # end-id;PUT;parent=true/metric_image
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
     }
   }
 
@@ -3351,9 +3320,12 @@ guide: {
       action: "gitlab_subscription": {}  # ent;namespace;verb-on-parent;gitlab_subscription;GET
       op: load: method: *GET  # view
     }
-    path: "/api/v4/namespaces/{id}/storage/limit_exclusion": {  # ent=namespace;orig=API_Entities_Namespace;tag=namespace;cmp/resolve=namespace;path=t/;cmp-primary;cmp-infreq
-      action: "storage_limit_exclusion": {}  # ent;namespace;ent-param-3rd-last;storage/limit_exclusion;DELETE
-      op: remove: method: *DELETE  # not-load
+  }
+
+  entity: node_proxy: {
+    path: "/api/v4/geo/node_proxy/{id}/graphql": {  # ent=node_proxy;orig=geo;tag=geo;cmp/resolve=geo;command-of-item=node_proxy
+      action: "graphql": {}  # ent;node_proxy;verb-on-parent;graphql;POST
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -3384,49 +3356,9 @@ guide: {
   }
 
   entity: package: {
-    path: "/api/v4/group/{id}/-/packages/composer/packages": {  # ent=package;orig=composer_packages;tag=composer_package;cmp/resolve=composer_package;path=t/;path-over-tag
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # no-schema
-    }
-    path: "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {  # ent=package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag
-      rename: param: "component": *"distribution_id"  # not-primary
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # no-schema
-    }
-    path: "/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {  # ent=package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag
-      action: "debian_installer": {}  # ent;package;shared-selector;/api/v4/groups/{id}/-/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages
-      rename: param: "component": *"distribution_id"  # not-primary
-      rename: param: "id": *"group_id"  # parent:group
-      op: load: method: *GET  # no-schema
-    }
     path: "/api/v4/groups/{id}/packages": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_package;path=t/p/t/;path-over-wrapper=API_Entities_Package;has-cmp=API_Entities_Package
       rename: param: "id": *"group_id"  # parent:group
       op: list: method: *GET  # array
-    }
-    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_snapshot;path=t/p/;path-over-wrapper=API_Entities_Packages_Conan_PackageSnapshot
-      rename: param: "conan_package_reference": *"id"  # end-id;GET;parent=true/package
-      op: load: method: *GET  # end-param
-      op: load: transform: res: *("`body.package_snapshot`")|top
-    }
-    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;view-of-item=package
-      action: "digest": {}  # ent;package;verb-on-parent;digest;GET
-      op: load: method: *GET  # view
-      op: load: transform: res: *("`body.package_urls`")|top
-    }
-    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;verb-of-item=package
-      action: "download_urls": {}  # ent;package;verb-on-parent;download_urls;GET
-      op: load: method: *GET  # view
-      op: load: transform: res: *("`body.package_urls`")|top
-    }
-    path: "/api/v4/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_upload_url;verb-of-item=package
-      action: "upload_urls": {}  # ent;package;verb-on-parent;upload_urls;POST
-      op: create: method: *POST  # not-load
-      op: create: transform: res: *("`body.upload_urls`")|top
-    }
-    path: "/api/v4/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {  # ent=package;orig=composer_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=package;path-over-tag
-      action: "authorize": {}  # ent;package;ent-keys-before-last;authorize;PUT
-      rename: param: "conan_package_reference": *"package_id"  # not-primary
-      op: update: method: *PUT  # not-load
     }
     path: "/api/v4/projects/{id}/packages": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_package;path=t/p/t/;path-over-wrapper=API_Entities_Package;has-cmp=API_Entities_Package
       rename: param: "id": *"project_id"  # parent:project
@@ -3441,36 +3373,6 @@ guide: {
       action: "conan_v1_conan_search": {}  # ent;package;verb-on-parent;search;GET
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_snapshot;path=t/p/;path-over-wrapper=API_Entities_Packages_Conan_PackageSnapshot
-      rename: param: "conan_package_reference": *"id"  # end-id;GET;parent=true/package
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # end-param
-      op: load: transform: res: *("`body.package_snapshot`")|top
-    }
-    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/digest": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;view-of-item=package
-      action: "digest": {}  # ent;package;verb-on-parent;digest;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
-      op: load: transform: res: *("`body.package_urls`")|top
-    }
-    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/download_urls": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_package_manifest;verb-of-item=package
-      action: "download_urls": {}  # ent;package;verb-on-parent;download_urls;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
-      op: load: transform: res: *("`body.package_urls`")|top
-    }
-    path: "/api/v4/projects/{id}/packages/conan/v1/conans/{package_name}/{package_version}/{package_username}/{package_channel}/packages/{conan_package_reference}/upload_urls": {  # ent=package;orig=composer_packages;cmp/resolve=api_entities_packages_conan_upload_url;verb-of-item=package
-      action: "upload_urls": {}  # ent;package;verb-on-parent;upload_urls;POST
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: create: transform: res: *("`body.upload_urls`")|top
-    }
-    path: "/api/v4/projects/{id}/packages/conan/v1/files/{package_name}/{package_version}/{package_username}/{package_channel}/{recipe_revision}/package/{conan_package_reference}/{package_revision}/{file_name}/authorize": {  # ent=package;orig=composer_packages;tag=conan_package;cmp/resolve=conan_package;path=p/t/;noun-before-verb=package;path-over-tag
-      action: "authorize": {}  # ent;package;ent-keys-before-last;authorize;PUT
-      rename: param: "conan_package_reference": *"package_id"  # not-primary
-      rename: param: "id": *"project_id"  # parent:project
-      op: update: method: *PUT  # not-load
     }
     path: "/api/v4/projects/{id}/packages/conan/v1/ping": {  # ent=package;orig=composer_packages;tag=conan_package;cmp/resolve=conan_package;verb-of-item=package
       action: "conan_v1_ping": {}  # ent;package;verb-on-parent;ping;GET
@@ -3497,17 +3399,6 @@ guide: {
       action: "conan_v2_user_check_credentials": {}  # ent;package;verb-on-parent;check_credentials;GET
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # view
-    }
-    path: "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages": {  # ent=package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag
-      rename: param: "component": *"distribution_id"  # not-primary
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # no-schema
-    }
-    path: "/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/debian-installer/binary-{architecture}/Packages": {  # ent=package;orig=composer_packages;tag=debian_package;cmp/resolve=debian_package;path=t/;path-over-tag
-      action: "debian_installer": {}  # ent;package;shared-selector;/api/v4/projects/{id}/packages/debian/dists/*distribution/{component}/binary-{architecture}/Packages
-      rename: param: "component": *"distribution_id"  # not-primary
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # no-schema
     }
     path: "/api/v4/projects/{id}/packages/go/*module_name/@v/list": {  # ent=package;orig=composer_packages;tag=go_proxy;cmp/resolve=go_proxy;verb-of-item=package
       action: "go_module_name_v_list": {}  # ent;package;verb-on-parent;list;GET
@@ -3626,6 +3517,13 @@ guide: {
     }
   }
 
+  entity: package_pipeline: {
+    path: "/api/v4/projects/{id}/packages/{package_id}/pipelines": {  # ent=package_pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_package_pipeline;path=t/p/t/;path-over-wrapper=API_Entities_Package_Pipeline;has-cmp=API_Entities_Package_Pipeline;namespace-collection=package_pipeline
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # not-list
+    }
+  }
+
   entity: package_version: {
     path: "/api/v4/groups/{id}/-/packages/nuget/metadata/*package_name/*package_version": {  # ent=package_version;orig=nuget_packages;tag=nuget_package;cmp/resolve=nuget_package;path=t/;path-over-tag
       rename: param: "id": *"group_id"  # parent:group
@@ -3708,8 +3606,8 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/api/v4/personal_access_tokens/{id}/rotate": {  # ent=personal_access_token;orig=API_Entities_PersonalAccessTokenWithLastUsedIps;cmp/resolve=api_entities_personal_access_token_with_token;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_PersonalAccessTokenWithToken
-      action: "rotate": {}  # ent;personal_access_token;command;api_entities_personal_access_token_with_token
+    path: "/api/v4/personal_access_tokens/{id}/rotate": {  # ent=personal_access_token;orig=API_Entities_PersonalAccessTokenWithLastUsedIps;cmp/resolve=api_entities_personal_access_token_with_token;path=t/p/t/;noun-before-verb=personal_access_tokens;verb-noun=personal_access_token
+      action: "rotate": {}  # ent;personal_access_token;verb-on-parent;rotate;POST
       op: create: method: *POST  # not-load
     }
   }
@@ -3721,10 +3619,6 @@ guide: {
       op: create: method: *POST  # not-load
       op: load: method: *GET  # not-list
     }
-    path: "/api/v4/projects/{id}/packages/{package_id}/pipelines": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_package_pipeline;path=t/p/t/;path-over-wrapper=API_Entities_Package_Pipeline;has-cmp=API_Entities_Package_Pipeline
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # not-list
-    }
     path: "/api/v4/projects/{id}/pipeline": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline;path=t/p/t/;path-over-wrapper=API_Entities_Ci_Pipeline;has-cmp=API_Entities_Ci_Pipeline
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
@@ -3732,40 +3626,6 @@ guide: {
     path: "/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/pipelines": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline_basic;path=t/p/t/;path-over-wrapper=API_Entities_Ci_PipelineBasic;has-cmp=API_Entities_Ci_PipelineBasic
       rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/pipelines": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline_basic;path=t/p/t/;path-over-wrapper=API_Entities_Ci_PipelineWithMetadata;has-cmp=API_Entities_Ci_PipelineBasic
-      rename: param: "id": *"project_id"  # parent:project
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;tag=project;cmp/resolve=project;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_id": *"id"  # end-id;GET;parent=true/pipeline
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/cancel": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline;path=t/p/t/;noun-before-verb=pipelines;verb-noun=pipeline
-      action: "cancel": {}  # ent;pipeline;verb-on-parent;cancel;POST
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_id": *"id"  # id-parent-ent
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/metadata": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;tag=project;cmp/resolve=project;sub-write=pipeline
-      action: "metadata": {}  # ent;pipeline;verb-on-parent;metadata;PUT
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_id": *"id"  # id-parent-ent
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/retry": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline;path=t/p/t/;noun-before-verb=pipelines;verb-noun=pipeline
-      action: "retry": {}  # ent;pipeline;verb-on-parent;retry;POST
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_id": *"id"  # id-parent-ent
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/test_report_summary": {  # ent=pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=test_report_summary_entity;verb-of-item=pipeline
-      action: "test_report_summary": {}  # ent;pipeline;verb-on-parent;test_report_summary;GET
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_id": *"id"  # id-parent-ent
-      op: load: method: *GET  # view
     }
   }
 
@@ -3782,16 +3642,16 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/play": {  # ent=pipeline_schedule;orig=API_Entities_Ci_PipelineSchedule;tag=project;cmp/resolve=project;path=t/p/t/;verb-on-parent=pipeline_schedule
+    path: "/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/play": {  # ent=pipeline_schedule;orig=API_Entities_Ci_PipelineSchedule;tag=project;cmp/resolve=project;command-of-item=pipeline_schedule
       action: "play": {}  # ent;pipeline_schedule;verb-on-parent;play;POST
       rename: param: "id": *"project_id"  # parent:project
       rename: param: "pipeline_schedule_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/take_ownership": {  # ent=pipeline_schedule;orig=API_Entities_Ci_PipelineSchedule;cmp/resolve=api_entities_ci_pipeline_schedule_detail;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Ci_PipelineScheduleDetails
-      action: "take_ownership": {}  # ent;pipeline_schedule;command;api_entities_ci_pipeline_schedule_detail
+    path: "/api/v4/projects/{id}/pipeline_schedules/{pipeline_schedule_id}/take_ownership": {  # ent=pipeline_schedule;orig=API_Entities_Ci_PipelineSchedule;cmp/resolve=api_entities_ci_pipeline_schedule_detail;command-of-item=pipeline_schedule
+      action: "take_ownership": {}  # ent;pipeline_schedule;verb-on-parent;take_ownership;POST
       rename: param: "id": *"project_id"  # parent:project
-      rename: param: "pipeline_schedule_id": *"id"  # end-id;GET;parent=true/pipeline_schedule
+      rename: param: "pipeline_schedule_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
   }
@@ -3830,13 +3690,13 @@ guide: {
       action: "api_feature_flag_unleash": {}  # ent;project;verb-on-parent;{project_id};GET
       op: load: method: *GET  # view
     }
+    path: "/api/v4/feature_flags/unleash/{project_id}/client/metrics": {  # ent=project;orig=feature_flags;tag=feature_flag;cmp/resolve=feature_flag;command-of-item=project
+      action: "client_metrics": {}  # ent;project;verb-on-parent;metrics;POST
+      op: create: method: *POST  # not-load
+    }
     path: "/api/v4/feature_flags/unleash/{project_id}/client/register": {  # ent=project;orig=feature_flags;tag=feature_flag;cmp/resolve=feature_flag;verb-of-item=project
       action: "client_register": {}  # ent;project;verb-on-parent;register;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/groups/{id}/projects": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_project;path=t/p/t/;path-over-wrapper=API_Entities_Project;has-cmp=API_Entities_Project
-      rename: param: "id": *"group_id"  # parent:group
-      op: list: method: *GET  # array
     }
     path: "/api/v4/projects": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_project;path=t/;path-over-wrapper=API_Entities_ProjectWithAccess
       op: create: method: *POST  # not-load
@@ -3850,7 +3710,7 @@ guide: {
       action: "import_relation": {}  # ent;project;command;api_entities_relation_import_tracker
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/import-relation/authorize": {  # ent=project;orig=feature_flags;tag=project_import;cmp/resolve=project_import;path=t/;noun-before-verb=import-relation;path-over-tag
+    path: "/api/v4/projects/import-relation/authorize": {  # ent=project;orig=feature_flags;tag=project_import;cmp/resolve=project_import;path=t/;noun-before-verb=import-relation;verb-noun=import_relation
       action: "authorize": {}  # ent;import_relation;no-param;authorize;POST
       op: create: method: *POST  # not-load
     }
@@ -3862,6 +3722,10 @@ guide: {
     path: "/api/v4/projects/{id}/(-/)search": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;verb-of-item=project
       action: "_search": {}  # ent;project;verb-on-parent;)search;GET
       op: load: method: *GET  # view
+    }
+    path: "/api/v4/projects/{id}/access_tokens/self/rotate": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_resource_access_token_with_token;verb-of-item=project
+      action: "access_token_self_rotate": {}  # ent;project;verb-on-parent;rotate;POST
+      op: create: method: *POST  # not-load
     }
     path: "/api/v4/projects/{id}/archive": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_project;path=t/p/t/;noun-before-verb=projects;verb-noun=project
       action: "archive": {}  # ent;project;verb-on-parent;archive;POST
@@ -3883,7 +3747,7 @@ guide: {
       action: "create_ci_config": {}  # ent;project;verb-on-parent;create_ci_config;POST
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/projects/{id}/export": {  # ent=project;orig=feature_flags;tag=project_export;cmp/resolve=project_export;path=t/p/t/;noun-before-verb=projects;path-primary;has-cmp=project_export;resplit-from-cmp=project
+    path: "/api/v4/projects/{id}/export": {  # ent=project;orig=feature_flags;tag=project_export;cmp/resolve=project_export;path=t/p/t/;noun-before-verb=projects;verb-noun=project;resplit-from-cmp=project
       action: "export": {}  # ent;project;verb-on-parent;export;GET
       op: create: method: *POST  # not-load
       op: load: method: *GET  # not-list
@@ -3892,10 +3756,7 @@ guide: {
       action: "export_download": {}  # ent;project;verb-on-parent;download;GET
       op: load: method: *GET  # view
     }
-    path: "/api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;path=t/p/;noun-before-verb=hooks;cmp-primary;cmp-infreq
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/housekeeping": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;path=t/p/t/;verb-on-parent=project
+    path: "/api/v4/projects/{id}/housekeeping": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;command-of-item=project
       action: "housekeeping": {}  # ent;project;verb-on-parent;housekeeping;POST
       op: create: method: *POST  # not-load
     }
@@ -3940,20 +3801,13 @@ guide: {
       action: "repository_merge_base": {}  # ent;project;verb-on-parent;merge_base;GET
       op: load: method: *GET  # view
     }
-    path: "/api/v4/projects/{id}/repository_size": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;path=t/p/t/;verb-on-parent=project
+    path: "/api/v4/projects/{id}/repository_size": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;command-of-item=project
       action: "repository_size": {}  # ent;project;verb-on-parent;repository_size;POST
       op: create: method: *POST  # not-load
     }
     path: "/api/v4/projects/{id}/restore": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_project;path=t/p/t/;noun-before-verb=projects;verb-noun=project
       action: "restore": {}  # ent;project;verb-on-parent;restore;POST
       op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/share": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_project_group_link;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_ProjectGroupLink
-      action: "share": {}  # ent;project;command;api_entities_project_group_link
-      op: create: method: *POST  # not-load
-    }
-    path: "/api/v4/projects/{id}/share/{group_id}": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;path=t/p/;cmp-primary;cmp-infreq
-      op: remove: method: *DELETE  # not-load
     }
     path: "/api/v4/projects/{id}/snapshot": {  # ent=project;orig=feature_flags;tag=project;cmp/resolve=project;view-of-item=project
       action: "snapshot": {}  # ent;project;verb-on-parent;snapshot;GET
@@ -3968,8 +3822,130 @@ guide: {
       action: "unarchive": {}  # ent;project;verb-on-parent;unarchive;POST
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/users/{user_id}/projects": {  # ent=project;orig=feature_flags;cmp/resolve=api_entities_basic_project_detail;path=t/p/t/;path-over-wrapper=API_Entities_BasicProjectDetails;has-cmp=API_Entities_BasicProjectDetails
+  }
+
+  entity: project_cluster: {
+    path: "/api/v4/projects/{id}/clusters": {  # ent=project_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster;path=t/p/t/;path-over-wrapper=API_Entities_ClusterProject;has-cmp=API_Entities_Cluster;namespace-collection=project_cluster
+      rename: param: "id": *"project_id"  # parent:project
       op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/clusters/user": {  # ent=project_cluster;orig=API_Entities_Cluster;cmp/resolve=api_entities_cluster_project;path=t/;cmp-primary;cmp-infreq;shown=api_cluster_project;command=api_v4_projects_id_clusters_user;namespace-collection=project_cluster
+      action: "user": {}  # ent;cluster;command;api_v4_projects_id_clusters_user
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/clusters/{cluster_id}": {  # ent=project_cluster;orig=API_Entities_Cluster;tag=cluster;cmp/resolve=cluster;path=t/p/;path-primary;namespace-collection=project_cluster
+      rename: param: "cluster_id": *"id"  # end-id;GET;parent=true/cluster
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+  }
+
+  entity: project_deploy_key: {
+    path: "/api/v4/projects/{id}/deploy_keys": {  # ent=project_deploy_key;orig=API_Entities_DeployKey;cmp/resolve=api_entities_deploy_keys_project;path=t/p/t/;path-over-wrapper=API_Entities_DeployKeysProject;has-cmp=API_Entities_DeployKeysProject;namespace-collection=project_deploy_key
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/deploy_keys/{key_id}": {  # ent=project_deploy_key;orig=API_Entities_DeployKey;tag=deploy_key;cmp/resolve=deploy_key;path=t/p/;path-primary;namespace-collection=project_deploy_key
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "key_id": *"id"  # end-id;GET;parent=true/deploy_key
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/deploy_keys/{key_id}/enable": {  # ent=project_deploy_key;orig=API_Entities_DeployKey;cmp/resolve=api_entities_deploy_key;path=t/p/t/;noun-before-verb=deploy_keys;verb-noun=deploy_key;namespace-collection=project_deploy_key
+      action: "enable": {}  # ent;deploy_key;verb-on-parent;enable;POST
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "key_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: project_group: {
+    path: "/api/v4/projects/{id}/groups": {  # ent=project_group;orig=API_Entities_Group;cmp/resolve=api_entities_public_group_detail;path=t/p/t/;path-over-wrapper=API_Entities_PublicGroupDetails;has-cmp=API_Entities_PublicGroupDetails;namespace-collection=project_group
+      rename: param: "id": *"project_id"  # parent:project
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: project_hook: {
+    path: "/api/v4/projects/{id}/hooks": {  # ent=project_hook;orig=API_Entities_Hook;cmp/resolve=api_entities_project_hook;path=t/p/t/;path-over-wrapper=API_Entities_ProjectHook;has-cmp=API_Entities_ProjectHook;namespace-collection=project_hook
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/hooks/{hook_id}": {  # ent=project_hook;orig=API_Entities_Hook;tag=project_hook;cmp/resolve=project_hook;path=t/p/;path-over-tag;namespace-collection=project_hook
+      rename: param: "hook_id": *"id"  # end-id;GET;parent=true/hook
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}": {  # ent=project_hook;orig=API_Entities_Hook;tag=project;cmp/resolve=project;path=t/p/;noun-before-verb=hooks;verb-noun=hook;namespace-collection=project_hook
+      rename: param: "hook_id": *"id"  # id-parent-ent
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+    }
+  }
+
+  entity: project_pipeline: {
+    path: "/api/v4/projects/{id}/pipelines": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline_basic;path=t/p/t/;path-over-wrapper=API_Entities_Ci_PipelineWithMetadata;has-cmp=API_Entities_Ci_PipelineBasic;namespace-collection=project_pipeline
+      rename: param: "id": *"project_id"  # parent:project
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;tag=project;cmp/resolve=project;path=t/p/;path-over-tag;namespace-collection=project_pipeline
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "pipeline_id": *"id"  # end-id;GET;parent=true/pipeline
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/cancel": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline;path=t/p/t/;noun-before-verb=pipelines;verb-noun=pipeline;namespace-collection=project_pipeline
+      action: "cancel": {}  # ent;pipeline;verb-on-parent;cancel;POST
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "pipeline_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/metadata": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;tag=project;cmp/resolve=project;sub-write=pipeline;namespace-collection=project_pipeline
+      action: "metadata": {}  # ent;pipeline;verb-on-parent;metadata;PUT
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "pipeline_id": *"id"  # id-parent-ent
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/retry": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=api_entities_ci_pipeline;path=t/p/t/;noun-before-verb=pipelines;verb-noun=pipeline;namespace-collection=project_pipeline
+      action: "retry": {}  # ent;pipeline;verb-on-parent;retry;POST
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "pipeline_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+    path: "/api/v4/projects/{id}/pipelines/{pipeline_id}/test_report_summary": {  # ent=project_pipeline;orig=API_Entities_Ci_PipelineBasic;cmp/resolve=test_report_summary_entity;verb-of-item=pipeline;namespace-collection=project_pipeline
+      action: "test_report_summary": {}  # ent;pipeline;verb-on-parent;test_report_summary;GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "pipeline_id": *"id"  # id-parent-ent
+      op: load: method: *GET  # view
+    }
+  }
+
+  entity: project_snippet: {
+    path: "/api/v4/projects/{id}/snippets": {  # ent=project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=t/p/t/;path-over-wrapper=API_Entities_ProjectSnippet;has-cmp=API_Entities_ProjectSnippet;namespace-collection=project_snippet
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/snippets/{snippet_id}": {  # ent=project_snippet;orig=API_Entities_ProjectSnippet;tag=project_snippet;cmp/resolve=project_snippet;path=t/p/;path-over-tag;namespace-collection=project_snippet
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "snippet_id": *"id"  # end-id;GET;parent=true/snippet
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/snippets/{snippet_id}/user_agent_detail": {  # ent=project_snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_user_agent_detail;view-of-item=snippet;namespace-collection=project_snippet
+      action: "user_agent_detail": {}  # ent;snippet;verb-on-parent;user_agent_detail;GET
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "snippet_id": *"id"  # id-parent-ent
+      op: load: method: *GET  # view
     }
   }
 
@@ -3998,6 +3974,20 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       rename: param: "name": *"id"  # end-id;GET;parent=true/protected_tag
       op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: protection_rule: {
+    path: "/api/v4/projects/{id}/packages/protection/rules": {  # ent=protection_rule;orig=API_Entities_Projects_Packages_Protection_Rule;cmp/resolve=api_entities_projects_packages_protection_rule;path=t/;path-over-wrapper=API_Entities_Projects_Packages_Protection_Rule;namespace-collection=protection_rule
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}": {  # ent=protection_rule;orig=API_Entities_Projects_Packages_Protection_Rule;tag=project;cmp/resolve=project;path=t/p/;path-over-tag;namespace-collection=protection_rule
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "package_protection_rule_id": *"id"  # end-id;PATCH;parent=true/rule
+      op: patch: method: *PATCH  # not-load
       op: remove: method: *DELETE  # not-load
     }
   }
@@ -4087,10 +4077,9 @@ guide: {
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # no-schema
     }
-    path: "/api/v4/projects/{id}/releases/{tag_name}/evidence": {  # ent=release;orig=debian_packages;cmp/resolve=api_entities_release;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=API_Entities_Release
-      action: "evidence": {}  # ent;release;command;api_entities_release
+    path: "/api/v4/projects/{id}/releases/{tag_name}/evidence": {  # ent=release;orig=debian_packages;cmp/resolve=api_entities_release;command-of-item=release
+      action: "evidence": {}  # ent;release;verb-on-parent;evidence;POST
       rename: param: "id": *"project_id"  # parent:project
-      rename: param: "tag_name": *"id"  # end-id;GET;parent=true/release
       op: create: method: *POST  # not-load
     }
   }
@@ -4114,7 +4103,7 @@ guide: {
       rename: param: "mirror_id": *"id"  # id-parent-ent
       op: load: method: *GET  # view
     }
-    path: "/api/v4/projects/{id}/remote_mirrors/{mirror_id}/sync": {  # ent=remote_mirror;orig=API_Entities_RemoteMirror;tag=remote_mirror;cmp/resolve=remote_mirror;path=t/p/t/;noun-before-verb=remote_mirrors;verb-on-parent=remote_mirror
+    path: "/api/v4/projects/{id}/remote_mirrors/{mirror_id}/sync": {  # ent=remote_mirror;orig=API_Entities_RemoteMirror;tag=remote_mirror;cmp/resolve=remote_mirror;path=t/p/t/;noun-before-verb=remote_mirrors;verb-noun=remote_mirror
       action: "sync": {}  # ent;remote_mirror;verb-on-parent;sync;POST
       rename: param: "id": *"project_id"  # parent:project
       rename: param: "mirror_id": *"id"  # id-parent-ent
@@ -4142,6 +4131,95 @@ guide: {
     }
     path: "/api/v4/registry/repositories/{id}": {  # ent=repository;orig=EE_API_Entities_Geo_PipelineRefs;cmp/resolve=api_entities_container_registry_repository;path=t/p/;path-over-wrapper=API_Entities_ContainerRegistry_Repository
       op: load: method: *GET  # end-param
+    }
+  }
+
+  entity: repository_commit: {
+    path: "/api/v4/projects/{id}/repository/commits": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_detail;path=t/;path-over-wrapper=API_Entities_CommitDetail;namespace-collection=repository_commit
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_detail;path=t/p/;path-over-wrapper=API_Entities_CommitDetail;namespace-collection=repository_commit
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "sha": *"id"  # end-id;GET;parent=true/commit
+      op: load: method: *GET  # end-param
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/diff": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_diff;view-of-item=commit;namespace-collection=repository_commit
+      action: "diff": {}  # ent;commit;verb-on-parent;diff;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/merge_requests": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_merge_request_basic;verb-of-item=commit;namespace-collection=repository_commit
+      action: "merge_requests": {}  # ent;commit;verb-on-parent;merge_requests;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/sequence": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_sequence;view-of-item=commit;namespace-collection=repository_commit
+      action: "sequence": {}  # ent;commit;verb-on-parent;sequence;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+    }
+    path: "/api/v4/projects/{id}/repository/commits/{sha}/signature": {  # ent=repository_commit;orig=API_Entities_Commit;cmp/resolve=api_entities_commit_signature;view-of-item=commit;namespace-collection=repository_commit
+      action: "signature": {}  # ent;commit;verb-on-parent;signature;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+    }
+  }
+
+  entity: repository_file: {
+    path: "/api/v4/projects/{id}/repository/files/{file_path}": {  # ent=repository_file;orig=pypi_packages;tag=project;cmp/resolve=project;path=t/p/;path-over-tag;namespace-collection=repository_file
+      rename: param: "file_path": *"id"  # end-id;GET;parent=true/file
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: head: method: *HEAD  # not-load
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+      op: update: method: *PUT  # not-load
+    }
+    path: "/api/v4/projects/{id}/repository/files/{file_path}/blame": {  # ent=repository_file;orig=pypi_packages;tag=project;cmp/resolve=project;view-of-item=file;namespace-collection=repository_file
+      action: "blame": {}  # ent;file;verb-on-parent;blame;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: head: method: *HEAD  # not-load
+      op: load: method: *GET  # view
+    }
+    path: "/api/v4/projects/{id}/repository/files/{file_path}/raw": {  # ent=repository_file;orig=pypi_packages;tag=project;cmp/resolve=project;view-of-item=file;namespace-collection=repository_file
+      action: "raw": {}  # ent;file;verb-on-parent;raw;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
+    }
+  }
+
+  entity: repository_rule: {
+    path: "/api/v4/projects/{id}/registry/protection/repository/rules": {  # ent=repository_rule;orig=API_Entities_Projects_Packages_Protection_Rule;cmp/resolve=api_entities_projects_container_registry_protection_rule;path=t/;path-over-wrapper=API_Entities_Projects_ContainerRegistry_Protection_Rule;namespace-collection=repository_rule
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}": {  # ent=repository_rule;orig=API_Entities_Projects_Packages_Protection_Rule;tag=project;cmp/resolve=project;path=t/p/;path-over-tag;namespace-collection=repository_rule
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "protection_rule_id": *"id"  # end-id;PATCH;parent=true/rule
+      op: patch: method: *PATCH  # not-load
+      op: remove: method: *DELETE  # not-load
+    }
+  }
+
+  entity: repository_tag: {
+    path: "/api/v4/projects/{id}/repository/tags": {  # ent=repository_tag;orig=API_Entities_ContainerRegistry_Tag;cmp/resolve=api_entities_tag;path=t/;path-over-wrapper=API_Entities_Tag;namespace-collection=repository_tag
+      rename: param: "id": *"project_id"  # parent:project
+      op: create: method: *POST  # not-load
+      op: list: method: *GET  # array
+    }
+    path: "/api/v4/projects/{id}/repository/tags/{tag_name}": {  # ent=repository_tag;orig=API_Entities_ContainerRegistry_Tag;tag=tag;cmp/resolve=tag;path=t/p/;path-primary;namespace-collection=repository_tag
+      rename: param: "id": *"project_id"  # parent:project
+      rename: param: "tag_name": *"id"  # end-id;GET;parent=true/tag
+      op: load: method: *GET  # end-param
+      op: remove: method: *DELETE  # not-load
+    }
+    path: "/api/v4/projects/{id}/repository/tags/{tag_name}/signature": {  # ent=repository_tag;orig=API_Entities_ContainerRegistry_Tag;cmp/resolve=api_entities_tag_signature;view-of-item=tag;namespace-collection=repository_tag
+      action: "signature": {}  # ent;tag;verb-on-parent;signature;GET
+      rename: param: "id": *"project_id"  # parent:project
+      op: load: method: *GET  # view
     }
   }
 
@@ -4229,30 +4307,11 @@ guide: {
     }
   }
 
-  entity: rule: {
-    path: "/api/v4/projects/{id}/packages/protection/rules": {  # ent=rule;orig=API_Entities_Projects_Packages_Protection_Rule;cmp/resolve=api_entities_projects_packages_protection_rule;path=t/;path-over-wrapper=API_Entities_Projects_Packages_Protection_Rule
+  entity: rubygem_gem: {
+    path: "/api/v4/projects/{id}/packages/rubygems/gems/{file_name}": {  # ent=rubygem_gem;orig=rubygem_packages;tag=rubygem_package;cmp/resolve=rubygem_package;path=t/p/;path-over-tag;namespace-collection=rubygem_gem
+      rename: param: "file_name": *"id"  # end-id;GET;parent=true/gem
       rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}": {  # ent=rule;orig=API_Entities_Projects_Packages_Protection_Rule;tag=project;cmp/resolve=project;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "package_protection_rule_id": *"id"  # end-id;PATCH;parent=true/rule
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/registry/protection/repository/rules": {  # ent=rule;orig=API_Entities_Projects_Packages_Protection_Rule;cmp/resolve=api_entities_projects_container_registry_protection_rule;path=t/;path-over-wrapper=API_Entities_Projects_ContainerRegistry_Protection_Rule
-      action: "registry_repository": {}  # ent;rule;shared-selector;/api/v4/projects/{id}/packages/protection/rules
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/registry/protection/repository/rules/{protection_rule_id}": {  # ent=rule;orig=API_Entities_Projects_Packages_Protection_Rule;tag=project;cmp/resolve=project;path=t/p/;path-over-tag
-      action: "registry_repository": {}  # ent;rule;shared-selector;/api/v4/projects/{id}/packages/protection/rules/{package_protection_rule_id}
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "protection_rule_id": *"id"  # end-id;PATCH;parent=true/rule
-      op: patch: method: *PATCH  # not-load
-      op: remove: method: *DELETE  # not-load
+      op: load: method: *GET  # end-param
     }
   }
 
@@ -4294,7 +4353,7 @@ guide: {
       action: "reset_registration_token": {}  # ent;runner;verb-on-parent;reset_registration_token;POST
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/runners/verify": {  # ent=runner;orig=API_Entities_Ci_Runner;tag=runner;cmp/resolve=runner;path=t/;noun-before-verb=runners;path-primary
+    path: "/api/v4/runners/verify": {  # ent=runner;orig=API_Entities_Ci_Runner;tag=runner;cmp/resolve=runner;path=t/;noun-before-verb=runners;verb-noun=runner
       action: "verify": {}  # ent;runner;no-param;verify;POST
       op: create: method: *POST  # not-load
     }
@@ -4307,9 +4366,18 @@ guide: {
       action: "reset_authentication_token": {}  # ent;runner;verb-on-parent;reset_authentication_token;POST
       op: create: method: *POST  # not-load
     }
-    path: "/api/v4/user/runners": {  # ent=runner;orig=API_Entities_Ci_Runner;cmp/resolve=api_entities_ci_runner_registration_detail;path=t/;path-over-wrapper=API_Entities_Ci_RunnerRegistrationDetails
-      action: "user": {}  # ent;runner;shared-selector;/api/v4/runners
-      op: create: method: *POST  # not-load
+  }
+
+  entity: runner_job: {
+    path: "/api/v4/runners/{id}/jobs": {  # ent=runner_job;orig=API_Entities_Ci_Job;cmp/resolve=api_entities_ci_job_basic_with_project;path=t/p/t/;path-over-wrapper=API_Entities_Ci_JobBasicWithProject;has-cmp=API_Entities_Ci_JobBasicWithProject;namespace-collection=runner_job
+      rename: param: "id": *"runner_id"  # parent:runner
+      op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: runner_manager: {
+    path: "/api/v4/runners/managers": {  # ent=runner_manager;orig=runners;tag=runner;cmp/resolve=runner;path=t/;path-over-tag;namespace-collection=runner_manager
+      op: remove: method: *DELETE  # not-load
     }
   }
 
@@ -4412,31 +4480,19 @@ guide: {
   }
 
   entity: slack: {
-    path: "/api/v4/slack/trigger": {  # ent=slack;tag=slack;cmp/resolve=slack;path=t/;noun-before-verb=slack;path-primary
+    path: "/api/v4/slack/trigger": {  # ent=slack;tag=slack;cmp/resolve=slack;path=t/;noun-before-verb=slack;verb-noun=slack
       action: "trigger": {}  # ent;slack;no-param;trigger;POST
       op: create: method: *POST  # not-load
     }
   }
 
-  entity: snippet: {
-    path: "/api/v4/projects/{id}/snippets": {  # ent=snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_project_snippet;path=t/p/t/;path-over-wrapper=API_Entities_ProjectSnippet;has-cmp=API_Entities_ProjectSnippet
-      rename: param: "id": *"project_id"  # parent:project
+  entity: slack_event: {
+    path: "/api/v4/integrations/slack/events": {  # ent=slack_event;orig=container_registry_event;tag=integration;cmp/resolve=integration;path=t/;path-over-tag;namespace-collection=slack_event
       op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
     }
-    path: "/api/v4/projects/{id}/snippets/{snippet_id}": {  # ent=snippet;orig=API_Entities_ProjectSnippet;tag=project_snippet;cmp/resolve=project_snippet;path=t/p/;path-over-tag
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "snippet_id": *"id"  # end-id;GET;parent=true/snippet
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-      op: update: method: *PUT  # not-load
-    }
-    path: "/api/v4/projects/{id}/snippets/{snippet_id}/user_agent_detail": {  # ent=snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_user_agent_detail;view-of-item=snippet
-      action: "user_agent_detail": {}  # ent;snippet;verb-on-parent;user_agent_detail;GET
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "snippet_id": *"id"  # id-parent-ent
-      op: load: method: *GET  # view
-    }
+  }
+
+  entity: snippet: {
     path: "/api/v4/snippets": {  # ent=snippet;orig=API_Entities_ProjectSnippet;cmp/resolve=api_entities_personal_snippet;path=t/;path-over-wrapper=API_Entities_PersonalSnippet
       op: create: method: *POST  # not-load
       op: list: method: *GET  # array
@@ -4501,7 +4557,7 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
     }
-    path: "/api/v4/projects/{id}/terraform/state/{name}/lock": {  # ent=state;orig=terraform_state;tag=terraform_state;cmp/resolve=terraform_state;path=t/p/t/;noun-before-verb=state;verb-on-parent=state
+    path: "/api/v4/projects/{id}/terraform/state/{name}/lock": {  # ent=state;orig=terraform_state;tag=terraform_state;cmp/resolve=terraform_state;path=t/p/t/;noun-before-verb=state;verb-noun=state
       action: "lock": {}  # ent;state;verb-on-parent;lock;POST
       rename: param: "id": *"project_id"  # parent:project
       op: create: method: *POST  # not-load
@@ -4510,9 +4566,6 @@ guide: {
   }
 
   entity: statistic: {
-    path: "/api/v4/application/statistics": {  # ent=statistic;orig=API_Entities_ApplicationStatistics;cmp/resolve=api_entities_application_statistic;path=t/;path-over-wrapper=API_Entities_ApplicationStatistics
-      op: load: method: *GET  # not-list
-    }
     path: "/api/v4/projects/{id}/statistics": {  # ent=statistic;orig=API_Entities_ApplicationStatistics;cmp/resolve=api_entities_project_daily_statistic;path=t/p/t/;path-over-wrapper=API_Entities_ProjectDailyStatistics;has-cmp=API_Entities_ProjectDailyStatistics
       rename: param: "id": *"project_id"  # parent:project
       op: load: method: *GET  # not-list
@@ -4565,22 +4618,6 @@ guide: {
       rename: param: "tag_name": *"id"  # end-id;GET;parent=true/tag
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/tags": {  # ent=tag;orig=API_Entities_ContainerRegistry_Tag;cmp/resolve=api_entities_tag;path=t/;path-over-wrapper=API_Entities_Tag
-      rename: param: "id": *"project_id"  # parent:project
-      op: create: method: *POST  # not-load
-      op: list: method: *GET  # array
-    }
-    path: "/api/v4/projects/{id}/repository/tags/{tag_name}": {  # ent=tag;orig=API_Entities_ContainerRegistry_Tag;tag=tag;cmp/resolve=tag;path=t/p/;path-primary
-      rename: param: "id": *"project_id"  # parent:project
-      rename: param: "tag_name": *"id"  # end-id;GET;parent=true/tag
-      op: load: method: *GET  # end-param
-      op: remove: method: *DELETE  # not-load
-    }
-    path: "/api/v4/projects/{id}/repository/tags/{tag_name}/signature": {  # ent=tag;orig=API_Entities_ContainerRegistry_Tag;cmp/resolve=api_entities_tag_signature;view-of-item=tag
-      action: "signature": {}  # ent;tag;verb-on-parent;signature;GET
-      rename: param: "id": *"project_id"  # parent:project
-      op: load: method: *GET  # view
     }
   }
 
@@ -4755,6 +4792,18 @@ guide: {
   entity: user_count: {
     path: "/api/v4/user_counts": {  # ent=user_count;orig=API_Entities_UserCounts;cmp/resolve=api_entities_user_count;path=t/;path-over-wrapper=API_Entities_UserCounts
       op: load: method: *GET  # not-list
+    }
+  }
+
+  entity: user_project: {
+    path: "/api/v4/users/{user_id}/projects": {  # ent=user_project;orig=feature_flags;cmp/resolve=api_entities_basic_project_detail;path=t/p/t/;path-over-wrapper=API_Entities_BasicProjectDetails;has-cmp=API_Entities_BasicProjectDetails;namespace-collection=user_project
+      op: list: method: *GET  # array
+    }
+  }
+
+  entity: user_runner: {
+    path: "/api/v4/user/runners": {  # ent=user_runner;orig=API_Entities_Ci_Runner;cmp/resolve=api_entities_ci_runner_registration_detail;path=t/;path-over-wrapper=API_Entities_Ci_RunnerRegistrationDetails;namespace-collection=user_runner
+      op: create: method: *POST  # not-load
     }
   }
 

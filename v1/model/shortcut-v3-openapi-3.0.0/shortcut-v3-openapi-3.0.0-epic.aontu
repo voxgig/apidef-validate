@@ -52,12 +52,20 @@ main: kit: entity: epic: {
       h: "Comments"
       n: "comments"
       op: {
-        list: {
-          req: false
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+        load: {
+          req: true
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: true
           type: "`$ARRAY`"
         }
       }
-      r: true
+      r: false
       sh: "A nested array of threaded comments."
       t: "`$ARRAY`"
     }
@@ -186,20 +194,12 @@ main: kit: entity: epic: {
       h: "Description"
       n: "description"
       op: {
-        create: {
-          req: false
-          type: "`$STRING`"
-        }
-        list: {
-          req: false
-          type: "`$STRING`"
-        }
-        update: {
-          req: false
+        load: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
+      r: false
       sh: "The Epic's description."
       t: "`$STRING`"
     }
@@ -1004,96 +1004,6 @@ main: kit: entity: epic: {
           t: {
             req: "`reqdata`"
             res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /api/v3/search/epics"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "required"
-          g: {
-            query: [
-              {
-                explode: true
-                k: "query"
-                n: "detail"
-                or: "detail"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "entity_type"
-                or: "entity_types"
-                r: false
-                style: "form"
-                t: "`$ARRAY`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "next"
-                or: "next"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "page_size"
-                or: "page_size"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "query"
-                or: "query"
-                r: true
-                style: "form"
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/api/v3/search/epics"
-          q: {
-            exist: [
-              "query"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v3"
-            }
-            {
-              lit: "search"
-            }
-            {
-              lit: "epics"
-            }
-          ]
-          t: {
-            page: {
-              next: "`body.next`"
-              total: "`body.total`"
-            }
-            req: "`reqdata`"
-            res: "`body.data`"
           }
         }
         {

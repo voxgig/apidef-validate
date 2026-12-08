@@ -203,7 +203,13 @@ main: kit: entity: job: {
     token: {
       h: "Token"
       n: "token"
-      r: true
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "Job token"
       t: "`$STRING`"
     }
@@ -515,130 +521,6 @@ main: kit: entity: job: {
         }
         {
           co: {
-            id: "GET /api/v4/runners/{id}/jobs"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "runner_id"
-                or: "id"
-                r: true
-                t: "`$INTEGER`"
-              }
-            ]
-            query: [
-              {
-                explode: true
-                k: "query"
-                n: "cursor"
-                or: "cursor"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "order_by"
-                or: "order_by"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: 1
-                explode: true
-                k: "query"
-                n: "page"
-                or: "page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: 20
-                explode: true
-                k: "query"
-                n: "per_page"
-                or: "per_page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: "desc"
-                explode: true
-                k: "query"
-                n: "sort"
-                or: "sort"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "status"
-                or: "status"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "system_id"
-                or: "system_id"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/api/v4/runners/{id}/jobs"
-          q: {
-            exist: [
-              "runner_id"
-            ]
-          }
-          r: {
-            param: {
-              id: "runner_id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "runners"
-            }
-            {
-              var: "runner_id"
-            }
-            {
-              lit: "jobs"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
             id: "GET /api/v4/job"
             source: "swagger2"
             version: 2
@@ -806,6 +688,79 @@ main: kit: entity: job: {
         }
         {
           co: {
+            id: "POST /api/v4/projects/{id}/jobs/{job_id}/erase"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: 88
+                k: "param"
+                n: "id"
+                or: "job_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+              {
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/api/v4/projects/{id}/jobs/{job_id}/erase"
+          q: {
+            "$action": "erase"
+            exist: [
+              "id"
+              "project_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "project_id"
+              job_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "jobs"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "erase"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
             id: "POST /api/v4/projects/{id}/jobs/{job_id}/retry"
             source: "swagger2"
             version: 2
@@ -936,7 +891,6 @@ main: kit: entity: job: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.project")]
-    [path("$.main.kit.entity.runner")]
     [path("$.main.kit.entity.project") path("$.main.kit.entity.pipeline")]
   ]
 

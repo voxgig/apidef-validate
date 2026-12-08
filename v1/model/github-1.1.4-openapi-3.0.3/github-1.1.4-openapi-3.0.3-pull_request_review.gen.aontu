@@ -5,43 +5,121 @@ main: kit: entity: pull_request_review: {
   alias: field: {}
 
   fields: {
+    active_lock_reason: {
+      h: "Active Lock Reason"
+      n: "active_lock_reason"
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    assignee: {
+      h: "Assignee"
+      n: "assignee"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    assignees: {
+      h: "Assignees"
+      n: "assignees"
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$ARRAY`"
+          "`$NULL`"
+        ]
+      ]
+    }
     author_association: {
       h: "Author Association"
       n: "author_association"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       sh: "How the author is associated with the repository."
       t: "`$STRING`"
+    }
+    auto_merge: {
+      h: "Auto Merge"
+      n: "auto_merge"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "The status of auto merging a pull request."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    base: {
+      h: "Base"
+      n: "base"
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      t: "`$OBJECT`"
     }
     body: {
       h: "Body"
       n: "body"
       op: {
         create: {
-          req: false
-          type: "`$STRING`"
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
         }
       }
-      r: true
-      sh: "The text of the review."
-      t: "`$STRING`"
-    }
-    body_html: {
-      h: "Body Html"
-      n: "body_html"
       r: false
-      t: "`$STRING`"
-    }
-    body_text: {
-      h: "Body Text"
-      n: "body_text"
-      r: false
-      t: "`$STRING`"
-    }
-    commit_id: {
-      h: "Commit Id"
-      n: "commit_id"
-      r: true
-      sh: "A commit SHA for the review."
       t: [
         "`$ONE`"
         [
@@ -49,11 +127,87 @@ main: kit: entity: pull_request_review: {
           "`$NULL`"
         ]
       ]
+    }
+    closed_at: {
+      fo: "date-time"
+      h: "Closed At"
+      n: "closed_at"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    comments_url: {
+      fo: "uri"
+      h: "Comments Url"
+      n: "comments_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    commits_url: {
+      fo: "uri"
+      h: "Commits Url"
+      n: "commits_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
     }
     description: {
       h: "Description"
       n: "description"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       t: [
         "`$ONE`"
         [
@@ -62,18 +216,37 @@ main: kit: entity: pull_request_review: {
         ]
       ]
     }
-    event: {
-      h: "Event"
-      n: "event"
+    diff_url: {
+      fo: "uri"
+      h: "Diff Url"
+      n: "diff_url"
       op: {
-        update: {
-          req: false
+        create: {
+          req: true
           type: "`$STRING`"
         }
       }
-      r: true
-      sh: "The review action you want to perform."
+      r: false
       t: "`$STRING`"
+    }
+    draft: {
+      h: "Draft"
+      n: "draft"
+      r: false
+      sh: "Indicates whether or not the pull request is a draft."
+      t: "`$BOOLEAN`"
+    }
+    head: {
+      h: "Head"
+      n: "head"
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      t: "`$OBJECT`"
     }
     html_url: {
       fo: "uri"
@@ -87,32 +260,153 @@ main: kit: entity: pull_request_review: {
       h: "Id"
       n: "id"
       r: true
-      sh: "Unique identifier of the review"
       t: "`$INTEGER`"
+    }
+    issue_url: {
+      fo: "uri"
+      h: "Issue Url"
+      n: "issue_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    labels: {
+      h: "Labels"
+      n: "labels"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      t: "`$ARRAY`"
     }
     links: {
       h: "Links"
       n: "links"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
       t: "`$OBJECT`"
+    }
+    locked: {
+      h: "Locked"
+      n: "locked"
+      op: {
+        create: {
+          req: true
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: false
+      t: "`$BOOLEAN`"
     }
     members_url: {
       h: "Members Url"
       n: "members_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
-    message: {
-      h: "Message"
-      n: "message"
-      r: true
-      sh: "The message for the pull request review dismissal"
-      t: "`$STRING`"
+    merge_commit_sha: {
+      h: "Merge Commit Sha"
+      n: "merge_commit_sha"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    merged_at: {
+      fo: "date-time"
+      h: "Merged At"
+      n: "merged_at"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    milestone: {
+      h: "Milestone"
+      n: "milestone"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A collection of related issues and pull requests."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
     }
     name: {
       h: "Name"
       n: "name"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     node_id: {
@@ -127,10 +421,34 @@ main: kit: entity: pull_request_review: {
       r: false
       t: "`$STRING`"
     }
+    number: {
+      h: "Number"
+      n: "number"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      t: "`$INTEGER`"
+    }
     parent: {
       h: "Parent"
       n: "parent"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       sh: "Groups of organization members that gives permissions on specified repositories."
       t: [
         "`$ONE`"
@@ -140,10 +458,29 @@ main: kit: entity: pull_request_review: {
         ]
       ]
     }
+    patch_url: {
+      fo: "uri"
+      h: "Patch Url"
+      n: "patch_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
     permission: {
       h: "Permission"
       n: "permission"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     permissions: {
@@ -158,36 +495,141 @@ main: kit: entity: pull_request_review: {
       r: false
       t: "`$STRING`"
     }
-    pull_request_url: {
-      fo: "uri"
-      h: "Pull Request Url"
-      n: "pull_request_url"
-      r: true
-      t: "`$STRING`"
-    }
     repositories_url: {
       fo: "uri"
       h: "Repositories Url"
       n: "repositories_url"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
+    }
+    requested_reviewers: {
+      h: "Requested Reviewers"
+      n: "requested_reviewers"
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$ARRAY`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    requested_teams: {
+      h: "Requested Teams"
+      n: "requested_teams"
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$ARRAY`"
+          "`$NULL`"
+        ]
+      ]
+    }
+    review_comment_url: {
+      h: "Review Comment Url"
+      n: "review_comment_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    review_comments_url: {
+      fo: "uri"
+      h: "Review Comments Url"
+      n: "review_comments_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    reviewers: {
+      h: "Reviewers"
+      n: "reviewers"
+      r: false
+      sh: "An array of user `login`s that will be requested."
+      t: "`$ARRAY`"
     }
     slug: {
       h: "Slug"
       n: "slug"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
     state: {
       h: "State"
       n: "state"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
       t: "`$STRING`"
     }
-    submitted_at: {
+    statuses_url: {
+      fo: "uri"
+      h: "Statuses Url"
+      n: "statuses_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    team_reviewers: {
+      h: "Team Reviewers"
+      n: "team_reviewers"
+      r: false
+      sh: "An array of team `slug`s that will be requested."
+      t: "`$ARRAY`"
+    }
+    title: {
+      h: "Title"
+      n: "title"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    updated_at: {
       fo: "date-time"
-      h: "Submitted At"
-      n: "submitted_at"
+      h: "Updated At"
+      n: "updated_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       t: "`$STRING`"
     }
@@ -201,7 +643,19 @@ main: kit: entity: pull_request_review: {
     user: {
       h: "User"
       n: "user"
-      r: true
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       sh: "A GitHub user."
       t: [
         "`$ONE`"
@@ -225,11 +679,11 @@ main: kit: entity: pull_request_review: {
       points: [
         {
           bf: [
-            "body"
-            "event"
+            "reviewers"
+            "team_reviewers"
           ]
           co: {
-            id: "POST /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events"
+            id: "POST /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
             source: "openapi3"
             version: 2
           }
@@ -257,23 +711,15 @@ main: kit: entity: pull_request_review: {
                 r: true
                 t: "`$STRING`"
               }
-              {
-                k: "param"
-                n: "review_id"
-                or: "review_id"
-                r: true
-                t: "`$INTEGER`"
-              }
             ]
           }
           m: "POST"
-          o: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events"
+          o: "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
           q: {
             exist: [
               "owner"
               "pull_number"
               "repo"
-              "review_id"
             ]
           }
           rs: {
@@ -297,13 +743,7 @@ main: kit: entity: pull_request_review: {
               var: "pull_number"
             }
             {
-              lit: "reviews"
-            }
-            {
-              var: "review_id"
-            }
-            {
-              lit: "events"
+              lit: "requested_reviewers"
             }
           ]
           t: {
@@ -388,16 +828,16 @@ main: kit: entity: pull_request_review: {
         }
       ]
     }
-    update: {
-      name: "update"
+    remove: {
+      name: "remove"
       points: [
         {
           bf: [
-            "event"
-            "message"
+            "reviewers"
+            "team_reviewers"
           ]
           co: {
-            id: "PUT /repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals"
+            id: "DELETE /repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
             source: "openapi3"
             version: 2
           }
@@ -425,23 +865,15 @@ main: kit: entity: pull_request_review: {
                 r: true
                 t: "`$STRING`"
               }
-              {
-                k: "param"
-                n: "review_id"
-                or: "review_id"
-                r: true
-                t: "`$INTEGER`"
-              }
             ]
           }
-          m: "PUT"
-          o: "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals"
+          m: "DELETE"
+          o: "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers"
           q: {
             exist: [
               "owner"
               "pull_number"
               "repo"
-              "review_id"
             ]
           }
           rs: {
@@ -465,13 +897,7 @@ main: kit: entity: pull_request_review: {
               var: "pull_number"
             }
             {
-              lit: "reviews"
-            }
-            {
-              var: "review_id"
-            }
-            {
-              lit: "dismissals"
+              lit: "requested_reviewers"
             }
           ]
           t: {
@@ -486,7 +912,6 @@ main: kit: entity: pull_request_review: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.repo") path("$.main.kit.entity.pull")]
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.pull") path("$.main.kit.entity.review")]
   ]
 
 }

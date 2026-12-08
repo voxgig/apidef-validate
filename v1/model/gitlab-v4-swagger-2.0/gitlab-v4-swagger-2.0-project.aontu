@@ -1113,8 +1113,11 @@ main: kit: entity: project: {
       name: "create"
       points: [
         {
+          bf: [
+            "expires_at"
+          ]
           co: {
-            id: "POST /api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}"
+            id: "POST /api/v4/projects/{id}/access_tokens/self/rotate"
             source: "swagger2"
             version: 2
           }
@@ -1123,35 +1126,24 @@ main: kit: entity: project: {
             params: [
               {
                 k: "param"
-                n: "hook_id"
-                or: "hook_id"
-                r: true
-                t: "`$INTEGER`"
-              }
-              {
-                k: "param"
                 n: "id"
                 or: "id"
-                r: true
-                t: "`$INTEGER`"
-              }
-              {
-                k: "param"
-                n: "trigger"
-                or: "trigger"
                 r: true
                 t: "`$STRING`"
               }
             ]
           }
           m: "POST"
-          o: "/api/v4/projects/{id}/hooks/{hook_id}/test/{trigger}"
+          o: "/api/v4/projects/{id}/access_tokens/self/rotate"
           q: {
+            "$action": "access_token_self_rotate"
             exist: [
-              "hook_id"
               "id"
-              "trigger"
             ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
           }
           s: [
             {
@@ -1167,16 +1159,13 @@ main: kit: entity: project: {
               var: "id"
             }
             {
-              lit: "hooks"
+              lit: "access_tokens"
             }
             {
-              var: "hook_id"
+              lit: "self"
             }
             {
-              lit: "test"
-            }
-            {
-              var: "trigger"
+              lit: "rotate"
             }
           ]
           t: {
@@ -1288,6 +1277,64 @@ main: kit: entity: project: {
             }
             {
               lit: "publish"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "app_name"
+            "instance_id"
+          ]
+          co: {
+            id: "POST /api/v4/feature_flags/unleash/{project_id}/client/metrics"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "project_id"
+                or: "project_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/api/v4/feature_flags/unleash/{project_id}/client/metrics"
+          q: {
+            "$action": "client_metrics"
+            exist: [
+              "project_id"
+            ]
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "feature_flags"
+            }
+            {
+              lit: "unleash"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "client"
+            }
+            {
+              lit: "metrics"
             }
           ]
           t: {
@@ -1661,64 +1708,6 @@ main: kit: entity: project: {
             }
             {
               lit: "restore"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          bf: [
-            "expires_at"
-            "group_access"
-            "group_id"
-            "member_role_id"
-          ]
-          co: {
-            id: "POST /api/v4/projects/{id}/share"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "id"
-                or: "id"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/api/v4/projects/{id}/share"
-          q: {
-            "$action": "share"
-            exist: [
-              "id"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "projects"
-            }
-            {
-              var: "id"
-            }
-            {
-              lit: "share"
             }
           ]
           t: {
@@ -2361,615 +2350,6 @@ main: kit: entity: project: {
     list: {
       name: "list"
       points: [
-        {
-          co: {
-            id: "GET /api/v4/groups/{id}/projects"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "group_id"
-                or: "id"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-            query: [
-              {
-                explode: true
-                k: "query"
-                n: "archived"
-                or: "archived"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "include_ancestor_group"
-                or: "include_ancestor_groups"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "include_subgroup"
-                or: "include_subgroups"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "min_access_level"
-                or: "min_access_level"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: "created_at"
-                explode: true
-                k: "query"
-                n: "order_by"
-                or: "order_by"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "owned"
-                or: "owned"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: 1
-                explode: true
-                k: "query"
-                n: "page"
-                or: "page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: 20
-                explode: true
-                k: "query"
-                n: "per_page"
-                or: "per_page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "search"
-                or: "search"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "simple"
-                or: "simple"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: "desc"
-                explode: true
-                k: "query"
-                n: "sort"
-                or: "sort"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "starred"
-                or: "starred"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "visibility"
-                or: "visibility"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_custom_attribute"
-                or: "with_custom_attributes"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_issues_enabled"
-                or: "with_issues_enabled"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_merge_requests_enabled"
-                or: "with_merge_requests_enabled"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_security_report"
-                or: "with_security_reports"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: true
-                explode: true
-                k: "query"
-                n: "with_shared"
-                or: "with_shared"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/api/v4/groups/{id}/projects"
-          q: {
-            exist: [
-              "group_id"
-            ]
-          }
-          r: {
-            param: {
-              id: "group_id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "groups"
-            }
-            {
-              var: "group_id"
-            }
-            {
-              lit: "projects"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "GET /api/v4/users/{user_id}/projects"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "user_id"
-                or: "user_id"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-            query: [
-              {
-                explode: true
-                k: "query"
-                n: "active"
-                or: "active"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "archived"
-                or: "archived"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "id_after"
-                or: "id_after"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "id_before"
-                or: "id_before"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "imported"
-                or: "imported"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "include_hidden"
-                or: "include_hidden"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "include_pending_delete"
-                or: "include_pending_delete"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "last_activity_after"
-                or: "last_activity_after"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "last_activity_before"
-                or: "last_activity_before"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "marked_for_deletion_on"
-                or: "marked_for_deletion_on"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "membership"
-                or: "membership"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "min_access_level"
-                or: "min_access_level"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: "created_at"
-                explode: true
-                k: "query"
-                n: "order_by"
-                or: "order_by"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "owned"
-                or: "owned"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: 1
-                explode: true
-                k: "query"
-                n: "page"
-                or: "page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: 20
-                explode: true
-                k: "query"
-                n: "per_page"
-                or: "per_page"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "repository_checksum_failed"
-                or: "repository_checksum_failed"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "repository_storage"
-                or: "repository_storage"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "search"
-                or: "search"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "search_namespace"
-                or: "search_namespaces"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "simple"
-                or: "simple"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: "desc"
-                explode: true
-                k: "query"
-                n: "sort"
-                or: "sort"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "starred"
-                or: "starred"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "statistic"
-                or: "statistics"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: false
-                k: "query"
-                n: "topic"
-                or: "topic"
-                r: false
-                style: "form"
-                t: "`$ARRAY`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "topic_id"
-                or: "topic_id"
-                r: false
-                style: "form"
-                t: "`$INTEGER`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "updated_after"
-                or: "updated_after"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "updated_before"
-                or: "updated_before"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "visibility"
-                or: "visibility"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "wiki_checksum_failed"
-                or: "wiki_checksum_failed"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_custom_attribute"
-                or: "with_custom_attributes"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_issues_enabled"
-                or: "with_issues_enabled"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                ex: false
-                explode: true
-                k: "query"
-                n: "with_merge_requests_enabled"
-                or: "with_merge_requests_enabled"
-                r: false
-                style: "form"
-                t: "`$BOOLEAN`"
-              }
-              {
-                explode: true
-                k: "query"
-                n: "with_programming_language"
-                or: "with_programming_language"
-                r: false
-                style: "form"
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/api/v4/users/{user_id}/projects"
-          q: {
-            exist: [
-              "user_id"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "users"
-            }
-            {
-              var: "user_id"
-            }
-            {
-              lit: "projects"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
         {
           co: {
             id: "GET /api/v4/projects"
@@ -4932,64 +4312,6 @@ main: kit: entity: project: {
       points: [
         {
           co: {
-            id: "DELETE /api/v4/projects/{id}/share/{group_id}"
-            source: "swagger2"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "group_id"
-                or: "group_id"
-                r: true
-                t: "`$INTEGER`"
-              }
-              {
-                k: "param"
-                n: "id"
-                or: "id"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "DELETE"
-          o: "/api/v4/projects/{id}/share/{group_id}"
-          q: {
-            exist: [
-              "group_id"
-              "id"
-            ]
-          }
-          s: [
-            {
-              lit: "api"
-            }
-            {
-              lit: "v4"
-            }
-            {
-              lit: "projects"
-            }
-            {
-              var: "id"
-            }
-            {
-              lit: "share"
-            }
-            {
-              var: "group_id"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
             id: "DELETE /api/v4/projects/{id}"
             source: "swagger2"
             version: 2
@@ -5250,9 +4572,6 @@ main: kit: entity: project: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.unleash")]
-    [path("$.main.kit.entity.group")]
-    [path("$.main.kit.entity.user")]
-    [path("$.main.kit.entity.hook")]
   ]
 
 }

@@ -110,6 +110,93 @@
         }
       }
     }
+    action_secret: {
+      name: "action_secret"
+      path: {
+        "/orgs/{org}/actions/secrets": {
+          op: {
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/actions/secrets/{secret_name}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              secret_name: "id"
+            }
+          }
+        }
+      }
+    }
+    action_variable: {
+      name: "action_variable"
+      path: {
+        "/orgs/{org}/actions/variables": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.variables`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/actions/variables/{name}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              name: "id"
+              org: "org_id"
+            }
+          }
+        }
+      }
+    }
     actions_fork_pr_contributor_approval: {
       name: "actions_fork_pr_contributor_approval"
       path: {
@@ -191,90 +278,6 @@
         }
       }
     }
-    alert: {
-      name: "alert"
-      path: {
-        "/enterprises/{enterprise}/dependabot/alerts": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              enterprise: "enterprise_id"
-            }
-          }
-        }
-        "/enterprises/{enterprise}/secret-scanning/alerts": {
-          action: {
-            secret_scanning: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              enterprise: "enterprise_id"
-            }
-          }
-        }
-        "/orgs/{org}/code-scanning/alerts": {
-          action: {
-            code_scanning: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/dependabot/alerts": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/secret-scanning/alerts": {
-          action: {
-            secret_scanning: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/code-scanning/alerts": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
     annotation: {
       name: "annotation"
       path: {
@@ -326,7 +329,7 @@
       path: {
         "/meta": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -482,6 +485,26 @@
             }
           }
         }
+        "/repos/{owner}/{repo}/issues/{issue_number}/assignees": {
+          action: {
+            assignee: {
+              active: false
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              issue_number: "id"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/issues/{issue_number}/assignees/{assignee}": {
           op: {
             load: {
@@ -509,44 +532,6 @@
           rename: {
             param: {
               assignment_id: "id"
-            }
-          }
-        }
-        "/classrooms/{classroom_id}/assignments": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
-    attempt: {
-      name: "attempt"
-      path: {
-        "/app/hook/deliveries/{delivery_id}/attempts": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -711,6 +696,23 @@
         }
       }
     }
+    autofix_commit: {
+      name: "autofix_commit"
+      path: {
+        "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              alert_number: "alert_id"
+            }
+          }
+        }
+      }
+    }
     autolink: {
       name: "autolink"
       path: {
@@ -759,31 +761,25 @@
         }
       }
     }
-    base_gist: {
-      name: "base_gist"
+    billing_package: {
+      name: "billing_package"
       path: {
-        "/gists/public": {
+        "/orgs/{org}/settings/billing/packages": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
-        }
-        "/gists/starred": {
-          action: {
-            starred: {
+          rename: {
+            param: {
+              org: "org_id"
             }
           }
+        }
+        "/users/{username}/settings/billing/packages": {
           op: {
-            list: {
+            load: {
               method: "GET"
-            }
-          }
-        }
-        "/gists/{gist_id}/forks": {
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -943,6 +939,11 @@
       name: "branch_protection"
       path: {
         "/repos/{owner}/{repo}/branches/{branch}/protection": {
+          action: {
+            protection: {
+              active: false
+            }
+          }
           op: {
             load: {
               method: "GET"
@@ -950,22 +951,13 @@
             remove: {
               method: "DELETE"
             }
+            update: {
+              method: "PUT"
+            }
           }
           rename: {
             param: {
               branch: "branch_id"
-            }
-          }
-        }
-      }
-    }
-    build: {
-      name: "build"
-      path: {
-        "/repos/{owner}/{repo}/pages/builds": {
-          op: {
-            create: {
-              method: "POST"
             }
           }
         }
@@ -1177,6 +1169,18 @@
         }
       }
     }
+    classroom_assignment: {
+      name: "classroom_assignment"
+      path: {
+        "/classrooms/{classroom_id}/assignments": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     clone: {
       name: "clone"
       path: {
@@ -1195,6 +1199,25 @@
     code_scanning_alert: {
       name: "code_scanning_alert"
       path: {
+        "/orgs/{org}/code-scanning/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/code-scanning/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}": {
           op: {
             load: {
@@ -1710,18 +1733,32 @@
         }
       }
     }
-    collaborator: {
-      name: "collaborator"
+    codespace_secret: {
+      name: "codespace_secret"
       path: {
-        "/projects/{project_id}/collaborators": {
+        "/orgs/{org}/codespaces/secrets": {
           op: {
             list: {
               method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
             }
           }
         }
-        "/projects/{project_id}/collaborators/{username}": {
+        "/orgs/{org}/codespaces/secrets/{secret_name}": {
           op: {
+            load: {
+              method: "GET"
+            }
             remove: {
               method: "DELETE"
             }
@@ -1731,29 +1768,25 @@
           }
           rename: {
             param: {
-              username: "id"
+              org: "org_id"
+              secret_name: "id"
             }
           }
         }
-        "/projects/{project_id}/collaborators/{username}/permission": {
-          action: {
-            permission: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/collaborators": {
+        "/repos/{owner}/{repo}/codespaces/secrets": {
           op: {
             list: {
               method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
             }
           }
         }
-        "/repos/{owner}/{repo}/collaborators/{username}": {
+        "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}": {
           op: {
             load: {
               method: "GET"
@@ -1761,21 +1794,44 @@
             remove: {
               method: "DELETE"
             }
+            update: {
+              method: "PUT"
+            }
           }
           rename: {
             param: {
-              username: "id"
+              secret_name: "id"
             }
           }
         }
-        "/repos/{owner}/{repo}/collaborators/{username}/permission": {
-          action: {
-            permission: {
+        "/user/codespaces/secrets": {
+          op: {
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
             }
           }
+        }
+        "/user/codespaces/secrets/{secret_name}": {
           op: {
             load: {
               method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              secret_name: "id"
             }
           }
         }
@@ -1805,158 +1861,9 @@
         }
       }
     }
-    comment: {
-      name: "comment"
-      path: {
-        "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              team_slug: "team_id"
-            }
-          }
-        }
-        "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              comment_number: "id"
-              org: "org_id"
-              team_slug: "team_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/comments": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/comments/{comment_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              comment_id: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pulls/comments": {
-          action: {
-            pulls: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pulls/comments/{comment_id}": {
-          action: {
-            pulls: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              comment_id: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pulls/{pull_number}/comments": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/teams/{team_id}/discussions/{discussion_number}/comments": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              comment_number: "id"
-            }
-          }
-        }
-      }
-    }
     commit: {
       name: "commit"
       path: {
-        "/repos/{owner}/{repo}/code-scanning/alerts/{alert_number}/autofix/commits": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              alert_number: "alert_id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/commits": {
           op: {
             list: {
@@ -2070,6 +1977,18 @@
         }
       }
     }
+    commit_pull: {
+      name: "commit_pull"
+      path: {
+        "/repos/{owner}/{repo}/commits/{commit_sha}/pulls": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     config: {
       name: "config"
       path: {
@@ -2083,6 +2002,89 @@
             }
           }
         }
+        "/orgs/{org}/hooks/{hook_id}/config": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/hooks/{hook_id}/config": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+          }
+        }
+      }
+    }
+    configuration_default: {
+      name: "configuration_default"
+      path: {
+        "/enterprises/{enterprise}/code-security/configurations/defaults": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              enterprise: "enterprise_id"
+            }
+          }
+        }
+        "/orgs/{org}/code-security/configurations/defaults": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+      }
+    }
+    configuration_repository: {
+      name: "configuration_repository"
+      path: {
+        "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              enterprise: "enterprise_id"
+            }
+          }
+        }
+        "/orgs/{org}/code-security/configurations/{configuration_id}/repositories": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
       }
     }
     content: {
@@ -2092,6 +2094,12 @@
           op: {
             load: {
               method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
             }
           }
           rename: {
@@ -2121,33 +2129,10 @@
         }
       }
     }
-    content_traffic: {
-      name: "content_traffic"
-      path: {
-        "/repos/{owner}/{repo}/traffic/popular/paths": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
     contributor: {
       name: "contributor"
       path: {
         "/repos/{owner}/{repo}/contributors": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/stats/contributors": {
-          action: {
-            stats: {
-            }
-          }
           op: {
             list: {
               method: "GET"
@@ -2255,44 +2240,6 @@
         }
       }
     }
-    custom_property: {
-      name: "custom_property"
-      path: {
-        "/orgs/{org}/properties/schema": {
-          op: {
-            list: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/properties/schema/{custom_property_name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-      }
-    }
     database: {
       name: "database"
       path: {
@@ -2323,18 +2270,6 @@
     default: {
       name: "default"
       path: {
-        "/enterprises/{enterprise}/code-security/configurations/defaults": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              enterprise: "enterprise_id"
-            }
-          }
-        }
         "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/defaults": {
           op: {
             update: {
@@ -2344,18 +2279,6 @@
           rename: {
             param: {
               enterprise: "enterprise_id"
-            }
-          }
-        }
-        "/orgs/{org}/code-security/configurations/defaults": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
             }
           }
         }
@@ -2376,6 +2299,30 @@
     dependabot_alert: {
       name: "dependabot_alert"
       path: {
+        "/enterprises/{enterprise}/dependabot/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              enterprise: "enterprise_id"
+            }
+          }
+        }
+        "/orgs/{org}/dependabot/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/dependabot/alerts": {
           op: {
             list: {
@@ -2427,6 +2374,56 @@
     dependabot_secret: {
       name: "dependabot_secret"
       path: {
+        "/orgs/{org}/dependabot/secrets": {
+          op: {
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/dependabot/secrets/{secret_name}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              secret_name: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/dependabot/secrets": {
+          op: {
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.secrets`"
+              }
+            }
+          }
+        }
         "/repos/{owner}/{repo}/dependabot/secrets/{secret_name}": {
           op: {
             load: {
@@ -2478,13 +2475,6 @@
     deployment: {
       name: "deployment"
       path: {
-        "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/deployments": {
           op: {
             create: {
@@ -2507,49 +2497,6 @@
           rename: {
             param: {
               deployment_id: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pages/deployments": {
-          action: {
-            pages: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}": {
-          action: {
-            pages: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              pages_deployment_id: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel": {
-          action: {
-            cancel: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              pages_deployment_id: "id"
             }
           }
         }
@@ -2731,6 +2678,75 @@
           rename: {
             param: {
               discussion_number: "id"
+            }
+          }
+        }
+      }
+    }
+    discussion_comment: {
+      name: "discussion_comment"
+      path: {
+        "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              team_slug: "team_id"
+            }
+          }
+        }
+        "/orgs/{org}/teams/{team_slug}/discussions/{discussion_number}/comments/{comment_number}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              comment_number: "id"
+              org: "org_id"
+              team_slug: "team_id"
+            }
+          }
+        }
+        "/teams/{team_id}/discussions/{discussion_number}/comments": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/teams/{team_id}/discussions/{discussion_number}/comments/{comment_number}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              comment_number: "id"
             }
           }
         }
@@ -2996,23 +3012,8 @@
       path: {
         "/feeds": {
           op: {
-            list: {
+            load: {
               method: "GET"
-            }
-          }
-        }
-      }
-    }
-    file_commit: {
-      name: "file_commit"
-      path: {
-        "/repos/{owner}/{repo}/contents/{path}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
             }
           }
         }
@@ -3043,6 +3044,13 @@
         "/users/{username}/following": {
           op: {
             list: {
+              method: "GET"
+            }
+          }
+        }
+        "/users/{username}/following/{target_user}": {
+          op: {
+            load: {
               method: "GET"
             }
           }
@@ -3082,18 +3090,6 @@
     full_repository: {
       name: "full_repository"
       path: {
-        "/orgs/{org}/repos": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}": {
           op: {
             load: {
@@ -3277,13 +3273,6 @@
             }
           }
         }
-        "/user/repos": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
       }
     }
     gist: {
@@ -3294,6 +3283,28 @@
             create: {
               method: "POST"
             }
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/gists/public": {
+          action: {
+            public: {
+            }
+          }
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/gists/starred": {
+          action: {
+            starred: {
+            }
+          }
+          op: {
             list: {
               method: "GET"
             }
@@ -3342,13 +3353,6 @@
         "/gists/{gist_id}/{sha}": {
           op: {
             load: {
-              method: "GET"
-            }
-          }
-        }
-        "/users/{username}/gists": {
-          op: {
-            list: {
               method: "GET"
             }
           }
@@ -3405,10 +3409,16 @@
       path: {
         "/gists/{gist_id}/forks": {
           action: {
+            fork: {
+              active: false
+            }
             forks: {
             }
           }
           op: {
+            create: {
+              method: "POST"
+            }
             list: {
               method: "GET"
             }
@@ -3726,6 +3736,17 @@
             }
           }
         }
+        "/app/hook/deliveries/{delivery_id}/attempts": {
+          action: {
+            attempts: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
         "/orgs/{org}/hooks/{hook_id}/deliveries": {
           action: {
             delivery: {
@@ -3759,6 +3780,22 @@
             }
           }
         }
+        "/orgs/{org}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {
+          action: {
+            attempts: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries": {
           action: {
             delivery: {
@@ -3783,6 +3820,17 @@
           rename: {
             param: {
               delivery_id: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/hooks/{hook_id}/deliveries/{delivery_id}/attempts": {
+          action: {
+            attempts: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
         }
@@ -4069,61 +4117,6 @@
         }
       }
     }
-    invitation: {
-      name: "invitation"
-      path: {
-        "/orgs/{org}/invitations": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/invitations/{invitation_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              invitation_id: "id"
-              org: "org_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/invitations": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/invitations/{invitation_id}": {
-          op: {
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              invitation_id: "id"
-            }
-          }
-        }
-      }
-    }
     issue: {
       name: "issue"
       path: {
@@ -4163,25 +4156,6 @@
             }
             patch: {
               method: "PATCH"
-            }
-          }
-          rename: {
-            param: {
-              issue_number: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/issues/{issue_number}/assignees": {
-          action: {
-            assignee: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-            remove: {
-              method: "DELETE"
             }
           }
           rename: {
@@ -4603,145 +4577,9 @@
         }
       }
     }
-    key: {
-      name: "key"
-      path: {
-        "/repos/{owner}/{repo}/keys": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/keys/{key_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              key_id: "id"
-            }
-          }
-        }
-        "/user/keys": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/user/keys/{key_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              key_id: "id"
-            }
-          }
-        }
-        "/users/{username}/keys": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
     label: {
       name: "label"
       path: {
-        "/orgs/{org}/actions/runners/{runner_id}/labels": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.labels`"
-              }
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/actions/runners/{runner_id}/labels/{name}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              name: "id"
-              org: "org_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.labels`"
-              }
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              name: "id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/issues/{issue_number}/labels": {
           op: {
             create: {
@@ -5124,6 +4962,33 @@
         }
       }
     }
+    membership_org: {
+      name: "membership_org"
+      path: {
+        "/user/memberships/orgs": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/user/memberships/orgs/{org}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+          }
+          rename: {
+            param: {
+              org: "id"
+            }
+          }
+        }
+      }
+    }
     metric: {
       name: "metric"
       path: {
@@ -5319,6 +5184,9 @@
       path: {
         "/orgs/{org}/repos": {
           op: {
+            create: {
+              method: "POST"
+            }
             list: {
               method: "GET"
             }
@@ -5441,8 +5309,8 @@
         }
       }
     }
-    oidc_custom_sub: {
-      name: "oidc_custom_sub"
+    oidc_sub: {
+      name: "oidc_sub"
       path: {
         "/orgs/{org}/actions/oidc/customization/sub": {
           op: {
@@ -5533,32 +5401,6 @@
             }
           }
         }
-        "/user/memberships/orgs": {
-          action: {
-            memberships: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
-        "/user/memberships/orgs/{org}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-          }
-          rename: {
-            param: {
-              org: "id"
-            }
-          }
-        }
         "/user/orgs": {
           op: {
             list: {
@@ -5608,6 +5450,39 @@
           rename: {
             param: {
               hook_id: "id"
+              org: "org_id"
+            }
+          }
+        }
+      }
+    }
+    org_invitation: {
+      name: "org_invitation"
+      path: {
+        "/orgs/{org}/invitations": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/invitations/{invitation_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              invitation_id: "id"
               org: "org_id"
             }
           }
@@ -5729,6 +5604,23 @@
             }
           }
         }
+        "/orgs/{org}/personal-access-token-requests/{pat_request_id}": {
+          action: {
+            personal_access_token_requests: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              pat_request_id: "id"
+            }
+          }
+        }
         "/orgs/{org}/personal-access-tokens": {
           op: {
             create: {
@@ -5741,6 +5633,19 @@
           rename: {
             param: {
               org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/personal-access-tokens/{pat_id}": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              pat_id: "id"
             }
           }
         }
@@ -5777,6 +5682,84 @@
             param: {
               org: "org_id"
               role_id: "id"
+            }
+          }
+        }
+      }
+    }
+    organization_role_team: {
+      name: "organization_role_team"
+      path: {
+        "/orgs/{org}/organization-roles/teams/{team_slug}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              team_slug: "id"
+            }
+          }
+        }
+        "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+        }
+        "/orgs/{org}/organization-roles/{role_id}/teams": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              role_id: "organization_role_id"
+            }
+          }
+        }
+      }
+    }
+    organization_role_user: {
+      name: "organization_role_user"
+      path: {
+        "/orgs/{org}/organization-roles/users/{username}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              username: "id"
+            }
+          }
+        }
+        "/orgs/{org}/organization-roles/users/{username}/{role_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+        }
+        "/orgs/{org}/organization-roles/{role_id}/users": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              role_id: "organization_role_id"
             }
           }
         }
@@ -5853,13 +5836,6 @@
             }
           }
         }
-        "/orgs/{org}/settings/billing/packages": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
         "/user/docker/conflicts": {
           op: {
             list: {
@@ -5927,13 +5903,6 @@
           op: {
             create: {
               method: "POST"
-            }
-          }
-        }
-        "/users/{username}/settings/billing/packages": {
-          op: {
-            load: {
-              method: "GET"
             }
           }
         }
@@ -6132,6 +6101,9 @@
       path: {
         "/repos/{owner}/{repo}/pages/builds": {
           op: {
+            create: {
+              method: "POST"
+            }
             list: {
               method: "GET"
             }
@@ -6158,12 +6130,52 @@
         }
       }
     }
+    page_deployment: {
+      name: "page_deployment"
+      path: {
+        "/repos/{owner}/{repo}/pages/deployments": {
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              pages_deployment_id: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel": {
+          action: {
+            cancel: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              pages_deployment_id: "id"
+            }
+          }
+        }
+      }
+    }
     participation: {
       name: "participation"
       path: {
         "/repos/{owner}/{repo}/stats/participation": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
           }
@@ -6198,6 +6210,9 @@
       path: {
         "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments": {
           op: {
+            create: {
+              method: "POST"
+            }
             list: {
               method: "GET"
             }
@@ -6230,42 +6245,6 @@
             }
             update: {
               method: "PUT"
-            }
-          }
-        }
-      }
-    }
-    personal_access_token: {
-      name: "personal_access_token"
-      path: {
-        "/orgs/{org}/personal-access-tokens/{pat_id}": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              pat_id: "id"
-            }
-          }
-        }
-      }
-    }
-    personal_access_token_request: {
-      name: "personal_access_token_request"
-      path: {
-        "/orgs/{org}/personal-access-token-requests/{pat_request_id}": {
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              pat_request_id: "id"
             }
           }
         }
@@ -6412,6 +6391,44 @@
         "/users/{username}/projects": {
           op: {
             list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    project_collaborator: {
+      name: "project_collaborator"
+      path: {
+        "/projects/{project_id}/collaborators": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/projects/{project_id}/collaborators/{username}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              username: "id"
+            }
+          }
+        }
+        "/projects/{project_id}/collaborators/{username}/permission": {
+          action: {
+            permission: {
+            }
+          }
+          op: {
+            load: {
               method: "GET"
             }
           }
@@ -6591,18 +6608,43 @@
         }
       }
     }
-    protected_branch: {
-      name: "protected_branch"
+    property: {
+      name: "property"
       path: {
-        "/repos/{owner}/{repo}/branches/{branch}/protection": {
+        "/orgs/{org}/properties/schema": {
+          action: {
+            schema: {
+            }
+          }
           op: {
+            list: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/properties/schema/{custom_property_name}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
             update: {
               method: "PUT"
             }
           }
           rename: {
             param: {
-              branch: "branch_id"
+              org: "org_id"
             }
           }
         }
@@ -6773,13 +6815,6 @@
     pull: {
       name: "pull"
       path: {
-        "/repos/{owner}/{repo}/commits/{commit_sha}/pulls": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/pulls": {
           op: {
             create: {
@@ -6842,59 +6877,66 @@
         }
       }
     }
-    pull_request_review: {
-      name: "pull_request_review"
+    pull_comment: {
+      name: "pull_comment"
       path: {
-        "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": {
+        "/repos/{owner}/{repo}/pulls/comments": {
           op: {
             list: {
               method: "GET"
-              transform: {
-                res: "`body.teams`"
-              }
             }
           }
         }
-        "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals": {
+        "/repos/{owner}/{repo}/pulls/comments/{comment_id}": {
           op: {
-            update: {
-              method: "PUT"
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              comment_id: "id"
             }
           }
         }
-        "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events": {
+        "/repos/{owner}/{repo}/pulls/{pull_number}/comments": {
           op: {
             create: {
               method: "POST"
             }
+            list: {
+              method: "GET"
+            }
           }
         }
-      }
-    }
-    pull_request_review_comment: {
-      name: "pull_request_review_comment"
-      path: {
         "/repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies": {
           op: {
             create: {
               method: "POST"
             }
           }
-          rename: {
-            param: {
-              pull_number: "pull_id"
-            }
-          }
         }
       }
     }
-    pull_request_simple: {
-      name: "pull_request_simple"
+    pull_request_review: {
+      name: "pull_request_review"
       path: {
         "/repos/{owner}/{repo}/pulls/{pull_number}/requested_reviewers": {
           op: {
             create: {
               method: "POST"
+            }
+            list: {
+              method: "GET"
+              transform: {
+                res: "`body.teams`"
+              }
             }
             remove: {
               method: "DELETE"
@@ -7293,13 +7335,6 @@
             }
           }
         }
-        "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/tarball/{ref}": {
           op: {
             load: {
@@ -7364,10 +7399,131 @@
             }
           }
         }
-        "/user/repos": {
+      }
+    }
+    repo_collaborator: {
+      name: "repo_collaborator"
+      path: {
+        "/repos/{owner}/{repo}/collaborators": {
           op: {
             list: {
               method: "GET"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/collaborators/{username}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              username: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/collaborators/{username}/permission": {
+          action: {
+            permission: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    repo_comment: {
+      name: "repo_comment"
+      path: {
+        "/repos/{owner}/{repo}/comments": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/comments/{comment_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              comment_id: "id"
+            }
+          }
+        }
+      }
+    }
+    repo_invitation: {
+      name: "repo_invitation"
+      path: {
+        "/repos/{owner}/{repo}/invitations": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/invitations/{invitation_id}": {
+          op: {
+            patch: {
+              method: "PATCH"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              invitation_id: "id"
+            }
+          }
+        }
+      }
+    }
+    repo_key: {
+      name: "repo_key"
+      path: {
+        "/repos/{owner}/{repo}/keys": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/keys/{key_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              key_id: "id"
             }
           }
         }
@@ -7376,18 +7532,6 @@
     repository: {
       name: "repository"
       path: {
-        "/enterprises/{enterprise}/code-security/configurations/{configuration_id}/repositories": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              enterprise: "enterprise_id"
-            }
-          }
-        }
         "/installation/repositories": {
           action: {
             installation: {
@@ -7595,18 +7739,6 @@
             param: {
               org: "org_id"
               repository_id: "id"
-            }
-          }
-        }
-        "/orgs/{org}/code-security/configurations/{configuration_id}/repositories": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
             }
           }
         }
@@ -7880,29 +8012,11 @@
             }
           }
         }
-        "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks": {
-          action: {
-            fork: {
-            }
-          }
-          op: {
-            create: {
-              method: "POST"
-            }
-          }
-        }
       }
     }
     repository_invitation: {
       name: "repository_invitation"
       path: {
-        "/repos/{owner}/{repo}/collaborators/{username}": {
-          op: {
-            update: {
-              method: "PUT"
-            }
-          }
-        }
         "/user/repository_invitations": {
           op: {
             list: {
@@ -7939,30 +8053,12 @@
         }
       }
     }
-    repository_subscription: {
-      name: "repository_subscription"
-      path: {
-        "/repos/{owner}/{repo}/subscription": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-        }
-      }
-    }
     restriction: {
       name: "restriction"
       path: {
         "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
             remove: {
@@ -8000,6 +8096,38 @@
             }
             update: {
               method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              review_id: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/dismissals": {
+          action: {
+            dismissals: {
+            }
+          }
+          op: {
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              review_id: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/pulls/{pull_number}/reviews/{review_id}/events": {
+          action: {
+            events: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
             }
           }
           rename: {
@@ -8187,6 +8315,18 @@
             }
           }
         }
+        "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/rulesets/{ruleset_id}/history": {
           action: {
             history: {
@@ -8200,23 +8340,6 @@
           rename: {
             param: {
               ruleset_id: "id"
-            }
-          }
-        }
-      }
-    }
-    ruleset_version_with_state: {
-      name: "ruleset_version_with_state"
-      path: {
-        "/orgs/{org}/rulesets/{ruleset_id}/history/{version_id}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
             }
           }
         }
@@ -8268,6 +8391,22 @@
           op: {
             create: {
               method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              run_id: "id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}": {
+          action: {
+            attempt: {
+            }
+          }
+          op: {
+            load: {
+              method: "GET"
             }
           }
           rename: {
@@ -8620,6 +8759,85 @@
         }
       }
     }
+    runner_label: {
+      name: "runner_label"
+      path: {
+        "/orgs/{org}/actions/runners/{runner_id}/labels": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.labels`"
+              }
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
+        "/orgs/{org}/actions/runners/{runner_id}/labels/{name}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              name: "id"
+              org: "org_id"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.labels`"
+              }
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+        }
+        "/repos/{owner}/{repo}/actions/runners/{runner_id}/labels/{name}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              name: "id"
+            }
+          }
+        }
+      }
+    }
     sarif: {
       name: "sarif"
       path: {
@@ -8771,133 +8989,6 @@
     secret: {
       name: "secret"
       path: {
-        "/orgs/{org}/actions/secrets": {
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/actions/secrets/{secret_name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              secret_name: "id"
-            }
-          }
-        }
-        "/orgs/{org}/codespaces/secrets": {
-          action: {
-            codespaces: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/codespaces/secrets/{secret_name}": {
-          action: {
-            codespaces: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              secret_name: "id"
-            }
-          }
-        }
-        "/orgs/{org}/dependabot/secrets": {
-          action: {
-            dependabot: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/dependabot/secrets/{secret_name}": {
-          action: {
-            dependabot: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-              secret_name: "id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/actions/secrets": {
           op: {
             list: {
@@ -8926,62 +9017,6 @@
           rename: {
             param: {
               secret_name: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/codespaces/secrets": {
-          action: {
-            codespaces: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/codespaces/secrets/{secret_name}": {
-          action: {
-            codespaces: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              secret_name: "id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/dependabot/secrets": {
-          action: {
-            dependabot: {
-            }
-          }
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
             }
           }
         }
@@ -9016,42 +9051,35 @@
             }
           }
         }
-        "/user/codespaces/secrets": {
-          op: {
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.secrets`"
-              }
-            }
-          }
-        }
-        "/user/codespaces/secrets/{secret_name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              secret_name: "id"
-            }
-          }
-        }
       }
     }
     secret_scanning_alert: {
       name: "secret_scanning_alert"
       path: {
+        "/enterprises/{enterprise}/secret-scanning/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              enterprise: "enterprise_id"
+            }
+          }
+        }
+        "/orgs/{org}/secret-scanning/alerts": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
+        }
         "/repos/{owner}/{repo}/secret-scanning/alerts": {
           op: {
             list: {
@@ -9093,7 +9121,7 @@
       path: {
         "/orgs/{org}/secret-scanning/pattern-configurations": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
             patch: {
@@ -9115,6 +9143,48 @@
           op: {
             create: {
               method: "POST"
+            }
+          }
+        }
+      }
+    }
+    security_advisory: {
+      name: "security_advisory"
+      path: {
+        "/repos/{owner}/{repo}/security-advisories/{ghsa_id}/forks": {
+          action: {
+            fork: {
+            }
+          }
+          op: {
+            create: {
+              method: "POST"
+            }
+          }
+          rename: {
+            param: {
+              ghsa_id: "id"
+            }
+          }
+        }
+      }
+    }
+    security_manager_team: {
+      name: "security_manager_team"
+      path: {
+        "/orgs/{org}/security-managers/teams/{team_slug}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
+              team_slug: "id"
             }
           }
         }
@@ -9340,6 +9410,18 @@
         }
       }
     }
+    stat_contributor: {
+      name: "stat_contributor"
+      path: {
+        "/repos/{owner}/{repo}/stats/contributors": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     status: {
       name: "status"
       path: {
@@ -9347,6 +9429,12 @@
           op: {
             list: {
               method: "GET"
+              transform: {
+                page: {
+                  total: "`body.total_count`"
+                }
+                res: "`body.statuses`"
+              }
             }
           }
         }
@@ -9380,7 +9468,7 @@
       path: {
         "/repos/{owner}/{repo}/branches/{branch}/protection/required_status_checks": {
           op: {
-            list: {
+            load: {
               method: "GET"
             }
             patch: {
@@ -9469,6 +9557,24 @@
         }
       }
     }
+    subscription: {
+      name: "subscription"
+      path: {
+        "/repos/{owner}/{repo}/subscription": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+            update: {
+              method: "PUT"
+            }
+          }
+        }
+      }
+    }
     summary_stat: {
       name: "summary_stat"
       path: {
@@ -9513,6 +9619,13 @@
             }
           }
         }
+        "/repos/{owner}/{repo}/tags/protection/{tag_protection_id}": {
+          op: {
+            remove: {
+              method: "DELETE"
+            }
+          }
+        }
       }
     }
     team: {
@@ -9524,61 +9637,9 @@
               method: "GET"
             }
           }
-        }
-        "/orgs/{org}/organization-roles/teams/{team_slug}": {
-          action: {
-            organization_roles: {
-            }
-          }
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
           rename: {
             param: {
-              team_slug: "id"
-            }
-          }
-        }
-        "/orgs/{org}/organization-roles/teams/{team_slug}/{role_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-        }
-        "/orgs/{org}/organization-roles/{role_id}/teams": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              role_id: "organization_role_id"
-            }
-          }
-        }
-        "/orgs/{org}/security-managers/teams/{team_slug}": {
-          action: {
-            security_managers: {
-            }
-          }
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-          rename: {
-            param: {
-              team_slug: "id"
+              org: "org_id"
             }
           }
         }
@@ -9589,6 +9650,11 @@
             }
             list: {
               method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
             }
           }
         }
@@ -9606,6 +9672,7 @@
           }
           rename: {
             param: {
+              org: "org_id"
               team_slug: "id"
             }
           }
@@ -9620,11 +9687,21 @@
               method: "GET"
             }
           }
+          rename: {
+            param: {
+              org: "org_id"
+            }
+          }
         }
         "/orgs/{org}/teams/{team_slug}/teams": {
           op: {
             list: {
               method: "GET"
+            }
+          }
+          rename: {
+            param: {
+              org: "org_id"
             }
           }
         }
@@ -9951,6 +10028,18 @@
         }
       }
     }
+    traffic: {
+      name: "traffic"
+      path: {
+        "/repos/{owner}/{repo}/traffic/popular/paths": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     usage: {
       name: "usage"
       path: {
@@ -9998,40 +10087,6 @@
     user: {
       name: "user"
       path: {
-        "/orgs/{org}/organization-roles/users/{username}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              username: "id"
-            }
-          }
-        }
-        "/orgs/{org}/organization-roles/users/{username}/{role_id}": {
-          op: {
-            remove: {
-              method: "DELETE"
-            }
-            update: {
-              method: "PUT"
-            }
-          }
-        }
-        "/orgs/{org}/organization-roles/{role_id}/users": {
-          op: {
-            list: {
-              method: "GET"
-            }
-          }
-          rename: {
-            param: {
-              role_id: "organization_role_id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/branches/{branch}/protection/restrictions/users": {
           op: {
             create: {
@@ -10151,13 +10206,6 @@
             }
           }
         }
-        "/users/{username}/following/{target_user}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
         "/users/{username}/hovercard": {
           action: {
             hovercard: {
@@ -10182,6 +10230,55 @@
         }
       }
     }
+    user_gist: {
+      name: "user_gist"
+      path: {
+        "/users/{username}/gists": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    user_key: {
+      name: "user_key"
+      path: {
+        "/user/keys": {
+          op: {
+            create: {
+              method: "POST"
+            }
+            list: {
+              method: "GET"
+            }
+          }
+        }
+        "/user/keys/{key_id}": {
+          op: {
+            load: {
+              method: "GET"
+            }
+            remove: {
+              method: "DELETE"
+            }
+          }
+          rename: {
+            param: {
+              key_id: "id"
+            }
+          }
+        }
+        "/users/{username}/keys": {
+          op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
     user_marketplace_purchase: {
       name: "user_marketplace_purchase"
       path: {
@@ -10198,6 +10295,21 @@
             }
           }
           op: {
+            list: {
+              method: "GET"
+            }
+          }
+        }
+      }
+    }
+    user_repo: {
+      name: "user_repo"
+      path: {
+        "/user/repos": {
+          op: {
+            create: {
+              method: "POST"
+            }
             list: {
               method: "GET"
             }
@@ -10255,46 +10367,6 @@
     variable: {
       name: "variable"
       path: {
-        "/orgs/{org}/actions/variables": {
-          op: {
-            create: {
-              method: "POST"
-            }
-            list: {
-              method: "GET"
-              transform: {
-                page: {
-                  total: "`body.total_count`"
-                }
-                res: "`body.variables`"
-              }
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/orgs/{org}/actions/variables/{name}": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-            remove: {
-              method: "DELETE"
-            }
-          }
-          rename: {
-            param: {
-              name: "id"
-              org: "org_id"
-            }
-          }
-        }
         "/repos/{owner}/{repo}/actions/variables": {
           op: {
             create: {
@@ -10387,36 +10459,6 @@
               transform: {
                 res: "`body.views`"
               }
-            }
-          }
-        }
-      }
-    }
-    webhook_config: {
-      name: "webhook_config"
-      path: {
-        "/orgs/{org}/hooks/{hook_id}/config": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
-            }
-          }
-          rename: {
-            param: {
-              org: "org_id"
-            }
-          }
-        }
-        "/repos/{owner}/{repo}/hooks/{hook_id}/config": {
-          op: {
-            load: {
-              method: "GET"
-            }
-            patch: {
-              method: "PATCH"
             }
           }
         }
@@ -10544,22 +10586,6 @@
         }
       }
     }
-    workflow_run: {
-      name: "workflow_run"
-      path: {
-        "/repos/{owner}/{repo}/actions/runs/{run_id}/attempts/{attempt_number}": {
-          action: {
-            attempt: {
-            }
-          }
-          op: {
-            load: {
-              method: "GET"
-            }
-          }
-        }
-      }
-    }
     zen: {
       name: "zen"
       path: {
@@ -10576,7 +10602,7 @@
 
   metrics: {
     count: {
-      entity: 238
+      entity: 249
       method: 1089
       path: 722
     }

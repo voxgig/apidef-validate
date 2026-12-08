@@ -9,8 +9,8 @@ main: kit: entity: user_role: {
       h: "Access Level"
       n: "access_level"
       r: false
-      sh: "Access level of the user role"
-      t: "`$ANY`"
+      sh: "Access level of the role"
+      t: "`$STRING`"
     }
     assigned_courses: {
       h: "Assigned Courses"
@@ -40,6 +40,13 @@ main: kit: entity: user_role: {
       sh: "Unique identifier of the user groups to be assigned to the user group manager; empty if the user is not a group manager or if no groups should be assigned to the user."
       t: "`$ARRAY`"
     }
+    created: {
+      h: "Created"
+      n: "created"
+      r: false
+      sh: "Date the user group was created; displayed in UNIX timestamp format."
+      t: "`$NUMBER`"
+    }
     custom_role: {
       h: "Custom Role"
       n: "custom_role"
@@ -51,49 +58,76 @@ main: kit: entity: user_role: {
       h: "Description"
       n: "description"
       r: false
-      sh: "Description of the user role"
+      sh: "Description of the user group."
       t: "`$STRING`"
     }
-    email: {
-      h: "Email"
-      n: "email"
+    enroll_users_on_courses: {
+      h: "Enroll Users On Courses"
+      n: "enroll_users_on_courses"
       r: false
-      sh: "Email account of the user"
-      t: "`$STRING`"
+      sh: "Enroll users in all selected courses automatically upon joining the user group."
+      t: "`$BOOLEAN`"
+    }
+    group_managers: {
+      h: "Group Managers"
+      n: "group_managers"
+      r: false
+      sh: "Unique identifier of each group manager."
+      t: "`$ARRAY`"
     }
     id: {
       h: "Id"
       n: "id"
       r: false
-      sh: "User Id or email (encoded string)"
+      sh: "Unique identifier of the user role"
       t: "`$STRING`"
+    }
+    modified: {
+      h: "Modified"
+      n: "modified"
+      r: false
+      sh: "Date the user group was modified for the last time; displayed in UNIX timestamp format."
+      t: "`$NUMBER`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      sh: "Name of the role"
+      t: "`$STRING`"
+    }
+    products: {
+      h: "Products"
+      n: "products"
+      r: false
+      sh: "Products in the user group"
+      t: "`$OBJECT`"
     }
     role_id: {
       h: "Role Id"
       n: "role_id"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
-      sh: "User Id or email"
+      sh: "Unique identifier of the new user role"
       t: "`$STRING`"
+    }
+    tags: {
+      h: "Tags"
+      n: "tags"
+      r: false
+      sh: "Tags assigned to the users added to the user group."
+      t: "`$ARRAY`"
     }
     title: {
       h: "Title"
       n: "title"
       r: false
-      sh: "Title of the role"
-      t: "`$STRING`"
-    }
-    user_role: {
-      h: "User Role"
-      n: "user_role"
-      r: false
-      sh: "Values of the role fields for this user"
-      t: "`$OBJECT`"
-    }
-    username: {
-      h: "Username"
-      n: "username"
-      r: false
-      sh: "Username of the user"
+      sh: "Title of the user group."
       t: "`$STRING`"
     }
   }
@@ -242,6 +276,83 @@ main: kit: entity: user_role: {
           t: {
             req: "`reqdata`"
             res: "`body.user_role`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "assigned_courses"
+            "assigned_seat_offering_ids"
+            "assigned_segment_id"
+            "assigned_user_group_ids"
+            "role_id"
+          ]
+          co: {
+            id: "PUT /v2/users/{id}/user-role"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            header: [
+              {
+                explode: false
+                k: "header"
+                n: "lw_client"
+                or: "Lw-Client"
+                r: true
+                style: "simple"
+                t: "`$STRING`"
+              }
+            ]
+            params: [
+              {
+                k: "param"
+                n: "user_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/v2/users/{id}/user-role"
+          q: {
+            exist: [
+              "lw_client"
+              "user_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "user_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "v2"
+            }
+            {
+              lit: "users"
+            }
+            {
+              var: "user_id"
+            }
+            {
+              lit: "user-role"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
           }
         }
       ]

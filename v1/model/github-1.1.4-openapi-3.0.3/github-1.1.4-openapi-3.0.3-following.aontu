@@ -245,10 +245,68 @@ main: kit: entity: following: {
         }
       ]
     }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /users/{username}/following/{target_user}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "target_user"
+                or: "target_user"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "username"
+                or: "username"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/users/{username}/following/{target_user}"
+          q: {
+            exist: [
+              "target_user"
+              "username"
+            ]
+          }
+          s: [
+            {
+              lit: "users"
+            }
+            {
+              var: "username"
+            }
+            {
+              lit: "following"
+            }
+            {
+              var: "target_user"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
   }
 
 
   relations: ancestors: [
+    [path("$.main.kit.entity.user")]
     [path("$.main.kit.entity.user")]
   ]
 

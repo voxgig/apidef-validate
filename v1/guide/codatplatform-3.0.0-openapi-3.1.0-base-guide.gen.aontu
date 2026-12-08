@@ -45,7 +45,7 @@ guide: {
       op: load: method: *GET  # view
     }
     path: "/companies/{companyId}/data/all": {  # ent=company;orig=Companies;tag=refresh_data;cmp/resolve=refresh_data;collection-tag=company
-      action: "data_all": {}  # ent;company;ent-param-3rd-last;data/all;POST
+      action: "data_all": {}  # ent;company;verb-on-parent;all;POST
       rename: param: "companyId": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
@@ -95,7 +95,7 @@ guide: {
   }
 
   entity: custom: {
-    path: "/companies/{companyId}/connections/{connectionId}/data/custom/{customDataIdentifier}": {  # ent=custom;orig=DataType;wrapper=custom_data_type_record>data_type;cmp/resolve=data_type;path=t/p/;path-over-wrapper=CustomDataTypeRecords/definitions/customDataTypeRecord
+    path: "/companies/{companyId}/connections/{connectionId}/data/custom/{customDataIdentifier}": {  # ent=custom;orig=CustomDataTypeRecords;cmp/resolve=custom_data_type_record;path=t/p/;path-primary;resplit-from-cmp=custom
       rename: param: "companyId": *"company_id"  # parent:company
       rename: param: "connectionId": *"connection_id"  # parent:connection
       rename: param: "customDataIdentifier": *"custom_data_identifier"  # snake-case
@@ -103,7 +103,7 @@ guide: {
       op: list: transform: res: *("`body.results`")|top
       op: list: transform: page: total: *("`body.totalResults`")|top
     }
-    path: "/integrations/{platformKey}/dataTypes/custom/{customDataIdentifier}": {  # ent=custom;orig=DataType;wrapper=custom_data_type_configuration>data_type;cmp/resolve=data_type;path=t/p/;path-over-wrapper=CustomDataTypeRecords/definitions/customDataTypeRecord
+    path: "/integrations/{platformKey}/dataTypes/custom/{customDataIdentifier}": {  # ent=custom;orig=CustomDataTypeRecords;cmp/resolve=custom_data_type_configuration;path=t/p/;path-primary;resplit-from-cmp=custom
       rename: param: "customDataIdentifier": *"custom_data_identifier"  # snake-case
       rename: param: "platformKey": *"platform_key"  # snake-case
       op: list: method: *GET  # end-param-page
@@ -146,7 +146,7 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/companies/{companyId}/products/{productIdentifier}/refresh": {  # ent=product;orig=Companies;tag=company;cmp/resolve=company;path=t/p/t/;noun-before-verb=products;verb-on-parent=product
+    path: "/companies/{companyId}/products/{productIdentifier}/refresh": {  # ent=product;orig=Companies;tag=company;cmp/resolve=company;path=t/p/t/;noun-before-verb=products;verb-noun=product
       action: "refresh": {}  # ent;product;verb-on-parent;refresh;POST
       rename: param: "companyId": *"company_id"  # parent:company
       rename: param: "productIdentifier": *"product_identifier"  # snake-case
@@ -211,7 +211,7 @@ guide: {
   }
 
   entity: sync: {
-    path: "/companies/{companyId}/sync/{datasetId}/validation": {  # ent=sync;orig=ValidationResult;cmp/resolve=validation_result;view-of-item=sync
+    path: "/companies/{companyId}/sync/{datasetId}/validation": {  # ent=sync;orig=validation;wrapper=validation_result>validation;cmp/resolve=validation;view-of-item=sync
       action: "validation": {}  # ent;sync;verb-on-parent;validation;GET
       rename: param: "companyId": *"company_id"  # parent:company
       rename: param: "datasetId": *"id"  # id-parent-ent

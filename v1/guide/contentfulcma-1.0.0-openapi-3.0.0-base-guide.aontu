@@ -4,24 +4,20 @@
 #   contentfulcma-1.0.0-openapi-3.0.0-guide.aontu
 
 guide: {
-  metrics: count: entity: 37
+  metrics: count: entity: 40
   metrics: count: path: 85
   metrics: count: method: 155
 
   entity: access_token: {
-    path: "/spaces/{space_id}/environments/{environment_id}/app_installations/{app_definition_id}/access_tokens": {  # ent=access_token;orig=App access token;tag=app_access_token;cmp/resolve=app_access_token;path=t/p/t/;path-over-tag;has-cmp=App access token
-      rename: param: "app_definition_id": *"app_installation_id"  # parent:app_installation
-      op: create: method: *POST  # not-load
-    }
-    path: "/users/me/access_tokens": {  # ent=access_token;orig=App access token;tag=personal_access_token;cmp/resolve=personal_access_token;path=t/;path-over-tag
+    path: "/users/me/access_tokens": {  # ent=access_token;orig=Personal Access token;tag=personal_access_token;cmp/resolve=personal_access_token;path=t/;path-over-tag
       op: create: method: *POST  # not-load
       op: load: method: *GET  # no-schema
     }
-    path: "/users/me/access_tokens/{token_id}": {  # ent=access_token;orig=App access token;tag=personal_access_token;cmp/resolve=personal_access_token;path=t/p/;path-over-tag
+    path: "/users/me/access_tokens/{token_id}": {  # ent=access_token;orig=Personal Access token;tag=personal_access_token;cmp/resolve=personal_access_token;path=t/p/;path-over-tag
       rename: param: "token_id": *"id"  # end-id;GET;parent=true/access_token
       op: load: method: *GET  # end-param
     }
-    path: "/users/me/access_tokens/{token_id}/revoked": {  # ent=access_token;orig=App access token;tag=personal_access_token;cmp/resolve=personal_access_token;collection-tag=access_token
+    path: "/users/me/access_tokens/{token_id}/revoked": {  # ent=access_token;orig=Personal Access token;tag=personal_access_token;cmp/resolve=personal_access_token;collection-tag=access_token
       action: "revoked": {}  # ent;access_token;verb-on-parent;revoked;PUT
       rename: param: "token_id": *"id"  # id-parent-ent
       op: update: method: *PUT  # not-load
@@ -29,10 +25,6 @@ guide: {
   }
 
   entity: action: {
-    path: "/spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}": {  # ent=action;orig=Bulk Actions;tag=bulk_action;cmp/resolve=bulk_action;path=t/p/;path-over-tag
-      rename: param: "bulk_action_id": *"id"  # end-id;GET;parent=true/action
-      op: load: method: *GET  # end-param
-    }
     path: "/spaces/{space_id}/environment/{environment_id}/releases/{releases_id}/actions": {  # ent=action;orig=Bulk Actions;tag=release;cmp/resolve=release;path=t/p/t/;path-over-tag;has-cmp=Releases
       rename: param: "releases_id": *"release_id"  # parent:release
       op: load: method: *GET  # no-schema
@@ -96,6 +88,14 @@ guide: {
     }
   }
 
+  entity: app_instalation: {
+    path: "/organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request": {  # ent=app_instalation;orig=App signed request;tag=app_signed_request;cmp/resolve=app_signed_request;command-of-item=app_instalation
+      action: "signed_request": {}  # ent;app_instalation;verb-on-parent;signed_request;POST
+      rename: param: "app_definition_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
+    }
+  }
+
   entity: app_installation: {
     path: "/spaces/{space_id}/environments/{environment_id}/app_installations": {  # ent=app_installation;orig=App Installations;tag=app_installation;cmp/resolve=app_installation;path=t/p/t/;path-primary;has-cmp=App Installations
       op: load: method: *GET  # no-schema
@@ -105,6 +105,11 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
+    }
+    path: "/spaces/{space_id}/environments/{environment_id}/app_installations/{app_definition_id}/access_tokens": {  # ent=app_installation;orig=App Installations;tag=app_access_token;cmp/resolve=app_access_token;command-of-item=app_installation
+      action: "access_tokens": {}  # ent;app_installation;verb-on-parent;access_tokens;POST
+      rename: param: "app_definition_id": *"id"  # id-parent-ent
+      op: create: method: *POST  # not-load
     }
   }
 
@@ -139,9 +144,12 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/spaces/{space_id}/environments/{environment_id}/public/assets": {  # ent=asset;orig=Assets;tag=asset;cmp/resolve=asset;path=t/;path-primary
-      action: "public": {}  # ent;asset;shared-selector;/spaces/{space_id}/environments/{environment_id}/assets
-      op: load: method: *GET  # no-schema
+  }
+
+  entity: bulk_action_action: {
+    path: "/spaces/{space_id}/environment/{environment_id}/bulk_actions/actions/{bulk_action_id}": {  # ent=bulk_action_action;orig=Bulk Actions;tag=bulk_action;cmp/resolve=bulk_action;path=t/p/;path-over-tag;namespace-collection=bulk_action_action
+      rename: param: "bulk_action_id": *"id"  # end-id;GET;parent=true/action
+      op: load: method: *GET  # end-param
     }
   }
 
@@ -171,10 +179,6 @@ guide: {
       rename: param: "content_type_id": *"id"  # id-parent-ent
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
-    }
-    path: "/spaces/{space_id}/environments/{environment_id}/public/content_types": {  # ent=content_type;orig=Content Types;tag=content_type;cmp/resolve=content_type;path=t/;path-primary
-      action: "public": {}  # ent;content_type;shared-selector;/spaces/{space_id}/environments/{environment_id}/content_types
-      op: load: method: *GET  # no-schema
     }
   }
 
@@ -240,9 +244,9 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/spaces/{space_id}/environments/{environment_id}/asset_keys": {  # ent=environment;orig=Bulk Actions;tag=assets_key;cmp/resolve=assets_key;path=t/p/t/;path-over-tag;has-cmp=Assets keys
-      action: "asset_keys": {}  # ent;environment;command;asset_key
-      rename: param: "environment_id": *"id"  # end-id;GET;parent=true/environment
+    path: "/spaces/{space_id}/environments/{environment_id}/asset_keys": {  # ent=environment;orig=Bulk Actions;tag=assets_key;cmp/resolve=assets_key;command-of-item=environment
+      action: "asset_keys": {}  # ent;environment;verb-on-parent;asset_keys;POST
+      rename: param: "environment_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
     }
   }
@@ -273,8 +277,8 @@ guide: {
   }
 
   entity: file: {
-    path: "/spaces/{space_id}/environments/{environment_id}/assets/{asset_id}/files/{locale_code}/process": {  # ent=file;orig=Assets;tag=asset;cmp/resolve=asset;path=t/p/t/;noun-before-verb=files;path-over-tag;has-cmp=Assets
-      action: "process": {}  # ent;file;ent-param-2nd-last;process;PUT
+    path: "/spaces/{space_id}/environments/{environment_id}/assets/{asset_id}/files/{locale_code}/process": {  # ent=file;orig=Assets;tag=asset;cmp/resolve=asset;path=t/p/t/;noun-before-verb=files;verb-noun=file
+      action: "process": {}  # ent;file;verb-on-parent;process;PUT
       op: update: method: *PUT  # not-load
     }
   }
@@ -326,6 +330,18 @@ guide: {
     }
   }
 
+  entity: public_asset: {
+    path: "/spaces/{space_id}/environments/{environment_id}/public/assets": {  # ent=public_asset;orig=Assets;tag=asset;cmp/resolve=asset;path=t/;path-primary;namespace-collection=public_asset
+      op: load: method: *GET  # no-schema
+    }
+  }
+
+  entity: public_content_type: {
+    path: "/spaces/{space_id}/environments/{environment_id}/public/content_types": {  # ent=public_content_type;orig=Content Types;tag=content_type;cmp/resolve=content_type;path=t/;path-primary;namespace-collection=public_content_type
+      op: load: method: *GET  # no-schema
+    }
+  }
+
   entity: reference: {
     path: "/spaces/{space_id}/environments/{environment_id}/entries/{entry_id}/references": {  # ent=reference;orig=Entry references;tag=entry_reference;cmp/resolve=entry_reference;path=t/p/t/;path-over-tag;has-cmp=Entry references
       op: load: method: *GET  # no-schema
@@ -349,7 +365,7 @@ guide: {
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
     }
-    path: "/spaces/{space_id}/environment/{environment_id}/releases/{releases_id}/validate": {  # ent=release;orig=Releases;tag=release;cmp/resolve=release;path=t/p/t/;noun-before-verb=releases;verb-on-parent=release
+    path: "/spaces/{space_id}/environment/{environment_id}/releases/{releases_id}/validate": {  # ent=release;orig=Releases;tag=release;cmp/resolve=release;path=t/p/t/;noun-before-verb=releases;verb-noun=release
       action: "validate": {}  # ent;release;verb-on-parent;validate;POST
       rename: param: "releases_id": *"id"  # id-parent-ent
       op: create: method: *POST  # not-load
@@ -378,13 +394,6 @@ guide: {
       rename: param: "scheduled_action_id": *"id"  # end-id;PUT;parent=true/scheduled_action
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
-    }
-  }
-
-  entity: signed_request: {
-    path: "/organizations/{organization_id}/app_instalations/{app_definition_id}/signed_request": {  # ent=signed_request;orig=App signed request;tag=app_signed_request;cmp/resolve=app_signed_request;path=t/p/t/;path-over-tag;has-cmp=App signed request
-      rename: param: "app_definition_id": *"app_instalation_id"  # parent:app_instalation
-      op: create: method: *POST  # not-load
     }
   }
 

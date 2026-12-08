@@ -1,0 +1,652 @@
+# Entity: page_access_user_metric
+
+main: kit: entity: page_access_user_metric: {
+
+  alias: field: {}
+
+  fields: {
+    backfill_percentage: {
+      fo: "int32"
+      h: "Backfill Percentage"
+      n: "backfill_percentage"
+      r: false
+      t: "`$INTEGER`"
+    }
+    backfilled: {
+      h: "Backfilled"
+      n: "backfilled"
+      r: false
+      t: "`$BOOLEAN`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      r: false
+      t: "`$STRING`"
+    }
+    decimal_places: {
+      fo: "int32"
+      h: "Decimal Places"
+      n: "decimal_places"
+      r: false
+      t: "`$INTEGER`"
+    }
+    display: {
+      h: "Display"
+      n: "display"
+      r: false
+      sh: "Should the metric be displayed"
+      t: "`$BOOLEAN`"
+    }
+    email: {
+      h: "Email"
+      n: "email"
+      r: false
+      t: "`$STRING`"
+    }
+    external_login: {
+      h: "External Login"
+      n: "external_login"
+      r: false
+      sh: "IDP login user id."
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      sh: "Page Access User Identifier"
+      t: "`$STRING`"
+    }
+    last_fetched_at: {
+      fo: "date-time"
+      h: "Last Fetched At"
+      n: "last_fetched_at"
+      r: false
+      t: "`$STRING`"
+    }
+    metric_identifier: {
+      h: "Metric Identifier"
+      n: "metric_identifier"
+      r: false
+      sh: "Metric Display identifier used to look up the metric data from the provider"
+      t: "`$STRING`"
+    }
+    metric_ids: {
+      h: "Metric Ids"
+      n: "metric_ids"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+        patch: {
+          req: true
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "List of metrics to add"
+      t: "`$ARRAY`"
+    }
+    metrics_provider_id: {
+      h: "Metrics Provider Id"
+      n: "metrics_provider_id"
+      r: false
+      sh: "Metric Provider identifier"
+      t: "`$STRING`"
+    }
+    most_recent_data_at: {
+      fo: "date-time"
+      h: "Most Recent Data At"
+      n: "most_recent_data_at"
+      r: false
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      sh: "Name of metric"
+      t: "`$STRING`"
+    }
+    page_access_group_id: {
+      h: "Page Access Group Id"
+      n: "page_access_group_id"
+      r: false
+      t: "`$STRING`"
+    }
+    page_access_group_ids: {
+      h: "Page Access Group Ids"
+      n: "page_access_group_ids"
+      r: false
+      t: "`$STRING`"
+    }
+    page_id: {
+      h: "Page Id"
+      n: "page_id"
+      r: false
+      t: "`$STRING`"
+    }
+    reference_name: {
+      h: "Reference Name"
+      n: "reference_name"
+      r: false
+      t: "`$STRING`"
+    }
+    suffix: {
+      h: "Suffix"
+      n: "suffix"
+      r: false
+      sh: "Suffix to describe the units on the graph"
+      t: "`$STRING`"
+    }
+    tooltip_description: {
+      h: "Tooltip Description"
+      n: "tooltip_description"
+      r: false
+      t: "`$STRING`"
+    }
+    updated_at: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updated_at"
+      r: false
+      t: "`$STRING`"
+    }
+    y_axis_hidden: {
+      h: "Y Axis Hidden"
+      n: "y_axis_hidden"
+      r: false
+      sh: "Should the values on the y axis be hidden on render"
+      t: "`$BOOLEAN`"
+    }
+    y_axis_max: {
+      fo: "float"
+      h: "Y Axis Max"
+      n: "y_axis_max"
+      r: false
+      t: "`$NUMBER`"
+    }
+    y_axis_min: {
+      fo: "float"
+      h: "Y Axis Min"
+      n: "y_axis_min"
+      r: false
+      t: "`$NUMBER`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "page_access_user_metric"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "metric_ids"
+          ]
+          co: {
+            id: "POST /pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "page"
+                or: "page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "per_page"
+                or: "per_page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    patch: {
+      name: "patch"
+      points: [
+        {
+          bf: [
+            "metric_ids"
+          ]
+          co: {
+            id: "PATCH /pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /pages/{page_id}/page_access_users/{page_access_user_id}/metrics/{metric_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "metric_id"
+                or: "metric_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics/{metric_id}"
+          q: {
+            exist: [
+              "id"
+              "metric_id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+            {
+              var: "metric_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "metric_ids"
+          ]
+          co: {
+            id: "DELETE /pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "metric_ids"
+          ]
+          co: {
+            id: "PUT /pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_user_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/pages/{page_id}/page_access_users/{page_access_user_id}/metrics"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_user_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_users"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "metrics"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.page")]
+    [path("$.main.kit.entity.page") path("$.main.kit.entity.metric")]
+  ]
+
+}

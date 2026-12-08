@@ -1,0 +1,609 @@
+# Entity: page_access_group_component
+
+main: kit: entity: page_access_group_component: {
+
+  alias: field: {}
+
+  fields: {
+    automation_email: {
+      h: "Automation Email"
+      n: "automation_email"
+      r: false
+      sh: "Requires a special feature flag to be enabled"
+      t: "`$STRING`"
+    }
+    component_ids: {
+      h: "Component Ids"
+      n: "component_ids"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "List of components codes to set on the page access group"
+      t: "`$ARRAY`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      r: false
+      t: "`$STRING`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      r: false
+      sh: "More detailed description for component"
+      t: "`$STRING`"
+    }
+    external_identifier: {
+      h: "External Identifier"
+      n: "external_identifier"
+      r: false
+      sh: "Associates group with external group."
+      t: "`$STRING`"
+    }
+    group: {
+      h: "Group"
+      n: "group"
+      r: false
+      sh: "Is this component a group"
+      t: "`$BOOLEAN`"
+    }
+    group_id: {
+      h: "Group Id"
+      n: "group_id"
+      r: false
+      sh: "Component Group identifier"
+      t: "`$STRING`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      sh: "Page Access Group Identifier"
+      t: "`$STRING`"
+    }
+    metric_ids: {
+      h: "Metric Ids"
+      n: "metric_ids"
+      r: false
+      t: "`$ARRAY`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: false
+      sh: "Name for this Group."
+      t: "`$STRING`"
+    }
+    only_show_if_degraded: {
+      h: "Only Show If Degraded"
+      n: "only_show_if_degraded"
+      r: false
+      sh: "Requires a special feature flag to be enabled"
+      t: "`$BOOLEAN`"
+    }
+    page_access_user_ids: {
+      h: "Page Access User Ids"
+      n: "page_access_user_ids"
+      r: false
+      t: "`$ARRAY`"
+    }
+    page_id: {
+      h: "Page Id"
+      n: "page_id"
+      r: false
+      sh: "Page Identifier."
+      t: "`$STRING`"
+    }
+    position: {
+      fo: "int32"
+      h: "Position"
+      n: "position"
+      r: false
+      sh: "Order the component will appear on the page"
+      t: "`$INTEGER`"
+    }
+    showcase: {
+      h: "Showcase"
+      n: "showcase"
+      r: false
+      sh: "Should this component be showcased"
+      t: "`$BOOLEAN`"
+    }
+    start_date: {
+      fo: "date"
+      h: "Start Date"
+      n: "start_date"
+      r: false
+      sh: "The date this component started being used"
+      t: "`$STRING`"
+    }
+    status: {
+      h: "Status"
+      n: "status"
+      r: false
+      sh: "Status of component"
+      t: "`$STRING`"
+    }
+    updated_at: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updated_at"
+      r: false
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "page_access_group_component"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "component_ids"
+          ]
+          co: {
+            id: "POST /pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    list: {
+      name: "list"
+      points: [
+        {
+          co: {
+            id: "GET /pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "page"
+                or: "page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "per_page"
+                or: "per_page"
+                r: false
+                style: "form"
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    patch: {
+      name: "patch"
+      points: [
+        {
+          bf: [
+            "component_ids"
+          ]
+          co: {
+            id: "PATCH /pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PATCH"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /pages/{page_id}/page_access_groups/{page_access_group_id}/components/{component_id}"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "component_id"
+                or: "component_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components/{component_id}"
+          q: {
+            exist: [
+              "component_id"
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+            {
+              var: "component_id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          bf: [
+            "component_ids"
+          ]
+          co: {
+            id: "DELETE /pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "component_ids"
+          ]
+          co: {
+            id: "PUT /pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "required"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "id"
+                or: "page_access_group_id"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "page_id"
+                or: "page_id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/pages/{page_id}/page_access_groups/{page_access_group_id}/components"
+          q: {
+            exist: [
+              "id"
+              "page_id"
+            ]
+          }
+          r: {
+            param: {
+              page_access_group_id: "id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "pages"
+            }
+            {
+              var: "page_id"
+            }
+            {
+              lit: "page_access_groups"
+            }
+            {
+              var: "id"
+            }
+            {
+              lit: "components"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.page")]
+    [path("$.main.kit.entity.page") path("$.main.kit.entity.component")]
+  ]
+
+}

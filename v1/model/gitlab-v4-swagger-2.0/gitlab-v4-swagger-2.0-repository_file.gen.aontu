@@ -1,0 +1,683 @@
+# Entity: repository_file
+
+main: kit: entity: repository_file: {
+
+  alias: field: {}
+
+  fields: {
+    author_email: {
+      h: "Author Email"
+      n: "author_email"
+      r: false
+      sh: "The email of the author"
+      t: "`$STRING`"
+    }
+    author_name: {
+      h: "Author Name"
+      n: "author_name"
+      r: false
+      sh: "The name of the author"
+      t: "`$STRING`"
+    }
+    branch: {
+      h: "Branch"
+      n: "branch"
+      r: true
+      sh: "Name of the branch to commit into."
+      t: "`$STRING`"
+    }
+    commit_message: {
+      h: "Commit Message"
+      n: "commit_message"
+      r: true
+      sh: "Commit message"
+      t: "`$STRING`"
+    }
+    content: {
+      h: "Content"
+      n: "content"
+      r: true
+      sh: "File content"
+      t: "`$STRING`"
+    }
+    encoding: {
+      h: "Encoding"
+      n: "encoding"
+      r: false
+      sh: "File encoding"
+      t: "`$STRING`"
+    }
+    execute_filemode: {
+      h: "Execute Filemode"
+      n: "execute_filemode"
+      r: false
+      sh: "Enable / Disable the executable flag on the file path"
+      t: "`$BOOLEAN`"
+    }
+    id: {
+      h: "Id"
+      n: "id"
+      r: false
+      syn: true
+      t: "`$STRING`"
+    }
+    last_commit_id: {
+      h: "Last Commit Id"
+      n: "last_commit_id"
+      r: false
+      sh: "Last known commit id for this file"
+      t: "`$STRING`"
+    }
+    start_branch: {
+      h: "Start Branch"
+      n: "start_branch"
+      r: false
+      sh: "Name of the branch to start the new commit from"
+      t: "`$STRING`"
+    }
+  }
+
+  id: {
+    field: "id"
+    name: "id"
+  }
+
+  name: "repository_file"
+  op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "author_email"
+            "author_name"
+            "branch"
+            "commit_message"
+            "content"
+            "encoding"
+            "execute_filemode"
+            "last_commit_id"
+            "start_branch"
+          ]
+          co: {
+            id: "POST /api/v4/projects/{id}/repository/files/{file_path}"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "id"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}"
+          q: {
+            exist: [
+              "id"
+              "project_id"
+            ]
+          }
+          r: {
+            param: {
+              file_path: "id"
+              id: "project_id"
+            }
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    load: {
+      name: "load"
+      points: [
+        {
+          co: {
+            id: "GET /api/v4/projects/{id}/repository/files/{file_path}/blame"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "file_path"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                explode: true
+                k: "query"
+                n: "range_end"
+                or: "range[end]"
+                r: true
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                explode: true
+                k: "query"
+                n: "range_start"
+                or: "range[start]"
+                r: true
+                style: "form"
+                t: "`$INTEGER`"
+              }
+              {
+                ex: "main"
+                explode: true
+                k: "query"
+                n: "ref"
+                or: "ref"
+                r: true
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}/blame"
+          q: {
+            "$action": "blame"
+            exist: [
+              "file_path"
+              "project_id"
+              "range_end"
+              "range_start"
+              "ref"
+            ]
+          }
+          r: {
+            param: {
+              id: "project_id"
+            }
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "file_path"
+            }
+            {
+              lit: "blame"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /api/v4/projects/{id}/repository/files/{file_path}"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "id"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "main"
+                explode: true
+                k: "query"
+                n: "ref"
+                or: "ref"
+                r: true
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}"
+          q: {
+            exist: [
+              "id"
+              "project_id"
+              "ref"
+            ]
+          }
+          r: {
+            param: {
+              file_path: "id"
+              id: "project_id"
+            }
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+        {
+          co: {
+            id: "GET /api/v4/projects/{id}/repository/files/{file_path}/raw"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "file_path"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: false
+                explode: true
+                k: "query"
+                n: "lfs"
+                or: "lfs"
+                r: false
+                style: "form"
+                t: "`$BOOLEAN`"
+              }
+              {
+                ex: "main"
+                explode: true
+                k: "query"
+                n: "ref"
+                or: "ref"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "GET"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}/raw"
+          q: {
+            "$action": "raw"
+            exist: [
+              "file_path"
+              "project_id"
+            ]
+          }
+          r: {
+            param: {
+              id: "project_id"
+            }
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "file_path"
+            }
+            {
+              lit: "raw"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    remove: {
+      name: "remove"
+      points: [
+        {
+          co: {
+            id: "DELETE /api/v4/projects/{id}/repository/files/{file_path}"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "id"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+            query: [
+              {
+                ex: "johndoe@example.com"
+                explode: true
+                k: "query"
+                n: "author_email"
+                or: "author_email"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: "John Doe"
+                explode: true
+                k: "query"
+                n: "author_name"
+                or: "author_name"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: "main"
+                explode: true
+                k: "query"
+                n: "branch"
+                or: "branch"
+                r: true
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: "Initial commit"
+                explode: true
+                k: "query"
+                n: "commit_message"
+                or: "commit_message"
+                r: true
+                style: "form"
+                t: "`$STRING`"
+              }
+              {
+                ex: "main"
+                explode: true
+                k: "query"
+                n: "start_branch"
+                or: "start_branch"
+                r: false
+                style: "form"
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "DELETE"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}"
+          q: {
+            exist: [
+              "branch"
+              "commit_message"
+              "id"
+              "project_id"
+            ]
+          }
+          r: {
+            param: {
+              file_path: "id"
+              id: "project_id"
+            }
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+    update: {
+      name: "update"
+      points: [
+        {
+          bf: [
+            "author_email"
+            "author_name"
+            "branch"
+            "commit_message"
+            "content"
+            "encoding"
+            "execute_filemode"
+            "last_commit_id"
+            "start_branch"
+          ]
+          co: {
+            id: "PUT /api/v4/projects/{id}/repository/files/{file_path}"
+            source: "swagger2"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                ex: "lib%2Fclass%2Erb"
+                k: "param"
+                n: "id"
+                or: "file_path"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                ex: "gitlab-org/gitlab"
+                k: "param"
+                n: "project_id"
+                or: "id"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          m: "PUT"
+          o: "/api/v4/projects/{id}/repository/files/{file_path}"
+          q: {
+            exist: [
+              "id"
+              "project_id"
+            ]
+          }
+          r: {
+            param: {
+              file_path: "id"
+              id: "project_id"
+            }
+          }
+          s: [
+            {
+              lit: "api"
+            }
+            {
+              lit: "v4"
+            }
+            {
+              lit: "projects"
+            }
+            {
+              var: "project_id"
+            }
+            {
+              lit: "repository"
+            }
+            {
+              lit: "files"
+            }
+            {
+              var: "id"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
+  }
+
+
+  relations: ancestors: [
+    [path("$.main.kit.entity.project")]
+    [path("$.main.kit.entity.project") path("$.main.kit.entity.file")]
+  ]
+
+}

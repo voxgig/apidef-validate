@@ -5,23 +5,224 @@ main: kit: entity: pending_deployment: {
   alias: field: {}
 
   fields: {
+    comment: {
+      h: "Comment"
+      n: "comment"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "A comment to accompany the deployment review"
+      t: "`$STRING`"
+    }
+    created_at: {
+      fo: "date-time"
+      h: "Created At"
+      n: "created_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    creator: {
+      h: "Creator"
+      n: "creator"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$OBJECT`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      sh: "A GitHub user."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+    }
     current_user_can_approve: {
       h: "Current User Can Approve"
       n: "current_user_can_approve"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$BOOLEAN`"
+        }
+      }
+      r: false
       sh: "Whether the currently authenticated user can approve the deployment"
       t: "`$BOOLEAN`"
+    }
+    description: {
+      h: "Description"
+      n: "description"
+      op: {
+        create: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
+      t: [
+        "`$ONE`"
+        [
+          "`$STRING`"
+          "`$NULL`"
+        ]
+      ]
     }
     environment: {
       h: "Environment"
       n: "environment"
       r: true
-      t: "`$OBJECT`"
+      sh: "Name for the target deployment environment."
+      t: "`$STRING`"
+    }
+    environment_ids: {
+      h: "Environment Ids"
+      n: "environment_ids"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The list of environment ids to approve or reject"
+      t: "`$ARRAY`"
+    }
+    id: {
+      fo: "int64"
+      h: "Id"
+      n: "id"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      sh: "Unique identifier of the deployment"
+      t: "`$INTEGER`"
+    }
+    node_id: {
+      h: "Node Id"
+      n: "node_id"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    original_environment: {
+      h: "Original Environment"
+      n: "original_environment"
+      r: false
+      t: "`$STRING`"
+    }
+    payload: {
+      h: "Payload"
+      n: "payload"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      t: "`$ANY`"
+      union: {
+        branches: 2
+        count: 1
+        depth: 0
+      }
+    }
+    performed_via_github_app: {
+      h: "Performed Via Github App"
+      n: "performed_via_github_app"
+      r: false
+      sh: "GitHub apps are a new way to extend GitHub."
+      t: [
+        "`$ONE`"
+        [
+          "`$OBJECT`"
+          "`$NULL`"
+        ]
+      ]
+      union: {
+        branches: 2
+        count: 1
+        depth: 2
+      }
+    }
+    production_environment: {
+      h: "Production Environment"
+      n: "production_environment"
+      r: false
+      sh: "Specifies if the given environment is one that end-users directly interact with."
+      t: "`$BOOLEAN`"
+    }
+    ref: {
+      h: "Ref"
+      n: "ref"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ref to deploy."
+      t: "`$STRING`"
+    }
+    repository_url: {
+      fo: "uri"
+      h: "Repository Url"
+      n: "repository_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
     }
     reviewers: {
       h: "Reviewers"
       n: "reviewers"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
       sh: "The people or teams that may approve jobs that reference the environment."
       t: "`$ARRAY`"
       union: {
@@ -30,10 +231,100 @@ main: kit: entity: pending_deployment: {
         depth: 3
       }
     }
+    sha: {
+      h: "Sha"
+      n: "sha"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Whether to approve or reject deployment to the specified environments."
+      t: "`$STRING`"
+    }
+    statuses_url: {
+      fo: "uri"
+      h: "Statuses Url"
+      n: "statuses_url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    task: {
+      h: "Task"
+      n: "task"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Parameter to specify a task to execute"
+      t: "`$STRING`"
+    }
+    transient_environment: {
+      h: "Transient Environment"
+      n: "transient_environment"
+      r: false
+      sh: "Specifies if the given environment is will no longer exist at some point in the future."
+      t: "`$BOOLEAN`"
+    }
+    updated_at: {
+      fo: "date-time"
+      h: "Updated At"
+      n: "updated_at"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
+    url: {
+      fo: "uri"
+      h: "Url"
+      n: "url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      t: "`$STRING`"
+    }
     wait_timer: {
       h: "Wait Timer"
       n: "wait_timer"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
       sh: "The set duration of the wait timer"
       t: "`$INTEGER`"
     }
@@ -41,7 +332,19 @@ main: kit: entity: pending_deployment: {
       fo: "date-time"
       h: "Wait Timer Started At"
       n: "wait_timer_started_at"
-      r: true
+      op: {
+        list: {
+          req: true
+          type: [
+            "`$ONE`"
+            [
+              "`$STRING`"
+              "`$NULL`"
+            ]
+          ]
+        }
+      }
+      r: false
       sh: "The time that the wait timer began."
       t: [
         "`$ONE`"
@@ -53,8 +356,96 @@ main: kit: entity: pending_deployment: {
     }
   }
 
+  id: {
+    field: "id"
+    name: "id"
+  }
+
   name: "pending_deployment"
   op: {
+    create: {
+      name: "create"
+      points: [
+        {
+          bf: [
+            "comment"
+            "environment_ids"
+            "state"
+          ]
+          co: {
+            id: "POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
+            source: "openapi3"
+            version: 2
+          }
+          cr: "none"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "owner"
+                or: "owner"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "repo"
+                or: "repo"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "run_id"
+                or: "run_id"
+                r: true
+                t: "`$INTEGER`"
+              }
+            ]
+          }
+          m: "POST"
+          o: "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
+          q: {
+            exist: [
+              "owner"
+              "repo"
+              "run_id"
+            ]
+          }
+          rs: {
+            kind: "json"
+            media: "application/json"
+          }
+          s: [
+            {
+              lit: "repos"
+            }
+            {
+              var: "owner"
+            }
+            {
+              var: "repo"
+            }
+            {
+              lit: "actions"
+            }
+            {
+              lit: "runs"
+            }
+            {
+              var: "run_id"
+            }
+            {
+              lit: "pending_deployments"
+            }
+          ]
+          t: {
+            req: "`reqdata`"
+            res: "`body`"
+          }
+        }
+      ]
+    }
     list: {
       name: "list"
       points: [

@@ -12,13 +12,6 @@ main: kit: entity: deployment: {
       sh: "Attempts to automatically merge the default branch into the requested ref, if it's behind the default branch."
       t: "`$BOOLEAN`"
     }
-    comment: {
-      h: "Comment"
-      n: "comment"
-      r: true
-      sh: "A comment to accompany the deployment review"
-      t: "`$STRING`"
-    }
     created_at: {
       fo: "date-time"
       h: "Created At"
@@ -76,13 +69,6 @@ main: kit: entity: deployment: {
       r: true
       sh: "Name for the target deployment environment."
       t: "`$STRING`"
-    }
-    environment_ids: {
-      h: "Environment Ids"
-      n: "environment_ids"
-      r: true
-      sh: "The list of environment ids to approve or reject"
-      t: "`$ARRAY`"
     }
     id: {
       fo: "int64"
@@ -173,13 +159,6 @@ main: kit: entity: deployment: {
       r: true
       t: "`$STRING`"
     }
-    state: {
-      h: "State"
-      n: "state"
-      r: true
-      sh: "Whether to approve or reject deployment to the specified environments."
-      t: "`$STRING`"
-    }
     statuses_url: {
       fo: "uri"
       h: "Statuses Url"
@@ -233,159 +212,6 @@ main: kit: entity: deployment: {
     create: {
       name: "create"
       points: [
-        {
-          bf: [
-            "comment"
-            "environment_ids"
-            "state"
-          ]
-          co: {
-            id: "POST /repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "owner"
-                or: "owner"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "run_id"
-                or: "run_id"
-                r: true
-                t: "`$INTEGER`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/repos/{owner}/{repo}/actions/runs/{run_id}/pending_deployments"
-          q: {
-            exist: [
-              "owner"
-              "repo"
-              "run_id"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "repos"
-            }
-            {
-              var: "owner"
-            }
-            {
-              var: "repo"
-            }
-            {
-              lit: "actions"
-            }
-            {
-              lit: "runs"
-            }
-            {
-              var: "run_id"
-            }
-            {
-              lit: "pending_deployments"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          co: {
-            id: "POST /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "id"
-                or: "pages_deployment_id"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "owner"
-                or: "owner"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel"
-          q: {
-            "$action": "cancel"
-            exist: [
-              "id"
-              "owner"
-              "repo"
-            ]
-          }
-          r: {
-            param: {
-              pages_deployment_id: "id"
-            }
-          }
-          s: [
-            {
-              lit: "repos"
-            }
-            {
-              var: "owner"
-            }
-            {
-              var: "repo"
-            }
-            {
-              lit: "pages"
-            }
-            {
-              lit: "deployments"
-            }
-            {
-              var: "id"
-            }
-            {
-              lit: "cancel"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
         {
           bf: [
             "auto_merge"
@@ -443,73 +269,6 @@ main: kit: entity: deployment: {
             }
             {
               var: "repo"
-            }
-            {
-              lit: "deployments"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
-        {
-          bf: [
-            "artifact_id"
-            "artifact_url"
-            "environment"
-            "oidc_token"
-            "pages_build_version"
-          ]
-          co: {
-            id: "POST /repos/{owner}/{repo}/pages/deployments"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "owner"
-                or: "owner"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "POST"
-          o: "/repos/{owner}/{repo}/pages/deployments"
-          q: {
-            "$action": "pages"
-            exist: [
-              "owner"
-              "repo"
-            ]
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "repos"
-            }
-            {
-              var: "owner"
-            }
-            {
-              var: "repo"
-            }
-            {
-              lit: "pages"
             }
             {
               lit: "deployments"
@@ -720,82 +479,6 @@ main: kit: entity: deployment: {
             res: "`body`"
           }
         }
-        {
-          co: {
-            id: "GET /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}"
-            source: "openapi3"
-            version: 2
-          }
-          cr: "none"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "id"
-                or: "pages_deployment_id"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "owner"
-                or: "owner"
-                r: true
-                t: "`$STRING`"
-              }
-              {
-                k: "param"
-                n: "repo"
-                or: "repo"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          m: "GET"
-          o: "/repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}"
-          q: {
-            "$action": "pages"
-            exist: [
-              "id"
-              "owner"
-              "repo"
-            ]
-          }
-          r: {
-            param: {
-              pages_deployment_id: "id"
-            }
-          }
-          rs: {
-            kind: "json"
-            media: "application/json"
-          }
-          s: [
-            {
-              lit: "repos"
-            }
-            {
-              var: "owner"
-            }
-            {
-              var: "repo"
-            }
-            {
-              lit: "pages"
-            }
-            {
-              lit: "deployments"
-            }
-            {
-              var: "id"
-            }
-          ]
-          t: {
-            req: "`reqdata`"
-            res: "`body`"
-          }
-        }
       ]
     }
     remove: {
@@ -876,7 +559,6 @@ main: kit: entity: deployment: {
 
   relations: ancestors: [
     [path("$.main.kit.entity.repo")]
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.run")]
   ]
 
 }
