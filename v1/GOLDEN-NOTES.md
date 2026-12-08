@@ -1218,3 +1218,214 @@ Go harness writes no report.
 - `make comments`, `make deps` and the root `npm test` are clean.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.32.0 requires what v0.31.0 did.
+
+## 2026-12-08 — apidef 8.37.0 and go/v0.33.0
+
+The pins move from 8.36.0 to 8.37.0, and from go/v0.32.0 to go/v0.33.0: one
+release on each side, shipped together from one commit (voxgig/apidef#266).
+It is the first of five steps from 8.36.0 to 8.39.0, taken one release to a
+commit, so that each commit's golden diff belongs to one release.
+
+### What moves
+
+19 goldens change, each with its twin: 38 files. Every one of the 18 final
+guides gains two empty blocks at its end, and GitLab's base guide gains one
+line. No entity model changes, and the entity count stays at 934.
+
+| Change | Pull request | Reaches |
+|---|---|---|
+| The guide declares security schemes and servers | voxgig/apidef#266 | every final guide: an empty `security` and `server` block |
+| A binary point gets a `binary` entry in the guide, and `bn` in the model | voxgig/apidef#261 | GitLab's base guide: one line |
+| A guide action can be switched off | voxgig/apidef#261 | guides, where #252's rule withdraws an action |
+| An upload session is recognised | voxgig/apidef#261 | entity models, where a `PATCH` appends in a known dialect |
+| File flows: the steps that move a file | voxgig/apidef#262 | flows |
+| The client-credentials exchange comes from the declared flow | voxgig/apidef#267 | `info.security` |
+
+The final guide now writes `guide: security` and `guide: server`, the
+schemes and servers a project's guide declares. No case here declares one,
+so both are empty.
+
+GitLab's `GET /api/v4/projects/{id}/snapshot` answers `application/x-tar`
+with a `file` schema, so its action is a binary point and the base guide
+writes `action: "snapshot": binary: {}` after the action's own line. It holds
+none of the facts `bn` records, so the entry is empty, the point carries no
+`bn`, and GitLab's entity models do not move.
+
+No other route in the 18 cases has the shape the other changes need: no
+action withdrawn by #252's rule (as the 8.35.0 notes found), no appending
+`PATCH`, and no client-credentials flow. Every other guide and entity model
+twin regenerates byte for byte, `# why` notes included. This corpus does not
+pin flows or `info`.
+
+### Verification
+
+- v1 `npm test` on 8.37.0 passes 23/23, strictly, with nothing skipped, and
+  every changed golden is byte for byte its twin.
+- On go/v0.33.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.33.0 requires what v0.32.0 did.
+
+## 2026-12-08 — apidef 8.37.1 and go/v0.33.1
+
+The pins move from 8.37.0 to 8.37.1, and from go/v0.33.0 to go/v0.33.1: one
+release on each side, shipped together from one commit (voxgig/apidef#270).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release carries one
+change: apidef removes the flow files a run no longer writes, as it already
+removed entity files. It reaches only the flow files in an output folder,
+which this corpus does not pin.
+
+### Verification
+
+- v1 `npm test` on 8.37.1 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.33.1, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.33.1 requires what v0.33.0 did.
+
+## 2026-12-08 — apidef 8.38.0 and go/v0.34.0
+
+The pins move from 8.37.1 to 8.38.0, and from go/v0.33.1 to go/v0.34.0: one
+release on each side, shipped together from one commit (voxgig/apidef#271).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release carries
+three changes:
+
+| Change | Reaches |
+|---|---|
+| The client-credentials exchange requests the scopes the security lists name, not every declared scope | `info.security.exchange` |
+| Token URL origins are compared after RFC 3986 normalization | `info.security.exchange` |
+| apidef's own build holds `tar` at 8.x and builds Go on go1.26.11 | apidef's development dependencies and its `go.mod` toolchain line |
+
+The first two reach only the exchange a client-credentials flow declares, and
+no definition here declares one: petstore's implicit flow is the only OAuth2
+flow in the corpus. The third changes no output. The module's new `toolchain`
+line applies to apidef's own builds, not to a module that requires it, so
+`v1/go/go.mod` keeps its `go 1.26.0` floor and no toolchain line.
+
+### Verification
+
+- v1 `npm test` on 8.38.0 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.34.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.34.0 requires what v0.33.1 did.
+
+## 2026-12-08 — apidef 8.38.1 and go/v0.34.1
+
+The pins move from 8.38.0 to 8.38.1, and from go/v0.34.0 to go/v0.34.1: one
+release on each side, shipped together from one commit (voxgig/apidef#272).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release keeps, of
+the scopes the security lists name, only those the client-credentials flow
+declares, and warns about each one it drops. Like 8.38.0, it reaches only the
+exchange such a flow declares, and no definition here declares one.
+
+### Verification
+
+- v1 `npm test` on 8.38.1 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.34.1, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.34.1 requires what v0.34.0 did.
+
+## 2026-12-08 — apidef 8.39.0 and go/v0.35.0
+
+The pins move from 8.38.1 to 8.39.0, and from go/v0.34.1 to go/v0.35.0: one
+release on each side, shipped together from the release commit that follows
+voxgig/apidef#274.
+
+### What moves
+
+Every entity model golden changes, each with its twin: 934 goldens, 1868
+files, across all 18 cases. Each point gains one line, `cr`, and nothing else
+changes: no line goes, no guide moves, and the entity count stays at 934.
+
+The release records what the definition says about each operation's
+credential (voxgig/apidef#274). Every entity operation point carries `cr`:
+
+| Value | When |
+|---|---|
+| `required` | every alternative of the operation's resolved security list names a scheme |
+| `optional` | an alternative names no scheme |
+| `none` | the list is empty, or neither the definition nor the guide declares a scheme |
+| `unspecified` | a scheme is declared but no list applies, or the definition is a GraphQL schema |
+
+The release also counts the definition's operations by the same four values
+in `main.kit.info.credential`. This corpus does not pin `info`, so the counts
+appear in no golden. `make port-diff` compares them, and they count every
+operation, including those no entity models: elementdemo's counts hold one
+`none` that none of its points shows, `POST /auth/token`, whose own list is
+`[]` and whose `token` entity the guide switches off as an auth exchange.
+
+| Case | Points | `required` | `none` | `unspecified` |
+|---|---|---|---|---|
+| cloudsmith | 325 | 324 | 1 | 0 |
+| codatplatform | 50 | 50 | 0 | 0 |
+| contentfulcma | 155 | 155 | 0 | 0 |
+| dingconnect | 17 | 0 | 0 | 17 |
+| elementdemo | 16 | 16 | 0 | 0 |
+| foo | 14 | 0 | 14 | 0 |
+| github (OpenAPI) | 1089 | 0 | 1089 | 0 |
+| github (GraphQL) | 244 | 0 | 0 | 244 |
+| gitlab | 1103 | 0 | 0 | 1103 |
+| learnworlds | 91 | 0 | 91 | 0 |
+| linear | 456 | 0 | 0 | 456 |
+| petstore | 20 | 9 | 0 | 11 |
+| pokeapi | 96 | 0 | 96 | 0 |
+| shopifystorefront | 68 | 0 | 0 | 68 |
+| shortcut | 132 | 132 | 0 | 0 |
+| solar | 11 | 0 | 11 | 0 |
+| statuspage | 112 | 112 | 0 | 0 |
+| taxonomy | 9 | 0 | 9 | 0 |
+| **all** | **4008** | **798** | **1311** | **1899** |
+
+No point reads `optional`: no definition here lists an alternative that names
+no scheme. Readings worth knowing:
+
+- Cloudsmith's one `none` is `GET /status/check/basic/`, whose own list is
+  `[]`.
+- DingConnect and GitLab declare schemes and give no operation a list, so
+  every point is `unspecified`. Petstore's pet routes and its store inventory
+  route name a scheme, and its store order and user routes are silent.
+- GitHub's REST description and LearnWorlds' declare no scheme, so their
+  points read `none`, as the rule says. LearnWorlds passes its credentials as
+  `Authorization` and `Lw-Client` header parameters on every operation
+  instead, so a `none` that comes from an undeclared scheme reports what the
+  definition declares, not what the service needs.
+- The three GraphQL cases read `unspecified` throughout, because the harness
+  passes no `auth` build option.
+
+Each value was also checked without apidef: the point's method and path, looked
+up in its definition, give the operation's own `security` or else the
+definition's, and the four-way reading of that list matches the golden for
+every one of the 4008 points.
+
+### Verification
+
+- v1 `npm test` on 8.39.0 passes 23/23, strictly, with nothing skipped.
+- Every changed file is an entity model golden or its twin, every changed line
+  is an added `cr` line, and every point in every entity model now has exactly
+  one.
+- On go/v0.35.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped, so the Go port
+  writes the same `cr` on every point of its 15 cases.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.35.0 requires what v0.34.1 did.
+- `make port-diff` compares 15 cases and finds no difference, so both ports
+  write the same `cr` and the same `info.credential`. The three GraphQL cases
+  are dumped by the TypeScript port only, as expected.
+- apidef's own Go golden tests at the released tree, `TestValidateGuide`,
+  `TestValidateModel` and `TestValidateModelData`, pass against this corpus.
+- `make comments`, `make deps`, both prose gates and the root `npm test` are
+  clean.
