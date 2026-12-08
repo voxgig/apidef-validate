@@ -1286,3 +1286,34 @@ which this corpus does not pin.
   comparing 789 distinct goldens strictly with none skipped.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.33.1 requires what v0.33.0 did.
+
+## 2026-12-08 — apidef 8.38.0 and go/v0.34.0
+
+The pins move from 8.37.1 to 8.38.0, and from go/v0.33.1 to go/v0.34.0: one
+release on each side, shipped together from one commit (voxgig/apidef#271).
+
+### What moves
+
+No golden changes, and the entity count stays at 934. The release carries
+three changes:
+
+| Change | Reaches |
+|---|---|
+| The client-credentials exchange requests the scopes the security lists name, not every declared scope | `info.security.exchange` |
+| Token URL origins are compared after RFC 3986 normalization | `info.security.exchange` |
+| apidef's own build holds `tar` at 8.x and builds Go on go1.26.11 | apidef's development dependencies and its `go.mod` toolchain line |
+
+The first two reach only the exchange a client-credentials flow declares, and
+no definition here declares one: petstore's implicit flow is the only OAuth2
+flow in the corpus. The third changes no output. The module's new `toolchain`
+line applies to apidef's own builds, not to a module that requires it, so
+`v1/go/go.mod` keeps its `go 1.26.0` floor and no toolchain line.
+
+### Verification
+
+- v1 `npm test` on 8.38.0 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 970 `.gen.aontu` twins without a byte changing.
+- On go/v0.34.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 789 distinct goldens strictly with none skipped.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.34.0 requires what v0.33.1 did.
