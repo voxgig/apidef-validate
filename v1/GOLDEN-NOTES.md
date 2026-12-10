@@ -1695,3 +1695,41 @@ Readings worth knowing:
   `TestValidateModel` and `TestValidateModelData`, pass against this corpus.
 - `make comments`, `make deps`, both prose gates and the root `npm test` are
   clean.
+
+## 2026-12-10 — apidef 9.0.0 and go/v0.37.0
+
+The pins move from 8.40.0 to 9.0.0, and from go/v0.36.0 to go/v0.37.0: one
+release on each side, shipped together from bf7b7534, the merge of
+voxgig/apidef#278, which carries the version bump. The change itself is
+voxgig/apidef#277.
+
+### What moves
+
+No golden changes, and the entity count stays at 978. The release changes how
+the model describes security, and it is a major because the model no longer
+declares `info.security`:
+
+| Change | Reaches |
+|---|---|
+| `info.scheme`, each scheme a set names keyed by its declared name, and `info.requirement`, the sets the operations accept, replace `info.security`, its alternatives and its exchange | `main.kit.info` |
+| The set holding the scheme apidef 8 described alone leads `info.requirement` | `main.kit.info` |
+| An http scheme records its scheme word, and a declared client-credentials flow is its own scheme's exchange | `info.scheme` |
+| A guide server may name a set of schemes, joined by `+` | a guide's `server` entries |
+
+No golden holds `main.kit.info`: the corpus pins guides and entity models. No
+guide here names a server scheme, and every final guide's `security` and
+`server` blocks are empty. Nine of the 18 cases declare a scheme, two in
+cloudsmith and petstore and one in each of the other seven, and each of their
+models now carries `info.scheme` and `info.requirement` and no `info.security`.
+
+### Verification
+
+- v1 `npm test` on 9.0.0 passes 23/23, strictly, with nothing skipped, and
+  rewrites all 1014 `.gen.aontu` twins without a byte changing.
+- On go/v0.37.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 833 distinct goldens strictly with none skipped.
+- `make port-diff` compares 15 cases and finds no difference, so both ports
+  write the same `info.scheme` and `info.requirement` for every case. The
+  three GraphQL cases are dumped by the TypeScript port only, as expected.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.37.0 requires what v0.36.0 did.
