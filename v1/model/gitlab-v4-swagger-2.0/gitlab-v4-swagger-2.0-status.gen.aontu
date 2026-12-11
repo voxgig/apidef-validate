@@ -574,10 +574,14 @@ main: kit: entity: status: {
   }
 
 
-  relations: ancestors: [
-    [path("$.main.kit.entity.group")]
-    [path("$.main.kit.entity.project")]
-    [path("$.main.kit.entity.project") path("$.main.kit.entity.commit")]
-  ]
+  relations: {
+    ancestors: [
+      [{ kind: "param", entity: path("$.main.kit.entity.project") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.group") } { kind: "segment", entity: path("$.main.kit.entity.export_relation") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.project") } { kind: "segment", entity: path("$.main.kit.entity.export_relation") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.project") } { kind: "segment", entity: path("$.main.kit.entity.repository") } { kind: "param", entity: path("$.main.kit.entity.commit") }]
+      [{ kind: "field", via: "pipeline_id", entity: path("$.main.kit.entity.pipeline") }]
+    ]
+  }
 
 }

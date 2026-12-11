@@ -3552,14 +3552,20 @@ main: kit: entity: repository: {
   }
 
 
-  relations: ancestors: [
-    [path("$.main.kit.entity.org")]
-    [path("$.main.kit.entity.installation")]
-    [path("$.main.kit.entity.org") path("$.main.kit.entity.runner_group")]
-    [path("$.main.kit.entity.org") path("$.main.kit.entity.variable")]
-    [path("$.main.kit.entity.org") path("$.main.kit.entity.secret")]
-    [path("$.main.kit.entity.org")]
-    [path("$.main.kit.entity.org")]
-  ]
+  relations: {
+    ancestors: [
+      [{ kind: "segment", entity: path("$.main.kit.entity.installation") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "param", entity: path("$.main.kit.entity.secret") }]
+      [{ kind: "segment", entity: path("$.main.kit.entity.user") } { kind: "param", entity: path("$.main.kit.entity.installation") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.action") } { kind: "segment", entity: path("$.main.kit.entity.permission") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.action") } { kind: "param", entity: path("$.main.kit.entity.runner_group") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.action") } { kind: "param", entity: path("$.main.kit.entity.secret") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.action") } { kind: "param", entity: path("$.main.kit.entity.variable") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.codespace") } { kind: "param", entity: path("$.main.kit.entity.secret") }]
+      [{ kind: "segment", entity: path("$.main.kit.entity.user") } { kind: "segment", entity: path("$.main.kit.entity.codespace") } { kind: "param", entity: path("$.main.kit.entity.secret") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "segment", entity: path("$.main.kit.entity.action") } { kind: "segment", entity: path("$.main.kit.entity.permission") } { kind: "segment", entity: path("$.main.kit.entity.self_hosted_runner") }]
+    ]
+  }
 
 }

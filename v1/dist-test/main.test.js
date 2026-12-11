@@ -144,10 +144,15 @@ if (0 < caseSelector.length) {
             }
             for (const entity of Object.values(result.apimodel.main.kit.entity)) {
                 for (const chain of entity.relations?.ancestors ?? []) {
-                    for (const ancestor of chain) {
-                        node_assert_1.default.notEqual(ancestor, entity.name, fullname(c) + ': self ancestor');
-                        node_assert_1.default.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.entity, ancestor), fullname(c) + ': missing ancestor entity ' + ancestor);
+                    for (const link of chain) {
+                        node_assert_1.default.ok(['param', 'segment', 'query', 'body', 'field'].includes(link.kind), fullname(c) + ': unknown link kind ' + link.kind);
+                        node_assert_1.default.notEqual(link.entity, entity.name, fullname(c) + ': self ancestor');
+                        node_assert_1.default.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.entity, link.entity), fullname(c) + ': missing ancestor entity ' + link.entity);
                     }
+                }
+                const area = entity.relations?.area;
+                if (null != area) {
+                    node_assert_1.default.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.area ?? {}, area), fullname(c) + ': missing area ' + area);
                 }
                 for (const operation of Object.values(entity.op ?? {})) {
                     for (const point of operation.points ?? []) {
