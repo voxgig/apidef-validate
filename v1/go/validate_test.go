@@ -751,15 +751,30 @@ func TestValidate(t *testing.T) {
 					}
 					relations, _ := entity["relations"].(map[string]any)
 					ancestorData, err := json.Marshal(relations["ancestors"])
-					var chains [][]string
+					var chains [][]struct {
+						Kind   string `json:"kind"`
+						Entity string `json:"entity"`
+					}
 					if err != nil || json.Unmarshal(ancestorData, &chains) != nil {
 						t.Fatalf("%s: invalid ancestor chains", name)
 					}
 					for _, chain := range chains {
-						for _, ancestor := range chain {
-							if _, exists := entities[ancestor]; !exists || ancestor == name {
-								t.Errorf("%s: invalid ancestor entity %s", name, ancestor)
+						for _, link := range chain {
+							switch link.Kind {
+							case "param", "segment", "query", "body", "field":
+							default:
+								t.Errorf("%s: unknown link kind %q", name, link.Kind)
 							}
+							if _, exists := entities[link.Entity]; !exists || link.Entity == name {
+								t.Errorf("%s: invalid ancestor entity %s", name, link.Entity)
+							}
+						}
+					}
+					if area, has := relations["area"]; has {
+						areas, _ := kit["area"].(map[string]any)
+						areaName, _ := area.(string)
+						if _, exists := areas[areaName]; !exists {
+							t.Errorf("%s: invalid area %v", name, area)
 						}
 					}
 					operations, _ := entity["op"].(map[string]any)

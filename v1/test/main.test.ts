@@ -164,11 +164,18 @@ describe('main', () => {
       }
       for (const entity of Object.values(result.apimodel.main.kit.entity) as any[]) {
         for (const chain of entity.relations?.ancestors ?? []) {
-          for (const ancestor of chain) {
-            assert.notEqual(ancestor, entity.name, fullname(c) + ': self ancestor')
-            assert.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.entity, ancestor),
-              fullname(c) + ': missing ancestor entity ' + ancestor)
+          for (const link of chain) {
+            assert.ok(['param', 'segment', 'query', 'body', 'field'].includes(link.kind),
+              fullname(c) + ': unknown link kind ' + link.kind)
+            assert.notEqual(link.entity, entity.name, fullname(c) + ': self ancestor')
+            assert.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.entity, link.entity),
+              fullname(c) + ': missing ancestor entity ' + link.entity)
           }
+        }
+        const area = entity.relations?.area
+        if (null != area) {
+          assert.ok(Object.prototype.hasOwnProperty.call(result.apimodel.main.kit.area ?? {}, area),
+            fullname(c) + ': missing area ' + area)
         }
         for (const operation of Object.values(entity.op ?? {}) as any[]) {
           for (const point of operation.points ?? []) {

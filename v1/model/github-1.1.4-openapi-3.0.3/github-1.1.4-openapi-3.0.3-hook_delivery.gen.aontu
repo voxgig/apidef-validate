@@ -828,11 +828,14 @@ main: kit: entity: hook_delivery: {
   }
 
 
-  relations: ancestors: [
-    [path("$.main.kit.entity.org") path("$.main.kit.entity.hook")]
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.hook")]
-    [path("$.main.kit.entity.org") path("$.main.kit.entity.hook")]
-    [path("$.main.kit.entity.repo") path("$.main.kit.entity.hook")]
-  ]
+  relations: {
+    ancestors: [
+      [{ kind: "segment", entity: path("$.main.kit.entity.app") } { kind: "segment", entity: path("$.main.kit.entity.hook") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.org") } { kind: "param", entity: path("$.main.kit.entity.hook") }]
+      [{ kind: "param", entity: path("$.main.kit.entity.repo") } { kind: "param", entity: path("$.main.kit.entity.hook") }]
+      [{ kind: "field", via: "installation_id", entity: path("$.main.kit.entity.installation") }]
+      [{ kind: "field", via: "repository_id", entity: path("$.main.kit.entity.repository") }]
+    ]
+  }
 
 }

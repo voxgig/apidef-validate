@@ -1733,3 +1733,50 @@ models now carries `info.scheme` and `info.requirement` and no `info.security`.
   three GraphQL cases are dumped by the TypeScript port only, as expected.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.37.0 requires what v0.36.0 did.
+
+## 2026-12-11 — apidef 10.0.0 and go/v0.38.0
+
+The pins move from 9.0.0 to 10.0.0, and from go/v0.37.0 to go/v0.38.0: one
+release on each side, shipped together from 82aef484, the release commit that
+follows voxgig/apidef#282, which carries the change.
+
+### What moves
+
+640 entity goldens change, in 12 of the 18 cases, and nothing outside an
+entity's `relations` block moves. No golden is added or removed, so the entity
+count stays at 978. The release is a major because each link of
+`relations.ancestors` is now a record, `{ kind, via?, entity }`, where it was
+the other entity's path alone. A golden can sit in more than one row:
+
+| Change | Goldens |
+|---|---|
+| Each link is written as a record, so `relations` is a block. A link 9.0.0 wrote as a bare path is a link of kind `param` | 616 with a link, 78 of them with their first |
+| Only that: the same `param` links, nothing added | 220 |
+| Links of the four new kinds: 407 `segment`, 86 `field`, 5 `body` and 2 `query` links | 275 |
+| `relations.area`, the area every path of the entity shares, which `main.kit.area` holds | 169, 23 of them with no link |
+| The same `param` ancestors in other chains: a chain repeated once per path is written once (37), or a chain now also holds a `segment` link (22) | 59 |
+| A `param` link read from a path segment after the entity's own segment is gone, as `tag` from github's `release` for `/repos/{owner}/{repo}/releases/tags/{tag}` | 20 |
+
+By case: gitlab 230, github 229, cloudsmith 72, contentfulcma 37, learnworlds
+20, shortcut 19, statuspage 18, codatplatform 10, elementdemo 2, and one each
+in petstore, solar and taxonomy. In 19 of the last row's goldens the entity
+loses that ancestor outright; github's `event` keeps all three of its
+ancestors and loses `org` from its `user` chain (`/users/{username}/events/orgs/{org}`).
+
+The checks of the model that read each link as a name, `compact-model-attributes`
+in `test/main.test.ts` and the model-case check in `go/validate_test.go`, now
+read the record: its `kind` is one of the five, its `entity` names another
+entity, and an entity's `area` names an area of `main.kit.area`.
+
+### Verification
+
+- v1 `npm run test-update` rewrote the goldens and their `.gen.aontu` twins,
+  and v1 `npm test` on 10.0.0 then passes 23/23, strictly, with nothing
+  skipped.
+- On go/v0.38.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 833 distinct goldens strictly with none skipped.
+- `make port-diff` compares 15 cases and finds no difference, so both ports
+  write the same links and areas for every case. The three GraphQL cases are
+  dumped by the TypeScript port only, as expected.
+- The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
+  whose v0.38.0 requires what v0.37.0 did.
