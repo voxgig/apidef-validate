@@ -1780,3 +1780,54 @@ entity, and an entity's `area` names an area of `main.kit.area`.
   dumped by the TypeScript port only, as expected.
 - The lockfile moves only apidef. `v1/go/go.mod` moves only the apidef module,
   whose v0.38.0 requires what v0.37.0 did.
+
+## 2026-12-23 — apidef 11.0.0 and go/v0.39.0
+
+The pins move from 10.0.0 to 11.0.0, and from go/v0.38.0 to go/v0.39.0.
+10.1.0 lies between them on npm; it had no Go twin and was never pinned here.
+11.0.0 is a major because the arguments of an operation take the names the
+definition declares (voxgig/apidef#279).
+
+### What moves
+
+222 entity goldens change, in 11 of the 18 cases, with the guides of codat,
+github and gitlab. No golden is added or removed, so the entity count stays at
+978. A golden can sit in more than one row:
+
+| Change | Goldens |
+|---|---|
+| A query or header argument keeps its declared name, as `pageSize` for what 10.0.0 wrote as `page_size`: 318 query and 149 header arguments (voxgig/apidef#279) | 125 |
+| The 92 `exist` lists that name one of those arguments follow it, 51 of them in a new order, since a list is sorted by name | 33, all among the 125 |
+| `nb: true` on each of the 189 points whose operation declares no request body, of the 4,008 points in all (voxgig/apidef#287) | 108 |
+| An answer that is one record holding a list of plain values is a `load` of the record, where 10.0.0 read it as a `list` of the values: codat's `/profile`, github's OIDC subject customization, and gitlab's token associations and namespace check (voxgig/apidef#283) | 4 |
+| A union's answer gives the entity the fields of each record it allows: github's `codespace`, `interaction_limit`, `repository_rule_detailed` and `user` (voxgig/apidef#281) | 4 |
+| A server the operation declares for itself is on its point as `sv`: github uploads a release asset to its own host (voxgig/apidef#289) | 1 |
+
+By case: gitlab 71, github 46, learnworlds 29, contentfulcma 20, dingconnect
+17, cloudsmith 12, shortcut 11, codatplatform 9, statuspage 4, taxonomy 2 and
+petstore 1.
+
+Each changed file was read as data, before and after, with its points matched
+by method and route: every difference is in one of the rows above. Two of them
+reach past the point. gitlab's `api_personal_access_token` had no fields and
+now has the ten of the record its route answers, `user_id` among them, which
+makes `user` its ancestor by a field. github's `user` keeps its 45 fields.
+`load` now requires what both of its records require: 18 fields lose the mark
+that made them optional there and 13 gain one that makes them required. Nine
+fields allow null, as the records say.
+
+### Verification
+
+- v1 `npm run test-update` rewrote the goldens and their `.gen.aontu` twins,
+  and v1 `npm test` on 11.0.0 then passes 23/23, strictly, with nothing
+  skipped. Before the rewrite it failed in 11 model cases and 3 guide cases,
+  and go on v0.39.0 failed in the same definitions.
+- On go/v0.39.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 833 distinct goldens strictly with none skipped.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- apidef 11 reads a definition through `@tabnas/openapi`, a new peer, so the
+  lockfile gains it at 0.1.1 and moves the parser packages it needs:
+  `@tabnas/expr` to 0.6.4, `@tabnas/parser` to 0.12.22 and `@tabnas/yaml` to
+  0.5.34. aontu keeps the `@tabnas/expr` 0.5.10 it pins, nested.
+  `v1/go/go.mod` moves only the apidef module.
