@@ -1831,3 +1831,58 @@ fields allow null, as the records say.
   `@tabnas/expr` to 0.6.4, `@tabnas/parser` to 0.12.22 and `@tabnas/yaml` to
   0.5.34. aontu keeps the `@tabnas/expr` 0.5.10 it pins, nested.
   `v1/go/go.mod` moves only the apidef module.
+
+## 2026-12-26 — apidef 11.1.0 and go/v0.40.0
+
+The pins move from 11.0.0 to 11.1.0, and from go/v0.39.0 to go/v0.40.0. A
+field's `op` map now also names each operation whose request takes the field as
+another type than the record holds (voxgig/apidef#291). 11.0.0 wrote an entry
+only where the operation requires the field differently from the record, so
+everywhere else the type of the request was lost.
+
+### What moves
+
+53 entity goldens change, in 7 of the 18 cases, and no guide does. No golden is
+added or removed, and nothing in one is changed or taken away: 194 entries are
+added, 89 for a create, 95 for an update and 10 for a patch. By what the record
+holds and what the request takes:
+
+| The record holds | The request takes | Entries |
+|---|---|---|
+| a string | a boolean | 62 |
+| a value or null | the same, but no null | 48 |
+| a string | an integer | 30 |
+| an object | a string | 13 |
+| a string | a list | 9 |
+| an object | a boolean | 8 |
+| an object | a list | 6 |
+| a value, never null | the same, or null | 5 |
+| a number | an integer | 4 |
+| a list | an object | 3 |
+| any value | an object | 2 |
+| a string | an object | 2 |
+| an object | any value | 1 |
+| an integer | a string | 1 |
+
+By case: gitlab 113 entries in 19 goldens, github 59 in 22, learnworlds 8 in 4,
+statuspage 6 in 3, shortcut 4 in 3, codatplatform 3 in 1 and cloudsmith 1 in 1.
+
+The first and the third row are gitlab's alone. Its definition answers a flag
+or a count as a string that a request sends as a boolean or an integer:
+`admin_cluster.managed` is a string in the record and a boolean in the update.
+35 of the 48 in the second row are github's.
+
+Each changed file was read as data, before and after: with the added entries
+taken out, all 53 equal the goldens of 11.0.0.
+
+### Verification
+
+- v1 `npm run test-update` rewrote the goldens and their `.gen.aontu` twins,
+  and v1 `npm test` on 11.1.0 then passes 23/23, strictly, with nothing
+  skipped. Before the rewrite it failed on these 53 goldens alone, and go on
+  v0.40.0 failed in the same 7 definitions.
+- On go/v0.40.0, `go vet ./...` is clean and `go test -count=1 ./...` passes,
+  comparing 833 distinct goldens strictly with none skipped.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
