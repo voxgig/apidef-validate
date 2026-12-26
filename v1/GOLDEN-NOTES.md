@@ -1886,3 +1886,19 @@ taken out, all 53 equal the goldens of 11.0.0.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-26 — apidef 11.1.1 and go/v0.40.1
+
+The pins move from 11.1.0 to 11.1.1, and from go/v0.40.0 to go/v0.40.1. No
+golden changes. The release lets a project set keys of its own on an entity
+that has an ancestor (voxgig/apidef#293). It changes a rule of the published
+model schema, which a project's own sources are read with, and nothing apidef
+writes.
+
+### Verification
+
+- v1 `npm test` on 11.1.1 passes 23/23, strictly, with nothing skipped.
+- On go/v0.40.1, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
