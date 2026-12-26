@@ -1902,3 +1902,18 @@ writes.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-26 — apidef 11.2.0 and go/v0.41.0
+
+The pins move from 11.1.1 to 11.2.0, and from go/v0.40.1 to go/v0.41.0. No
+golden changes. The release adds a guide key, `require`, that says once which
+operations of a definition need a credential (voxgig/apidef#276). No guide here
+sets it.
+
+### Verification
+
+- v1 `npm test` on 11.2.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.41.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
