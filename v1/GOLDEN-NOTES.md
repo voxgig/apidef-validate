@@ -1917,3 +1917,30 @@ sets it.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-26 — apidef 11.3.0 and go/v0.42.0
+
+The pins move from 11.2.0 to 11.3.0, and from go/v0.41.0 to go/v0.42.0. The
+release names two more parts of a page, how many pages there are (`pages`) and
+how many records one holds (`size`), and takes a `next` that is an object with
+an `href` or a `url` for the link to the next page (voxgig/sdkgen#936).
+
+28 entity goldens and 6 guides change, each with its `.gen.aontu` twin, in 3
+definitions. All that changes is an entry added to a list's
+`transform: page`:
+
+| Definition | `pages` | `size` | `next` | Lists | Entity goldens |
+|---|---|---|---|---|---|
+| learnworlds | `body.meta.totalPages` | `body.meta.itemsPerPage` | | 28 | 20 |
+| codatplatform | | `body.pageSize` | `body._links.next`, on 5 lists | 7 | 6 |
+| taxonomy | | `body.pageSize` | | 3 | 2 |
+
+No line is removed and no other line is added.
+
+### Verification
+
+- v1 `npm test` on 11.3.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.42.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
