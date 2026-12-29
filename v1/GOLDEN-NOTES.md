@@ -1944,3 +1944,39 @@ No line is removed and no other line is added.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-29 — apidef 11.4.0 and go/v0.43.0
+
+The pins move from 11.3.0 to 11.4.0, and from go/v0.42.0 to go/v0.43.0. The
+release says which fields each endpoint's own request body requires
+(voxgig/apidef#298). A point that lists the names of its JSON body in `bf` now
+lists the required ones in `br`, or `br: false` where the body requires none. A
+field of a form or multipart body that the form requires has `required: true`.
+
+405 entity goldens change, each with its `.gen.aontu` twin, in 13 definitions:
+
+| Definition | Entity goldens | `br` with names | `br: false` | Form fields |
+|---|---|---|---|---|
+| gitlab | 131 | 317 | 88 | 24 |
+| github | 134 | 193 | 102 | |
+| cloudsmith | 65 | 117 | 40 | |
+| statuspage | 18 | 14 | 36 | 1 |
+| shortcut | 21 | 27 | 18 | 1 |
+| learnworlds | 12 | 17 | 8 | |
+| codatplatform | 9 | 4 | 9 | |
+| petstore | 3 | 4 | 3 | |
+| elementdemo | 2 | 4 | 2 | |
+| dingconnect | 5 | 5 | | |
+| solar | 2 | 4 | 1 | |
+| foo | 2 | | 4 | |
+| taxonomy | 1 | 1 | 1 | |
+
+No line is removed, no other line is added, and no guide changes.
+
+### Verification
+
+- v1 `npm test` on 11.4.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.43.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
