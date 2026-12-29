@@ -1980,3 +1980,31 @@ No line is removed, no other line is added, and no guide changes.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-29 — apidef 11.4.1
+
+The npm pin moves from 11.4.0 to 11.4.1. The Go module does not read GraphQL and
+stays at go/v0.43.0. The release corrects the documents and variables of GraphQL
+operations that a server refuses (voxgig/apidef#300): a type without an `id`, a
+union or a list of texts is no longer asked for `{ id }`, a list of input objects
+goes out under its own name, and an argument keeps the default its schema gives.
+
+27 entity goldens change, each with its `.gen.aontu` twin, in the three GraphQL
+definitions:
+
+| Definition | Entity goldens | Documents | Variables under their own name |
+|---|---|---|---|
+| github-2026.08 | 9 | 12 | |
+| linear-2026.08 | 4 | 4 | 2 |
+| shopifystorefront-2026.04 | 14 | 15 | 7 |
+
+The `type` of Linear's `ssoUrlFromEmail`, whose schema gives it a default, is no
+longer required: `r: false`, and its name leaves `select.exist`. No guide changes.
+
+### Verification
+
+- v1 `npm test` on 11.4.1 passes 23/23, strictly, with nothing skipped.
+- `go vet ./...` is clean and `go test ./...` passes; no Go file changes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` moves only the apidef entry.
