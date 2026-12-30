@@ -2008,3 +2008,41 @@ longer required: `r: false`, and its name leaves `select.exist`. No guide change
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` moves only the apidef entry.
+
+## 2026-12-30 — apidef 11.5.0 and go/v0.44.0
+
+The npm pin moves from 11.4.1 to 11.5.0, and the Go pin from go/v0.43.0 to
+go/v0.44.0. A call names its endpoint by the action and the arguments it gives,
+so where two endpoints of one operation asked for the same, a call reached the
+first of them alone. The release gives each of the others an action of its own
+words (voxgig/apidef#303).
+
+10 entity goldens change, each with its `.gen.aontu` twin. 12 endpoints gain an
+action or change the one they had:
+
+| Definition | Operation | Endpoint | Action before | Now |
+|---|---|---|---|---|
+| github-1.1.4 | `full_repository.update` | `PUT /repos/{owner}/{repo}/import` | `import` | `put_import` |
+| github-1.1.4 | `marketplace_purchase.load` | `GET /marketplace_listing/stubbed/accounts/{account_id}` | `account` | `stubbed_account` |
+| gitlab-v4 | `conan.load` | `GET …/conan/v2/conans/…/search` | `search` | `v2_search` |
+| gitlab-v4 | `file.update` | `PUT …/conan/v2/conans/…/files/{file_name}/authorize` | `authorize` | `v2_conans_revisions_authorize` |
+| gitlab-v4 | `import.create` | `POST /api/v4/projects/import/authorize` | `authorize` | `projects_authorize` |
+| linear-2026.08 | `issue.list` | `issueSearch` | | `search` |
+| linear-2026.08 | `issue.load` | `attachmentIssue` | | `attachment` |
+| linear-2026.08 | `release.list` | `releaseSearch` | | `search` |
+| linear-2026.08 | `team.list` | `administrableTeams` | | `administrable` |
+| linear-2026.08 | `team.list` | `archivedTeams` | | `archived` |
+| shopifystorefront-2026.04 | `product.list` | `productRecommendations` | | `recommendations` |
+| shopifystorefront-2026.04 | `string.list` | `productTypes` | | `product_types` |
+
+The endpoints of an operation are in another order where one of them gained an
+action, and the document of such a GraphQL field has the action in its name. No
+guide changes.
+
+### Verification
+
+- v1 `npm test` on 11.5.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.44.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
