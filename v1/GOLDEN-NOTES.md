@@ -2150,3 +2150,42 @@ read as before. No definition here declares `deepObject`.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-30 — apidef 11.9.0 and go/v0.47.0
+
+The pins move from 11.8.0 to 11.9.0, and from go/v0.46.0 to go/v0.47.0. The
+release changes these things:
+
+- A link to a file in what an operation answers is recorded, and switched off
+  where the definition says too little about it (voxgig/apidef#325).
+- One record is read with the properties it inherits (voxgig/apidef#326).
+- A list that a definition describes, composes or lets be `null` is a list
+  (voxgig/apidef#327).
+- What an answer says about its request is not read as the record, and keeps no
+  record in its envelope (voxgig/apidef#328, voxgig/apidef#329 and
+  voxgig/apidef#330).
+- Of two routes that differ only in a format, the second is an action
+  (voxgig/apidef#331).
+- A version without a `v` names no entity (voxgig/apidef#332).
+- An empty requirement without a scheme asks for no credential
+  (voxgig/apidef#333).
+- A record with an id of its own is read whole (voxgig/apidef#334).
+
+The goldens of three definitions change:
+
+- Cloudsmith's three upload endpoints record the `upload_url` they answer, one
+  of them switched off.
+- GitHub's workflow artifact records its `archive_download_url`, and twelve
+  other links to files are written switched off. A repository's stargazers, one
+  of two lists, are a `list` and no longer a `load`.
+- LearnWorlds' `GET /v2/users/{id}/seats`, a list or `null`, is a `list` and no
+  longer a `load`. The role of a user is read with the user's `id` beside it, and
+  no longer as its `user_role` alone.
+
+### Verification
+
+- v1 `npm test` on 11.9.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.47.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
