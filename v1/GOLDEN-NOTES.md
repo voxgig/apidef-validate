@@ -2099,3 +2099,27 @@ No golden changes. The corpus pins guides and entity models, and holds no flows.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-30 — apidef 11.7.0 and go/v0.45.0
+
+The pins move from 11.6.1 to 11.7.0, and from go/v0.44.1 to go/v0.45.0. The
+release changes four things:
+
+- A method named after a dot, as in Slack's `/files.delete`, is an action
+  (voxgig/apidef#310).
+- A blank tag is skipped (voxgig/apidef#311).
+- Large definitions build, and build faster (voxgig/apidef#312).
+- An untagged union that several parents share counts at its least depth in
+  both ports (voxgig/apidef#313).
+
+No golden changes. LearnWorlds has blank tags, and GitLab has paths that end in a
+file name such as `config.json`; both read as before. No `depth` in the goldens
+moves.
+
+### Verification
+
+- v1 `npm test` on 11.7.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.45.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
