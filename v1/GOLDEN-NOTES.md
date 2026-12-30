@@ -2082,3 +2082,20 @@ No document, action name or guide changes. The endpoints of Shopify's
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` moves only the apidef entry.
+
+## 2026-12-30 — apidef 11.6.1 and go/v0.44.1
+
+The pins move from 11.6.0 to 11.6.1, and from go/v0.44.0 to go/v0.44.1. The
+release changes which field an `update` step of a flow writes its mark into
+(voxgig/apidef#307): a free text that the endpoint's body takes, and that every
+route of the step takes and gives back.
+
+No golden changes. The corpus pins guides and entity models, and holds no flows.
+
+### Verification
+
+- v1 `npm test` on 11.6.1 passes 23/23, strictly, with nothing skipped.
+- On go/v0.44.1, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
