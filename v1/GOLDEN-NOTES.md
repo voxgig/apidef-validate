@@ -2123,3 +2123,30 @@ moves.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-30 — apidef 11.8.0 and go/v0.46.0
+
+The pins move from 11.7.0 to 11.8.0, and from go/v0.45.0 to go/v0.46.0. The
+release changes these things:
+
+- A path's second method for an operation has a call of its own
+  (voxgig/apidef#314).
+- A property that refers to a record is not taken for the answer that holds it
+  (voxgig/apidef#316).
+- A form field records the style `deepObject` (voxgig/apidef#318).
+- Schemas that refer to each other in a circle are read whole, in any order of
+  the paths (voxgig/apidef#319 and voxgig/apidef#321).
+- The Go port builds a schema composed of itself, and reads a search at the top
+  of an API as the TypeScript port does (voxgig/apidef#322 and
+  voxgig/apidef#323).
+
+No golden changes. Codat's platform API and Shortcut hold such circles, and both
+read as before. No definition here declares `deepObject`.
+
+### Verification
+
+- v1 `npm test` on 11.8.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.46.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
