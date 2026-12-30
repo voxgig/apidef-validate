@@ -8,6 +8,16 @@ main: kit: entity: customer: {
     acceptsMarketing: {
       h: "Accepts Marketing"
       n: "acceptsMarketing"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates whether the customer has consented to be sent marketing material via email."
       t: "`$BOOLEAN`"
@@ -75,6 +85,19 @@ main: kit: entity: customer: {
       sh: "The number of orders that the customer has made at the store in their lifetime."
       t: "`$ANY`"
     }
+    password: {
+      h: "Password"
+      n: "password"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The login password used by the customer."
+      t: "`$STRING`"
+    }
     phone: {
       h: "Phone"
       n: "phone"
@@ -87,7 +110,7 @@ main: kit: entity: customer: {
       n: "tags"
       r: true
       sh: "A comma separated list of tags that have been added to the customer."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     updatedAt: {
       h: "Updated At"
@@ -223,6 +246,18 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "acceptsMarketing"
+            "email"
+            "firstName"
+            "lastName"
+            "password"
+            "phone"
+          ]
+          br: [
+            "email"
+            "password"
+          ]
           co: {
             id: "POST customerCreate"
             source: "graphql"
@@ -360,6 +395,15 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "acceptsMarketing"
+            "email"
+            "firstName"
+            "lastName"
+            "password"
+            "phone"
+          ]
+          br: false
           co: {
             id: "POST customerUpdate"
             source: "graphql"
@@ -408,6 +452,14 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "activationToken"
+            "password"
+          ]
+          br: [
+            "activationToken"
+            "password"
+          ]
           co: {
             id: "POST customerActivate"
             source: "graphql"
@@ -457,6 +509,14 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "password"
+            "resetToken"
+          ]
+          br: [
+            "password"
+            "resetToken"
+          ]
           co: {
             id: "POST customerReset"
             source: "graphql"

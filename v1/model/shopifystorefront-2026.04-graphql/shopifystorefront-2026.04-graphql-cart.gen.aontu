@@ -5,6 +5,20 @@ main: kit: entity: cart: {
   alias: field: {}
 
   fields: {
+    attributes: {
+      h: "Attributes"
+      n: "attributes"
+      r: false
+      sh: "An array of key-value pairs that contains additional information about the cart."
+      t: "`$ARRAY`"
+    }
+    buyerIdentity: {
+      h: "Buyer Identity"
+      n: "buyerIdentity"
+      r: false
+      sh: "The customer associated with the cart."
+      t: "`$OBJECT`"
+    }
     checkoutUrl: {
       h: "Checkout Url"
       n: "checkoutUrl"
@@ -19,12 +33,47 @@ main: kit: entity: cart: {
       sh: "The date and time when the cart was created."
       t: "`$ANY`"
     }
+    delivery: {
+      h: "Delivery"
+      n: "delivery"
+      r: false
+      sh: "The delivery-related fields for the cart."
+      t: "`$OBJECT`"
+    }
+    discountCodes: {
+      h: "Discount Codes"
+      n: "discountCodes"
+      r: false
+      sh: "The case-insensitive discount codes that the customer added at checkout."
+      t: "`$ARRAY`"
+    }
+    giftCardCodes: {
+      h: "Gift Card Codes"
+      n: "giftCardCodes"
+      r: false
+      sh: "The case-insensitive gift card codes."
+      t: "`$ARRAY`"
+    }
     id: {
       h: "Id"
       n: "id"
       r: true
       sh: "A globally-unique ID."
       t: "`$STRING`"
+    }
+    lines: {
+      h: "Lines"
+      n: "lines"
+      r: false
+      sh: "A list of merchandise lines to add to the cart."
+      t: "`$ARRAY`"
+    }
+    metafields: {
+      h: "Metafields"
+      n: "metafields"
+      r: false
+      sh: "The metafields to associate with this cart."
+      t: "`$ARRAY`"
     }
     note: {
       h: "Note"
@@ -60,6 +109,17 @@ main: kit: entity: cart: {
       name: "create"
       points: [
         {
+          bf: [
+            "attributes"
+            "buyerIdentity"
+            "delivery"
+            "discountCodes"
+            "giftCardCodes"
+            "lines"
+            "metafields"
+            "note"
+          ]
+          br: false
           co: {
             id: "POST cartCreate"
             source: "graphql"
@@ -141,6 +201,120 @@ main: kit: entity: cart: {
       points: [
         {
           co: {
+            id: "POST cartAttributesUpdate"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "attributes"
+                or: "attributes"
+                r: true
+                t: "`$ARRAY`"
+              }
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateAttributesUpdate($attributes: [AttributeInput!]!, $cartId: ID!) { cartAttributesUpdate(attributes: $attributes, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartAttributesUpdate"
+            optype: "mutation"
+            vars: [
+              {
+                from: "attributes"
+                gqltype: "[AttributeInput!]!"
+                name: "attributes"
+              }
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartAttributesUpdate"
+          q: {
+            "$action": "attributes_update"
+            exist: [
+              "attributes"
+              "cart_id"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartAttributesUpdate.cart`"
+          }
+        }
+        {
+          co: {
+            id: "POST cartDeliveryAddressesAdd"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "addresses"
+                or: "addresses"
+                r: true
+                t: "`$ARRAY`"
+              }
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateDeliveryAddressesAdd($addresses: [CartSelectableAddressInput!]!, $cartId: ID!) { cartDeliveryAddressesAdd(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartDeliveryAddressesAdd"
+            optype: "mutation"
+            vars: [
+              {
+                from: "addresses"
+                gqltype: "[CartSelectableAddressInput!]!"
+                name: "addresses"
+              }
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartDeliveryAddressesAdd"
+          q: {
+            "$action": "delivery_addresses_add"
+            exist: [
+              "addresses"
+              "cart_id"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartDeliveryAddressesAdd.cart`"
+          }
+        }
+        {
+          co: {
             id: "POST cartDeliveryAddressesRemove"
             source: "graphql"
             version: 2
@@ -153,7 +327,7 @@ main: kit: entity: cart: {
                 n: "address_id"
                 or: "addressIds"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
               {
                 k: "param"
@@ -198,6 +372,120 @@ main: kit: entity: cart: {
         }
         {
           co: {
+            id: "POST cartDeliveryAddressesReplace"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "addresses"
+                or: "addresses"
+                r: true
+                t: "`$ARRAY`"
+              }
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateDeliveryAddressesReplace($addresses: [CartSelectableAddressInput!]!, $cartId: ID!) { cartDeliveryAddressesReplace(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartDeliveryAddressesReplace"
+            optype: "mutation"
+            vars: [
+              {
+                from: "addresses"
+                gqltype: "[CartSelectableAddressInput!]!"
+                name: "addresses"
+              }
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartDeliveryAddressesReplace"
+          q: {
+            "$action": "delivery_addresses_replace"
+            exist: [
+              "addresses"
+              "cart_id"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartDeliveryAddressesReplace.cart`"
+          }
+        }
+        {
+          co: {
+            id: "POST cartDeliveryAddressesUpdate"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "addresses"
+                or: "addresses"
+                r: true
+                t: "`$ARRAY`"
+              }
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateDeliveryAddressesUpdate($addresses: [CartSelectableAddressUpdateInput!]!, $cartId: ID!) { cartDeliveryAddressesUpdate(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartDeliveryAddressesUpdate"
+            optype: "mutation"
+            vars: [
+              {
+                from: "addresses"
+                gqltype: "[CartSelectableAddressUpdateInput!]!"
+                name: "addresses"
+              }
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartDeliveryAddressesUpdate"
+          q: {
+            "$action": "delivery_addresses_update"
+            exist: [
+              "addresses"
+              "cart_id"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartDeliveryAddressesUpdate.cart`"
+          }
+        }
+        {
+          co: {
             id: "POST cartDiscountCodesUpdate"
             source: "graphql"
             version: 2
@@ -217,7 +505,7 @@ main: kit: entity: cart: {
                 n: "discount_code"
                 or: "discountCodes"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -274,7 +562,7 @@ main: kit: entity: cart: {
                 n: "gift_card_code"
                 or: "giftCardCodes"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -324,7 +612,7 @@ main: kit: entity: cart: {
                 n: "applied_gift_card_id"
                 or: "appliedGiftCardIds"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
               {
                 k: "param"
@@ -388,7 +676,7 @@ main: kit: entity: cart: {
                 n: "gift_card_code"
                 or: "giftCardCodes"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -426,6 +714,63 @@ main: kit: entity: cart: {
         }
         {
           co: {
+            id: "POST cartLinesAdd"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "lines"
+                or: "lines"
+                r: true
+                t: "`$ARRAY`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) { cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartLinesAdd"
+            optype: "mutation"
+            vars: [
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+              {
+                from: "lines"
+                gqltype: "[CartLineInput!]!"
+                name: "lines"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartLinesAdd"
+          q: {
+            "$action": "lines_add"
+            exist: [
+              "cart_id"
+              "lines"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartLinesAdd.cart`"
+          }
+        }
+        {
+          co: {
             id: "POST cartLinesRemove"
             source: "graphql"
             version: 2
@@ -445,7 +790,7 @@ main: kit: entity: cart: {
                 n: "line_id"
                 or: "lineIds"
                 r: true
-                t: "`$STRING`"
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -479,6 +824,63 @@ main: kit: entity: cart: {
           t: {
             req: "`reqdata`"
             res: "`body.data.cartLinesRemove.cart`"
+          }
+        }
+        {
+          co: {
+            id: "POST cartLinesUpdate"
+            source: "graphql"
+            version: 2
+          }
+          cr: "unspecified"
+          g: {
+            params: [
+              {
+                k: "param"
+                n: "cart_id"
+                or: "cartId"
+                r: true
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "lines"
+                or: "lines"
+                r: true
+                t: "`$ARRAY`"
+              }
+            ]
+          }
+          gq: {
+            doc: "mutation CartUpdateLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) { cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartLinesUpdate"
+            optype: "mutation"
+            vars: [
+              {
+                from: "cart_id"
+                gqltype: "ID!"
+                name: "cartId"
+              }
+              {
+                from: "lines"
+                gqltype: "[CartLineUpdateInput!]!"
+                name: "lines"
+              }
+            ]
+          }
+          k: "graphql"
+          m: "POST"
+          o: "cartLinesUpdate"
+          q: {
+            "$action": "lines_update"
+            exist: [
+              "cart_id"
+              "lines"
+            ]
+          }
+          t: {
+            req: "`reqdata`"
+            res: "`body.data.cartLinesUpdate.cart`"
           }
         }
         {
@@ -540,7 +942,7 @@ main: kit: entity: cart: {
         }
         {
           co: {
-            id: "POST cartAttributesUpdate"
+            id: "POST cartSelectedDeliveryOptionsUpdate"
             source: "graphql"
             version: 2
           }
@@ -554,40 +956,61 @@ main: kit: entity: cart: {
                 r: true
                 t: "`$STRING`"
               }
+              {
+                k: "param"
+                n: "selectedDeliveryOptions"
+                or: "selectedDeliveryOptions"
+                r: true
+                t: "`$ARRAY`"
+              }
             ]
           }
           gq: {
-            doc: "mutation CartUpdateAttributesUpdate($attributes: [AttributeInput!]!, $cartId: ID!) { cartAttributesUpdate(attributes: $attributes, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartAttributesUpdate"
+            doc: "mutation CartUpdateSelectedDeliveryOptionsUpdate($cartId: ID!, $selectedDeliveryOptions: [CartSelectedDeliveryOptionInput!]!) { cartSelectedDeliveryOptionsUpdate(cartId: $cartId, selectedDeliveryOptions: $selectedDeliveryOptions) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
+            field: "cartSelectedDeliveryOptionsUpdate"
             optype: "mutation"
             vars: [
-              {
-                from: "attributes"
-                gqltype: "[AttributeInput!]!"
-                name: "attributes"
-              }
               {
                 from: "cart_id"
                 gqltype: "ID!"
                 name: "cartId"
               }
+              {
+                from: "selectedDeliveryOptions"
+                gqltype: "[CartSelectedDeliveryOptionInput!]!"
+                name: "selectedDeliveryOptions"
+              }
             ]
           }
           k: "graphql"
           m: "POST"
-          o: "cartAttributesUpdate"
+          o: "cartSelectedDeliveryOptionsUpdate"
           q: {
-            "$action": "attributes_update"
+            "$action": "selected_delivery_options_update"
             exist: [
               "cart_id"
+              "selectedDeliveryOptions"
             ]
           }
           t: {
             req: "`reqdata`"
-            res: "`body.data.cartAttributesUpdate.cart`"
+            res: "`body.data.cartSelectedDeliveryOptionsUpdate.cart`"
           }
         }
         {
+          bf: [
+            "address1"
+            "address2"
+            "city"
+            "company"
+            "country"
+            "firstName"
+            "lastName"
+            "phone"
+            "province"
+            "zip"
+          ]
+          br: false
           co: {
             id: "POST cartBillingAddressUpdate"
             source: "graphql"
@@ -637,6 +1060,15 @@ main: kit: entity: cart: {
           }
         }
         {
+          bf: [
+            "companyLocationId"
+            "countryCode"
+            "customerAccessToken"
+            "email"
+            "phone"
+            "preferences"
+          ]
+          br: false
           co: {
             id: "POST cartBuyerIdentityUpdate"
             source: "graphql"
@@ -730,251 +1162,16 @@ main: kit: entity: cart: {
           }
         }
         {
-          co: {
-            id: "POST cartDeliveryAddressesAdd"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateDeliveryAddressesAdd($addresses: [CartSelectableAddressInput!]!, $cartId: ID!) { cartDeliveryAddressesAdd(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartDeliveryAddressesAdd"
-            optype: "mutation"
-            vars: [
-              {
-                from: "addresses"
-                gqltype: "[CartSelectableAddressInput!]!"
-                name: "addresses"
-              }
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartDeliveryAddressesAdd"
-          q: {
-            "$action": "delivery_addresses_add"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartDeliveryAddressesAdd.cart`"
-          }
-        }
-        {
-          co: {
-            id: "POST cartDeliveryAddressesReplace"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateDeliveryAddressesReplace($addresses: [CartSelectableAddressInput!]!, $cartId: ID!) { cartDeliveryAddressesReplace(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartDeliveryAddressesReplace"
-            optype: "mutation"
-            vars: [
-              {
-                from: "addresses"
-                gqltype: "[CartSelectableAddressInput!]!"
-                name: "addresses"
-              }
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartDeliveryAddressesReplace"
-          q: {
-            "$action": "delivery_addresses_replace"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartDeliveryAddressesReplace.cart`"
-          }
-        }
-        {
-          co: {
-            id: "POST cartDeliveryAddressesUpdate"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateDeliveryAddressesUpdate($addresses: [CartSelectableAddressUpdateInput!]!, $cartId: ID!) { cartDeliveryAddressesUpdate(addresses: $addresses, cartId: $cartId) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartDeliveryAddressesUpdate"
-            optype: "mutation"
-            vars: [
-              {
-                from: "addresses"
-                gqltype: "[CartSelectableAddressUpdateInput!]!"
-                name: "addresses"
-              }
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartDeliveryAddressesUpdate"
-          q: {
-            "$action": "delivery_addresses_update"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartDeliveryAddressesUpdate.cart`"
-          }
-        }
-        {
-          co: {
-            id: "POST cartLinesAdd"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateLinesAdd($cartId: ID!, $lines: [CartLineInput!]!) { cartLinesAdd(cartId: $cartId, lines: $lines) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartLinesAdd"
-            optype: "mutation"
-            vars: [
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-              {
-                from: "lines"
-                gqltype: "[CartLineInput!]!"
-                name: "lines"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartLinesAdd"
-          q: {
-            "$action": "lines_add"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartLinesAdd.cart`"
-          }
-        }
-        {
-          co: {
-            id: "POST cartLinesUpdate"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateLinesUpdate($cartId: ID!, $lines: [CartLineUpdateInput!]!) { cartLinesUpdate(cartId: $cartId, lines: $lines) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartLinesUpdate"
-            optype: "mutation"
-            vars: [
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-              {
-                from: "lines"
-                gqltype: "[CartLineUpdateInput!]!"
-                name: "lines"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartLinesUpdate"
-          q: {
-            "$action": "lines_update"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartLinesUpdate.cart`"
-          }
-        }
-        {
+          bf: [
+            "amount"
+            "directPaymentMethod"
+            "freePaymentMethod"
+            "sourceIdentifier"
+            "walletPaymentMethod"
+          ]
+          br: [
+            "amount"
+          ]
           co: {
             id: "POST cartPaymentUpdate"
             source: "graphql"
@@ -1065,55 +1262,6 @@ main: kit: entity: cart: {
           t: {
             req: "`reqdata`"
             res: "`body.data.cartRemovePersonalData.cart`"
-          }
-        }
-        {
-          co: {
-            id: "POST cartSelectedDeliveryOptionsUpdate"
-            source: "graphql"
-            version: 2
-          }
-          cr: "unspecified"
-          g: {
-            params: [
-              {
-                k: "param"
-                n: "cart_id"
-                or: "cartId"
-                r: true
-                t: "`$STRING`"
-              }
-            ]
-          }
-          gq: {
-            doc: "mutation CartUpdateSelectedDeliveryOptionsUpdate($cartId: ID!, $selectedDeliveryOptions: [CartSelectedDeliveryOptionInput!]!) { cartSelectedDeliveryOptionsUpdate(cartId: $cartId, selectedDeliveryOptions: $selectedDeliveryOptions) { cart { ...CartFields } } } fragment CartFields on Cart { checkoutUrl createdAt id note totalQuantity updatedAt }"
-            field: "cartSelectedDeliveryOptionsUpdate"
-            optype: "mutation"
-            vars: [
-              {
-                from: "cart_id"
-                gqltype: "ID!"
-                name: "cartId"
-              }
-              {
-                from: "selectedDeliveryOptions"
-                gqltype: "[CartSelectedDeliveryOptionInput!]!"
-                name: "selectedDeliveryOptions"
-              }
-            ]
-          }
-          k: "graphql"
-          m: "POST"
-          o: "cartSelectedDeliveryOptionsUpdate"
-          q: {
-            "$action": "selected_delivery_options_update"
-            exist: [
-              "cart_id"
-            ]
-          }
-          t: {
-            req: "`reqdata`"
-            res: "`body.data.cartSelectedDeliveryOptionsUpdate.cart`"
           }
         }
       ]

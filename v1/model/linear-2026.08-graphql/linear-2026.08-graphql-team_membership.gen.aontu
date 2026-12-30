@@ -22,6 +22,12 @@ main: kit: entity: team_membership: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -29,6 +35,16 @@ main: kit: entity: team_membership: {
     owner: {
       h: "Owner"
       n: "owner"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the user is an owner of the team."
       t: "`$BOOLEAN`"
@@ -36,6 +52,16 @@ main: kit: entity: team_membership: {
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of this team in the user's personal team list."
       t: "`$NUMBER`"
@@ -46,6 +72,19 @@ main: kit: entity: team_membership: {
       r: false
       sh: "The team that the membership is associated with."
       t: "`$OBJECT`"
+    }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the team associated with the membership."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -61,6 +100,19 @@ main: kit: entity: team_membership: {
       sh: "The user that the membership is associated with."
       t: "`$OBJECT`"
     }
+    userId: {
+      h: "User Id"
+      n: "userId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the user associated with the membership."
+      t: "`$STRING`"
+    }
   }
 
   id: {
@@ -74,6 +126,17 @@ main: kit: entity: team_membership: {
       name: "create"
       points: [
         {
+          bf: [
+            "id"
+            "owner"
+            "sortOrder"
+            "teamId"
+            "userId"
+          ]
+          br: [
+            "teamId"
+            "userId"
+          ]
           co: {
             id: "POST teamMembershipCreate"
             source: "graphql"
@@ -154,7 +217,7 @@ main: kit: entity: team_membership: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -323,6 +386,11 @@ main: kit: entity: team_membership: {
       name: "update"
       points: [
         {
+          bf: [
+            "owner"
+            "sortOrder"
+          ]
+          br: false
           co: {
             id: "POST teamMembershipUpdate"
             source: "graphql"

@@ -54,6 +54,34 @@ main: kit: entity: user_setting: {
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
     }
+    notificationCategoryPreferences: {
+      h: "Notification Category Preferences"
+      n: "notificationCategoryPreferences"
+      r: false
+      sh: "The user's notification category preferences."
+      t: "`$OBJECT`"
+    }
+    notificationChannelPreferences: {
+      h: "Notification Channel Preferences"
+      n: "notificationChannelPreferences"
+      r: false
+      sh: "The user's notification channel preferences."
+      t: "`$OBJECT`"
+    }
+    notificationDeliveryPreferences: {
+      h: "Notification Delivery Preferences"
+      n: "notificationDeliveryPreferences"
+      r: false
+      sh: "The user's notification delivery preferences."
+      t: "`$OBJECT`"
+    }
+    settings: {
+      h: "Settings"
+      n: "settings"
+      r: false
+      sh: "The user's settings."
+      t: "`$ANY`"
+    }
     showFullUserNames: {
       h: "Show Full User Names"
       n: "showFullUserNames"
@@ -64,6 +92,12 @@ main: kit: entity: user_setting: {
     subscribedToChangelog: {
       h: "Subscribed To Changelog"
       n: "subscribedToChangelog"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this user is subscribed to receive changelog emails about Linear product updates."
       t: "`$BOOLEAN`"
@@ -71,13 +105,32 @@ main: kit: entity: user_setting: {
     subscribedToDPA: {
       h: "Subscribed To Dpa"
       n: "subscribedToDPA"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this user is subscribed to receive Data Processing Agreement (DPA) related emails."
+      t: "`$BOOLEAN`"
+    }
+    subscribedToGeneralMarketingCommunications: {
+      h: "Subscribed To General Marketing Communications"
+      n: "subscribedToGeneralMarketingCommunications"
+      r: false
+      sh: "Whether this user is subscribed to general marketing communications or not."
       t: "`$BOOLEAN`"
     }
     subscribedToInviteAccepted: {
       h: "Subscribed To Invite Accepted"
       n: "subscribedToInviteAccepted"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this user is subscribed to receive email notifications when their workspace invitations are accepted."
       t: "`$BOOLEAN`"
@@ -85,6 +138,12 @@ main: kit: entity: user_setting: {
     subscribedToPrivacyLegalUpdates: {
       h: "Subscribed To Privacy Legal Updates"
       n: "subscribedToPrivacyLegalUpdates"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this user is subscribed to receive emails about privacy policy and legal updates."
       t: "`$BOOLEAN`"
@@ -94,6 +153,13 @@ main: kit: entity: user_setting: {
       n: "updatedAt"
       r: true
       sh: "The last time at which the entity was meaningfully updated."
+      t: "`$ANY`"
+    }
+    usageWarningHistory: {
+      h: "Usage Warning History"
+      n: "usageWarningHistory"
+      r: false
+      sh: "[Internal] The user's usage warning history."
       t: "`$ANY`"
     }
     user: {
@@ -129,14 +195,14 @@ main: kit: entity: user_setting: {
                 n: "category"
                 or: "category"
                 r: true
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
               {
                 k: "param"
                 n: "channel"
                 or: "channel"
                 r: true
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
               {
                 k: "param"
@@ -216,6 +282,21 @@ main: kit: entity: user_setting: {
       name: "update"
       points: [
         {
+          bf: [
+            "feedLastSeenTime"
+            "feedSummarySchedule"
+            "notificationCategoryPreferences"
+            "notificationChannelPreferences"
+            "notificationDeliveryPreferences"
+            "settings"
+            "subscribedToChangelog"
+            "subscribedToDPA"
+            "subscribedToGeneralMarketingCommunications"
+            "subscribedToInviteAccepted"
+            "subscribedToPrivacyLegalUpdates"
+            "usageWarningHistory"
+          ]
+          br: false
           co: {
             id: "POST userSettingsUpdate"
             source: "graphql"

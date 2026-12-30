@@ -50,6 +50,12 @@ main: kit: entity: organization_invite: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -85,9 +91,28 @@ main: kit: entity: organization_invite: {
     role: {
       h: "Role"
       n: "role"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The workspace role (admin, member, guest, or owner) that the invitee will receive upon accepting the invite."
       t: "`$STRING`"
+    }
+    teamIds: {
+      h: "Team Ids"
+      n: "teamIds"
+      op: {
+        update: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The teams that the user has been invited to."
+      t: "`$ARRAY`"
     }
     updatedAt: {
       h: "Updated At"
@@ -109,6 +134,16 @@ main: kit: entity: organization_invite: {
       name: "create"
       points: [
         {
+          bf: [
+            "email"
+            "id"
+            "metadata"
+            "role"
+            "teamIds"
+          ]
+          br: [
+            "email"
+          ]
           co: {
             id: "POST organizationInviteCreate"
             source: "graphql"
@@ -189,7 +224,7 @@ main: kit: entity: organization_invite: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -346,6 +381,12 @@ main: kit: entity: organization_invite: {
       name: "update"
       points: [
         {
+          bf: [
+            "teamIds"
+          ]
+          br: [
+            "teamIds"
+          ]
           co: {
             id: "POST organizationInviteUpdate"
             source: "graphql"

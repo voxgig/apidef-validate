@@ -19,6 +19,27 @@ main: kit: entity: attachment: {
       sh: "The body data of the attachment, if any."
       t: "`$STRING`"
     }
+    commentBody: {
+      h: "Comment Body"
+      n: "commentBody"
+      r: false
+      sh: "Create a linked comment with markdown body."
+      t: "`$STRING`"
+    }
+    commentBodyData: {
+      h: "Comment Body Data"
+      n: "commentBodyData"
+      r: false
+      sh: "[Internal] Create a linked comment with Prosemirror body."
+      t: "`$ANY`"
+    }
+    createAsUser: {
+      h: "Create As User"
+      n: "createAsUser"
+      r: false
+      sh: "Create attachment as a user with the provided name."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -33,6 +54,13 @@ main: kit: entity: attachment: {
       sh: "The creator of the attachment."
       t: "`$OBJECT`"
     }
+    displayIconUrl: {
+      h: "Display Icon Url"
+      n: "displayIconUrl"
+      r: false
+      sh: "Provide an external user avatar URL."
+      t: "`$STRING`"
+    }
     externalUserCreator: {
       h: "External User Creator"
       n: "externalUserCreator"
@@ -43,13 +71,32 @@ main: kit: entity: attachment: {
     groupBySource: {
       h: "Group By Source"
       n: "groupBySource"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether attachments from the same source application should be visually grouped together in the Linear issue detail view."
       t: "`$BOOLEAN`"
     }
+    iconUrl: {
+      h: "Icon Url"
+      n: "iconUrl"
+      r: false
+      sh: "An icon url to display with the attachment."
+      t: "`$STRING`"
+    }
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -61,9 +108,32 @@ main: kit: entity: attachment: {
       sh: "The issue this attachment belongs to."
       t: "`$OBJECT`"
     }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The issue to associate the attachment with."
+      t: "`$STRING`"
+    }
     metadata: {
       h: "Metadata"
       n: "metadata"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "Integration-specific metadata for this attachment."
       t: "`$ANY`"
@@ -130,6 +200,25 @@ main: kit: entity: attachment: {
       name: "create"
       points: [
         {
+          bf: [
+            "commentBody"
+            "commentBodyData"
+            "createAsUser"
+            "displayIconUrl"
+            "groupBySource"
+            "iconUrl"
+            "id"
+            "issueId"
+            "metadata"
+            "subtitle"
+            "title"
+            "url"
+          ]
+          br: [
+            "issueId"
+            "title"
+            "url"
+          ]
           co: {
             id: "POST attachmentCreate"
             source: "graphql"
@@ -210,7 +299,7 @@ main: kit: entity: attachment: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
               {
                 k: "param"
@@ -307,6 +396,13 @@ main: kit: entity: attachment: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -331,7 +427,7 @@ main: kit: entity: attachment: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -1006,7 +1102,7 @@ main: kit: entity: attachment: {
                 n: "link_kind"
                 or: "linkKind"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
               {
                 k: "param"
@@ -1760,6 +1856,15 @@ main: kit: entity: attachment: {
           }
         }
         {
+          bf: [
+            "iconUrl"
+            "metadata"
+            "subtitle"
+            "title"
+          ]
+          br: [
+            "title"
+          ]
           co: {
             id: "POST attachmentUpdate"
             source: "graphql"

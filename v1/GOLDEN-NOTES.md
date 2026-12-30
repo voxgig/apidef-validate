@@ -2046,3 +2046,39 @@ guide changes.
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-30 — apidef 11.6.0
+
+The npm pin moves from 11.5.0 to 11.6.0. The Go pin stays at go/v0.44.0, since
+only the TypeScript port reads GraphQL. The model of a GraphQL API now says what
+the input object of a request holds (voxgig/apidef#302), and a list of texts or
+numbers is a list (voxgig/apidef#305).
+
+154 entity goldens change, each with its `.gen.aontu` twin, all of them in the
+three GraphQL models:
+
+| Definition | Goldens | Fields | Endpoints with `bf` | with names in `br` |
+|---|---|---|---|---|
+| github-2026.08 | 59 of 65 | 1,055 → 1,232 | 214 of 244 | 206 |
+| linear-2026.08 | 76 of 86 | 1,400 → 1,619 | 135 of 456 | 74 |
+| shopifystorefront-2026.04 | 19 of 24 | 140 → 163 | 13 of 68 | 7 |
+
+- An endpoint whose input object is the whole request names the fields of that
+  object in `bf`, and the ones it requires in `br`.
+- An entity gains the fields that only its `create` or `update` sends, such as
+  `teamId` of Linear's `issue`.
+- Every other input object, such as the `filter` of a list, is an argument of its
+  endpoint, of the type `$OBJECT`.
+- A field or an argument that the schema declares as a list is `$ARRAY`. It had the
+  type of one item.
+
+No document, action name or guide changes. The endpoints of Shopify's
+`cart.update` are in another order; each has an action of its own.
+
+### Verification
+
+- v1 `npm test` on 11.6.0 passes 23/23, strictly, with nothing skipped.
+- `go vet ./...` is clean and `go test ./...` passes; no Go file changes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` moves only the apidef entry.

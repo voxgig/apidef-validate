@@ -29,6 +29,12 @@ main: kit: entity: integration_template: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -40,12 +46,38 @@ main: kit: entity: integration_template: {
       sh: "The integration that the template is associated with."
       t: "`$OBJECT`"
     }
+    integrationId: {
+      h: "Integration Id"
+      n: "integrationId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the integration."
+      t: "`$STRING`"
+    }
     template: {
       h: "Template"
       n: "template"
       r: false
       sh: "The template that the integration is associated with."
       t: "`$OBJECT`"
+    }
+    templateId: {
+      h: "Template Id"
+      n: "templateId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the template."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -67,6 +99,16 @@ main: kit: entity: integration_template: {
       name: "create"
       points: [
         {
+          bf: [
+            "foreignEntityId"
+            "id"
+            "integrationId"
+            "templateId"
+          ]
+          br: [
+            "integrationId"
+            "templateId"
+          ]
           co: {
             id: "POST integrationTemplateCreate"
             source: "graphql"
@@ -147,7 +189,7 @@ main: kit: entity: integration_template: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }

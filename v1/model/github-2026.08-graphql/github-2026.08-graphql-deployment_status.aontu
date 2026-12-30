@@ -5,6 +5,20 @@ main: kit: entity: deployment_status: {
   alias: field: {}
 
   fields: {
+    autoInactive: {
+      h: "Auto Inactive"
+      n: "autoInactive"
+      r: false
+      sh: "Adds a new inactive status to all non-transient, non-production environment deployments with the same repository and environment name as the created status's deployment."
+      t: "`$BOOLEAN`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -18,6 +32,19 @@ main: kit: entity: deployment_status: {
       r: false
       sh: "Identifies the deployment associated with status."
       t: "`$OBJECT`"
+    }
+    deploymentId: {
+      h: "Deployment Id"
+      n: "deploymentId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the deployment."
+      t: "`$STRING`"
     }
     description: {
       h: "Description"
@@ -36,6 +63,12 @@ main: kit: entity: deployment_status: {
     environmentUrl: {
       h: "Environment Url"
       n: "environmentUrl"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "Identifies the environment URL of the deployment."
       t: "`$ANY`"
@@ -50,6 +83,12 @@ main: kit: entity: deployment_status: {
     logUrl: {
       h: "Log Url"
       n: "logUrl"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "Identifies the log URL of the deployment."
       t: "`$ANY`"
@@ -81,6 +120,20 @@ main: kit: entity: deployment_status: {
       name: "create"
       points: [
         {
+          bf: [
+            "autoInactive"
+            "clientMutationId"
+            "deploymentId"
+            "description"
+            "environment"
+            "environmentUrl"
+            "logUrl"
+            "state"
+          ]
+          br: [
+            "deploymentId"
+            "state"
+          ]
           co: {
             id: "POST createDeploymentStatus"
             source: "graphql"

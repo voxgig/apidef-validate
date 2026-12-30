@@ -15,6 +15,12 @@ main: kit: entity: git_automation_target_branch: {
     branchPattern: {
       h: "Branch Pattern"
       n: "branchPattern"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The branch name or pattern to match against pull request target branches."
       t: "`$STRING`"
@@ -29,6 +35,12 @@ main: kit: entity: git_automation_target_branch: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -36,6 +48,16 @@ main: kit: entity: git_automation_target_branch: {
     isRegex: {
       h: "Is Regex"
       n: "isRegex"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the branch pattern should be interpreted as a regular expression."
       t: "`$BOOLEAN`"
@@ -46,6 +68,19 @@ main: kit: entity: git_automation_target_branch: {
       r: false
       sh: "The team that this target branch definition belongs to."
       t: "`$OBJECT`"
+    }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The team associated with the Git target branch automation."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -67,6 +102,16 @@ main: kit: entity: git_automation_target_branch: {
       name: "create"
       points: [
         {
+          bf: [
+            "branchPattern"
+            "id"
+            "isRegex"
+            "teamId"
+          ]
+          br: [
+            "branchPattern"
+            "teamId"
+          ]
           co: {
             id: "POST gitAutomationTargetBranchCreate"
             source: "graphql"
@@ -147,6 +192,11 @@ main: kit: entity: git_automation_target_branch: {
       name: "update"
       points: [
         {
+          bf: [
+            "branchPattern"
+            "isRegex"
+          ]
+          br: false
           co: {
             id: "POST gitAutomationTargetBranchUpdate"
             source: "graphql"

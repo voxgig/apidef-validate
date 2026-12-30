@@ -5,6 +5,26 @@ main: kit: entity: sponsors_tier: {
   alias: field: {}
 
   fields: {
+    amount: {
+      h: "Amount"
+      n: "amount"
+      op: {
+        create: {
+          req: true
+          type: "`$INTEGER`"
+        }
+      }
+      r: false
+      sh: "The value of the new tier in US dollars."
+      t: "`$INTEGER`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     closestLesserValueTier: {
       h: "Closest Lesser Value Tier"
       n: "closestLesserValueTier"
@@ -54,6 +74,13 @@ main: kit: entity: sponsors_tier: {
       sh: "Whether this tier is only for use with one-time sponsorships."
       t: "`$BOOLEAN`"
     }
+    isRecurring: {
+      h: "Is Recurring"
+      n: "isRecurring"
+      r: false
+      sh: "Whether sponsorships using this tier should happen monthly/yearly or just once."
+      t: "`$BOOLEAN`"
+    }
     monthlyPriceInCents: {
       h: "Monthly Price In Cents"
       n: "monthlyPriceInCents"
@@ -75,6 +102,48 @@ main: kit: entity: sponsors_tier: {
       sh: "The name of the tier."
       t: "`$STRING`"
     }
+    publish: {
+      h: "Publish"
+      n: "publish"
+      r: false
+      sh: "Whether to make the tier available immediately for sponsors to choose."
+      t: "`$BOOLEAN`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      r: false
+      sh: "Optional ID of the private repository that sponsors at this tier should gain read-only access to."
+      t: "`$STRING`"
+    }
+    repositoryName: {
+      h: "Repository Name"
+      n: "repositoryName"
+      r: false
+      sh: "Optional name of the private repository that sponsors at this tier should gain read-only access to."
+      t: "`$STRING`"
+    }
+    repositoryOwnerLogin: {
+      h: "Repository Owner Login"
+      n: "repositoryOwnerLogin"
+      r: false
+      sh: "Optional login of the organization owner of the private repository that sponsors at this tier should gain read-only access to."
+      t: "`$STRING`"
+    }
+    sponsorableId: {
+      h: "Sponsorable Id"
+      n: "sponsorableId"
+      r: false
+      sh: "The ID of the user or organization who owns the GitHub Sponsors profile."
+      t: "`$STRING`"
+    }
+    sponsorableLogin: {
+      h: "Sponsorable Login"
+      n: "sponsorableLogin"
+      r: false
+      sh: "The username of the user or organization who owns the GitHub Sponsors profile."
+      t: "`$STRING`"
+    }
     sponsorsListing: {
       h: "Sponsors Listing"
       n: "sponsorsListing"
@@ -89,6 +158,13 @@ main: kit: entity: sponsors_tier: {
       sh: "Identifies the date and time when the object was last updated."
       t: "`$ANY`"
     }
+    welcomeMessage: {
+      h: "Welcome Message"
+      n: "welcomeMessage"
+      r: false
+      sh: "Optional message new sponsors at this tier will receive."
+      t: "`$STRING`"
+    }
   }
 
   id: {
@@ -102,6 +178,23 @@ main: kit: entity: sponsors_tier: {
       name: "create"
       points: [
         {
+          bf: [
+            "amount"
+            "clientMutationId"
+            "description"
+            "isRecurring"
+            "publish"
+            "repositoryId"
+            "repositoryName"
+            "repositoryOwnerLogin"
+            "sponsorableId"
+            "sponsorableLogin"
+            "welcomeMessage"
+          ]
+          br: [
+            "amount"
+            "description"
+          ]
           co: {
             id: "POST createSponsorsTier"
             source: "graphql"
@@ -129,6 +222,14 @@ main: kit: entity: sponsors_tier: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "sponsorId"
+            "sponsorLogin"
+            "sponsorableId"
+            "sponsorableLogin"
+          ]
+          br: false
           co: {
             id: "POST cancelSponsorship"
             source: "graphql"
@@ -159,6 +260,13 @@ main: kit: entity: sponsors_tier: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "tierId"
+          ]
+          br: [
+            "tierId"
+          ]
           co: {
             id: "POST publishSponsorsTier"
             source: "graphql"
@@ -189,6 +297,13 @@ main: kit: entity: sponsors_tier: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "tierId"
+          ]
+          br: [
+            "tierId"
+          ]
           co: {
             id: "POST retireSponsorsTier"
             source: "graphql"

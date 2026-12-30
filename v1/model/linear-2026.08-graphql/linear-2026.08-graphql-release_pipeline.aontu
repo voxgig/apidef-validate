@@ -22,6 +22,16 @@ main: kit: entity: release_pipeline: {
     autoGenerateReleaseNotesOnCompletion: {
       h: "Auto Generate Release Notes On Completion"
       n: "autoGenerateReleaseNotesOnCompletion"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether to automatically generate a release note when a release is completed."
       t: "`$BOOLEAN`"
@@ -36,6 +46,12 @@ main: kit: entity: release_pipeline: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -43,13 +59,33 @@ main: kit: entity: release_pipeline: {
     includePathPatterns: {
       h: "Include Path Patterns"
       n: "includePathPatterns"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "Glob patterns to filter commits by file path."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     isProduction: {
       h: "Is Production"
       n: "isProduction"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this pipeline targets a production environment."
       t: "`$BOOLEAN`"
@@ -64,6 +100,12 @@ main: kit: entity: release_pipeline: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the pipeline."
       t: "`$STRING`"
@@ -78,6 +120,16 @@ main: kit: entity: release_pipeline: {
     rolloverIssuesOnCompletion: {
       h: "Rollover Issues On Completion"
       n: "rolloverIssuesOnCompletion"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether completing a scheduled release moves its open issues to the next release."
       t: "`$BOOLEAN`"
@@ -85,9 +137,26 @@ main: kit: entity: release_pipeline: {
     slugId: {
       h: "Slug Id"
       n: "slugId"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The pipeline's unique slug identifier, used in URLs and for lookup by human-readable identifier instead of UUID."
       t: "`$STRING`"
+    }
+    teamIds: {
+      h: "Team Ids"
+      n: "teamIds"
+      r: false
+      sh: "The identifiers of the teams this pipeline is associated with."
+      t: "`$ARRAY`"
     }
     trashed: {
       h: "Trashed"
@@ -99,6 +168,16 @@ main: kit: entity: release_pipeline: {
     type: {
       h: "Type"
       n: "type"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The type of the pipeline, which determines how releases are created and managed."
       t: "`$STRING`"
@@ -130,6 +209,20 @@ main: kit: entity: release_pipeline: {
       name: "create"
       points: [
         {
+          bf: [
+            "autoGenerateReleaseNotesOnCompletion"
+            "id"
+            "includePathPatterns"
+            "isProduction"
+            "name"
+            "rolloverIssuesOnCompletion"
+            "slugId"
+            "teamIds"
+            "type"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST releasePipelineCreate"
             source: "graphql"
@@ -186,6 +279,13 @@ main: kit: entity: release_pipeline: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -210,7 +310,14 @@ main: kit: entity: release_pipeline: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -377,6 +484,17 @@ main: kit: entity: release_pipeline: {
       name: "update"
       points: [
         {
+          bf: [
+            "autoGenerateReleaseNotesOnCompletion"
+            "includePathPatterns"
+            "isProduction"
+            "name"
+            "rolloverIssuesOnCompletion"
+            "slugId"
+            "teamIds"
+            "type"
+          ]
+          br: false
           co: {
             id: "POST releasePipelineUpdate"
             source: "graphql"

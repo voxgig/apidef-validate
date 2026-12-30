@@ -5,12 +5,39 @@ main: kit: entity: check_run: {
   alias: field: {}
 
   fields: {
+    actions: {
+      h: "Actions"
+      n: "actions"
+      r: false
+      sh: "Possible further actions the integrator can perform, which a user may trigger."
+      t: "`$ARRAY`"
+    }
+    checkRunId: {
+      h: "Check Run Id"
+      n: "checkRunId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node of the check."
+      t: "`$STRING`"
+    }
     checkSuite: {
       h: "Check Suite"
       n: "checkSuite"
       r: false
       sh: "The check suite that this run is a part of."
       t: "`$OBJECT`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
     }
     completedAt: {
       h: "Completed At"
@@ -54,6 +81,19 @@ main: kit: entity: check_run: {
       sh: "A reference for the check run on the integrator's system."
       t: "`$STRING`"
     }
+    headSha: {
+      h: "Head Sha"
+      n: "headSha"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      sh: "The SHA of the head commit."
+      t: "`$ANY`"
+    }
     id: {
       h: "Id"
       n: "id"
@@ -71,9 +111,22 @@ main: kit: entity: check_run: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the check for this check run."
       t: "`$STRING`"
+    }
+    output: {
+      h: "Output"
+      n: "output"
+      r: false
+      sh: "Descriptive details about the run."
+      t: "`$OBJECT`"
     }
     permalink: {
       h: "Permalink"
@@ -88,6 +141,23 @@ main: kit: entity: check_run: {
       r: false
       sh: "The repository associated with this check run."
       t: "`$OBJECT`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the repository."
+      t: "`$STRING`"
     }
     resourcePath: {
       h: "Resource Path"
@@ -106,6 +176,16 @@ main: kit: entity: check_run: {
     status: {
       h: "Status"
       n: "status"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The current status of the check run."
       t: "`$STRING`"
@@ -151,6 +231,25 @@ main: kit: entity: check_run: {
       name: "create"
       points: [
         {
+          bf: [
+            "actions"
+            "clientMutationId"
+            "completedAt"
+            "conclusion"
+            "detailsUrl"
+            "externalId"
+            "headSha"
+            "name"
+            "output"
+            "repositoryId"
+            "startedAt"
+            "status"
+          ]
+          br: [
+            "headSha"
+            "name"
+            "repositoryId"
+          ]
           co: {
             id: "POST createCheckRun"
             source: "graphql"
@@ -183,6 +282,24 @@ main: kit: entity: check_run: {
       name: "update"
       points: [
         {
+          bf: [
+            "actions"
+            "checkRunId"
+            "clientMutationId"
+            "completedAt"
+            "conclusion"
+            "detailsUrl"
+            "externalId"
+            "name"
+            "output"
+            "repositoryId"
+            "startedAt"
+            "status"
+          ]
+          br: [
+            "checkRunId"
+            "repositoryId"
+          ]
           co: {
             id: "POST updateCheckRun"
             source: "graphql"

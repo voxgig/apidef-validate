@@ -12,6 +12,27 @@ main: kit: entity: sponsors_listing: {
       sh: "The name of the country or region with the maintainer's bank account or fiscal host."
       t: "`$STRING`"
     }
+    billingCountryOrRegionCode: {
+      h: "Billing Country Or Region Code"
+      n: "billingCountryOrRegionCode"
+      r: false
+      sh: "The country or region where the sponsorable's bank account is located."
+      t: "`$STRING`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    contactEmail: {
+      h: "Contact Email"
+      n: "contactEmail"
+      r: false
+      sh: "The email address we should use to contact you about the GitHub Sponsors profile being created."
+      t: "`$STRING`"
+    }
     contactEmailAddress: {
       h: "Contact Email Address"
       n: "contactEmailAddress"
@@ -47,9 +68,29 @@ main: kit: entity: sponsors_listing: {
       sh: "The fiscal host used for payments, if any."
       t: "`$OBJECT`"
     }
+    fiscalHostLogin: {
+      h: "Fiscal Host Login"
+      n: "fiscalHostLogin"
+      r: false
+      sh: "The username of the supported fiscal host's GitHub organization, if you want to receive sponsorship payouts through a fiscal host rather than directly to a bank account."
+      t: "`$STRING`"
+    }
+    fiscallyHostedProjectProfileUrl: {
+      h: "Fiscally Hosted Project Profile Url"
+      n: "fiscallyHostedProjectProfileUrl"
+      r: false
+      sh: "The URL for your profile page on the fiscal host's website, e.g., https://opencollective.com/babel or https://numfocus.org/project/bokeh."
+      t: "`$STRING`"
+    }
     fullDescription: {
       h: "Full Description"
       n: "fullDescription"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The full description of the listing."
       t: "`$STRING`"
@@ -96,6 +137,13 @@ main: kit: entity: sponsors_listing: {
       sh: "The name of the country or region where the maintainer resides."
       t: "`$STRING`"
     }
+    residenceCountryOrRegionCode: {
+      h: "Residence Country Or Region Code"
+      n: "residenceCountryOrRegionCode"
+      r: false
+      sh: "The country or region where the sponsorable resides."
+      t: "`$STRING`"
+    }
     resourcePath: {
       h: "Resource Path"
       n: "resourcePath"
@@ -115,6 +163,13 @@ main: kit: entity: sponsors_listing: {
       n: "slug"
       r: true
       sh: "The short name of the listing."
+      t: "`$STRING`"
+    }
+    sponsorableLogin: {
+      h: "Sponsorable Login"
+      n: "sponsorableLogin"
+      r: false
+      sh: "The username of the organization to create a GitHub Sponsors profile for, if desired."
       t: "`$STRING`"
     }
     url: {
@@ -137,6 +192,17 @@ main: kit: entity: sponsors_listing: {
       name: "create"
       points: [
         {
+          bf: [
+            "billingCountryOrRegionCode"
+            "clientMutationId"
+            "contactEmail"
+            "fiscalHostLogin"
+            "fiscallyHostedProjectProfileUrl"
+            "fullDescription"
+            "residenceCountryOrRegionCode"
+            "sponsorableLogin"
+          ]
+          br: false
           co: {
             id: "POST createSponsorsListing"
             source: "graphql"
@@ -164,6 +230,14 @@ main: kit: entity: sponsors_listing: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "enablePatreonSponsorships"
+            "sponsorableLogin"
+          ]
+          br: [
+            "enablePatreonSponsorships"
+          ]
           co: {
             id: "POST updatePatreonSponsorability"
             source: "graphql"

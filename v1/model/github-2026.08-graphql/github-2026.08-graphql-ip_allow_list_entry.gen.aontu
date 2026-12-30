@@ -12,6 +12,13 @@ main: kit: entity: ip_allow_list_entry: {
       sh: "A single IP address or range of IP addresses in CIDR notation."
       t: "`$STRING`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -26,6 +33,19 @@ main: kit: entity: ip_allow_list_entry: {
       sh: "The Node ID of the IpAllowListEntry object"
       t: "`$STRING`"
     }
+    ipAllowListEntryId: {
+      h: "Ip Allow List Entry Id"
+      n: "ipAllowListEntryId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the IP allow list entry to update."
+      t: "`$STRING`"
+    }
     isActive: {
       h: "Is Active"
       n: "isActive"
@@ -38,6 +58,19 @@ main: kit: entity: ip_allow_list_entry: {
       n: "name"
       r: false
       sh: "The name of the IP allow list entry."
+      t: "`$STRING`"
+    }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the owner for which to create the new IP allow list entry."
       t: "`$STRING`"
     }
     updatedAt: {
@@ -60,6 +93,18 @@ main: kit: entity: ip_allow_list_entry: {
       name: "create"
       points: [
         {
+          bf: [
+            "allowListValue"
+            "clientMutationId"
+            "isActive"
+            "name"
+            "ownerId"
+          ]
+          br: [
+            "allowListValue"
+            "isActive"
+            "ownerId"
+          ]
           co: {
             id: "POST createIpAllowListEntry"
             source: "graphql"
@@ -92,6 +137,13 @@ main: kit: entity: ip_allow_list_entry: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "ipAllowListEntryId"
+          ]
+          br: [
+            "ipAllowListEntryId"
+          ]
           co: {
             id: "POST deleteIpAllowListEntry"
             source: "graphql"
@@ -124,6 +176,18 @@ main: kit: entity: ip_allow_list_entry: {
       name: "update"
       points: [
         {
+          bf: [
+            "allowListValue"
+            "clientMutationId"
+            "ipAllowListEntryId"
+            "isActive"
+            "name"
+          ]
+          br: [
+            "allowListValue"
+            "ipAllowListEntryId"
+            "isActive"
+          ]
           co: {
             id: "POST updateIpAllowListEntry"
             source: "graphql"

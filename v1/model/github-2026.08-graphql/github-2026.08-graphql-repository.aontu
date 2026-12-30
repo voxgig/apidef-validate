@@ -26,6 +26,13 @@ main: kit: entity: repository: {
       sh: "Whether or not Auto-merge can be enabled on pull requests in this repository."
       t: "`$BOOLEAN`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     codeOfConduct: {
       h: "Code Of Conduct"
       n: "codeOfConduct"
@@ -99,6 +106,12 @@ main: kit: entity: repository: {
     hasDiscussionsEnabled: {
       h: "Has Discussions Enabled"
       n: "hasDiscussionsEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository has the Discussions feature enabled."
       t: "`$BOOLEAN`"
@@ -106,6 +119,16 @@ main: kit: entity: repository: {
     hasIssuesEnabled: {
       h: "Has Issues Enabled"
       n: "hasIssuesEnabled"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository has issues feature enabled."
       t: "`$BOOLEAN`"
@@ -113,6 +136,12 @@ main: kit: entity: repository: {
     hasProjectsEnabled: {
       h: "Has Projects Enabled"
       n: "hasProjectsEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository has the Projects feature enabled."
       t: "`$BOOLEAN`"
@@ -120,6 +149,12 @@ main: kit: entity: repository: {
     hasPullRequestsEnabled: {
       h: "Has Pull Requests Enabled"
       n: "hasPullRequestsEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository has the pull requests feature enabled."
       t: "`$BOOLEAN`"
@@ -127,6 +162,12 @@ main: kit: entity: repository: {
     hasSponsorshipsEnabled: {
       h: "Has Sponsorships Enabled"
       n: "hasSponsorshipsEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository displays a Sponsor button for financial contributions."
       t: "`$BOOLEAN`"
@@ -141,6 +182,16 @@ main: kit: entity: repository: {
     hasWikiEnabled: {
       h: "Has Wiki Enabled"
       n: "hasWikiEnabled"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Indicates if the repository has wiki feature enabled."
       t: "`$BOOLEAN`"
@@ -309,6 +360,12 @@ main: kit: entity: repository: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the repository."
       t: "`$STRING`"
@@ -340,6 +397,13 @@ main: kit: entity: repository: {
       r: false
       sh: "The User owner of the repository."
       t: "`$OBJECT`"
+    }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The ID of the owner for the new repository."
+      t: "`$STRING`"
     }
     parent: {
       h: "Parent"
@@ -389,6 +453,19 @@ main: kit: entity: repository: {
       r: true
       sh: "Whether or not rebase-merging is enabled on this repository."
       t: "`$BOOLEAN`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the repository to update."
+      t: "`$STRING`"
     }
     resourcePath: {
       h: "Resource Path"
@@ -446,12 +523,26 @@ main: kit: entity: repository: {
       sh: "Returns a count of how many stargazers there are on this object"
       t: "`$INTEGER`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "When an organization is specified as the owner, this ID identifies the team that should be granted access to the new repository."
+      t: "`$STRING`"
+    }
     tempCloneToken: {
       h: "Temp Clone Token"
       n: "tempCloneToken"
       r: false
       sh: "Temporary authentication token for cloning this repository."
       t: "`$STRING`"
+    }
+    template: {
+      h: "Template"
+      n: "template"
+      r: false
+      sh: "Whether this repository should be marked as a template such that anyone who can access it can create new repositories with the same files and directory structure."
+      t: "`$BOOLEAN`"
     }
     templateRepository: {
       h: "Template Repository"
@@ -549,7 +640,7 @@ main: kit: entity: repository: {
       n: "viewerPossibleCommitEmails"
       r: false
       sh: "A list of emails this viewer can commit with."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerSubscription: {
       h: "Viewer Subscription"
@@ -585,6 +676,22 @@ main: kit: entity: repository: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "description"
+            "hasIssuesEnabled"
+            "hasWikiEnabled"
+            "homepageUrl"
+            "name"
+            "ownerId"
+            "teamId"
+            "template"
+            "visibility"
+          ]
+          br: [
+            "name"
+            "visibility"
+          ]
           co: {
             id: "POST createRepository"
             source: "graphql"
@@ -612,6 +719,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "enterpriseId"
+            "repositoryId"
+          ]
+          br: [
+            "enterpriseId"
+            "repositoryId"
+          ]
           co: {
             id: "POST accessUserNamespaceRepository"
             source: "graphql"
@@ -642,6 +758,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+            "userIds"
+          ]
+          br: [
+            "repositoryId"
+            "userIds"
+          ]
           co: {
             id: "POST addPullRequestCreationCapBypassUsers"
             source: "graphql"
@@ -672,6 +797,13 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+          ]
+          br: [
+            "repositoryId"
+          ]
           co: {
             id: "POST archiveRepository"
             source: "graphql"
@@ -702,6 +834,21 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "description"
+            "includeAllBranches"
+            "name"
+            "ownerId"
+            "repositoryId"
+            "visibility"
+          ]
+          br: [
+            "name"
+            "ownerId"
+            "repositoryId"
+            "visibility"
+          ]
           co: {
             id: "POST cloneTemplateRepository"
             source: "graphql"
@@ -732,6 +879,13 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST deleteIssue"
             source: "graphql"
@@ -762,6 +916,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+            "repositoryId"
+          ]
+          br: [
+            "projectId"
+            "repositoryId"
+          ]
           co: {
             id: "POST linkProjectV2ToRepository"
             source: "graphql"
@@ -792,6 +955,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+            "userIds"
+          ]
+          br: [
+            "repositoryId"
+            "userIds"
+          ]
           co: {
             id: "POST removePullRequestCreationCapBypassUsers"
             source: "graphql"
@@ -822,6 +994,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "properties"
+            "repositoryId"
+          ]
+          br: [
+            "properties"
+            "repositoryId"
+          ]
           co: {
             id: "POST setRepositoryCustomPropertyValues"
             source: "graphql"
@@ -852,6 +1033,16 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "expiry"
+            "limit"
+            "repositoryId"
+          ]
+          br: [
+            "limit"
+            "repositoryId"
+          ]
           co: {
             id: "POST setRepositoryInteractionLimit"
             source: "graphql"
@@ -882,6 +1073,13 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+          ]
+          br: [
+            "repositoryId"
+          ]
           co: {
             id: "POST unarchiveRepository"
             source: "graphql"
@@ -912,6 +1110,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+            "repositoryId"
+          ]
+          br: [
+            "projectId"
+            "repositoryId"
+          ]
           co: {
             id: "POST unlinkProjectV2FromRepository"
             source: "graphql"
@@ -942,6 +1149,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "autoTriggerPreferences"
+            "clientMutationId"
+            "repositoryId"
+          ]
+          br: [
+            "autoTriggerPreferences"
+            "repositoryId"
+          ]
           co: {
             id: "POST updateCheckSuitePreferences"
             source: "graphql"
@@ -972,6 +1188,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+            "webCommitSignoffRequired"
+          ]
+          br: [
+            "repositoryId"
+            "webCommitSignoffRequired"
+          ]
           co: {
             id: "POST updateRepositoryWebCommitSignoffSetting"
             source: "graphql"
@@ -1002,6 +1227,17 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "permission"
+            "repositoryId"
+            "teamIds"
+          ]
+          br: [
+            "permission"
+            "repositoryId"
+            "teamIds"
+          ]
           co: {
             id: "POST updateTeamsRepository"
             source: "graphql"
@@ -1032,6 +1268,15 @@ main: kit: entity: repository: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryId"
+            "topicNames"
+          ]
+          br: [
+            "repositoryId"
+            "topicNames"
+          ]
           co: {
             id: "POST updateTopics"
             source: "graphql"
@@ -1140,6 +1385,25 @@ main: kit: entity: repository: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "description"
+            "hasDiscussionsEnabled"
+            "hasIssuesEnabled"
+            "hasProjectsEnabled"
+            "hasPullRequestsEnabled"
+            "hasSponsorshipsEnabled"
+            "hasWikiEnabled"
+            "homepageUrl"
+            "issueCreationPolicy"
+            "name"
+            "pullRequestCreationPolicy"
+            "repositoryId"
+            "template"
+          ]
+          br: [
+            "repositoryId"
+          ]
           co: {
             id: "POST updateRepository"
             source: "graphql"

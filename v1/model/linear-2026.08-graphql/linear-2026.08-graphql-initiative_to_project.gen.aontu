@@ -22,6 +22,12 @@ main: kit: entity: initiative_to_project: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -33,6 +39,19 @@ main: kit: entity: initiative_to_project: {
       sh: "The initiative that the project is associated with."
       t: "`$OBJECT`"
     }
+    initiativeId: {
+      h: "Initiative Id"
+      n: "initiativeId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the initiative."
+      t: "`$STRING`"
+    }
     project: {
       h: "Project"
       n: "project"
@@ -40,9 +59,32 @@ main: kit: entity: initiative_to_project: {
       sh: "The project that the initiative is associated with."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the project."
+      t: "`$STRING`"
+    }
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the project within its parent initiative."
       t: "`$STRING`"
@@ -67,6 +109,16 @@ main: kit: entity: initiative_to_project: {
       name: "create"
       points: [
         {
+          bf: [
+            "id"
+            "initiativeId"
+            "projectId"
+            "sortOrder"
+          ]
+          br: [
+            "initiativeId"
+            "projectId"
+          ]
           co: {
             id: "POST initiativeToProjectCreate"
             source: "graphql"
@@ -147,7 +199,7 @@ main: kit: entity: initiative_to_project: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -304,6 +356,10 @@ main: kit: entity: initiative_to_project: {
       name: "update"
       points: [
         {
+          bf: [
+            "sortOrder"
+          ]
+          br: false
           co: {
             id: "POST initiativeToProjectUpdate"
             source: "graphql"

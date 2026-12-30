@@ -22,6 +22,12 @@ main: kit: entity: issue_to_release: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -33,12 +39,38 @@ main: kit: entity: issue_to_release: {
       sh: "The issue that is linked to the release."
       t: "`$OBJECT`"
     }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the issue."
+      t: "`$STRING`"
+    }
     release: {
       h: "Release"
       n: "release"
       r: false
       sh: "The release that the issue is linked to."
       t: "`$OBJECT`"
+    }
+    releaseId: {
+      h: "Release Id"
+      n: "releaseId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the release."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -60,6 +92,15 @@ main: kit: entity: issue_to_release: {
       name: "create"
       points: [
         {
+          bf: [
+            "id"
+            "issueId"
+            "releaseId"
+          ]
+          br: [
+            "issueId"
+            "releaseId"
+          ]
           co: {
             id: "POST issueToReleaseCreate"
             source: "graphql"
@@ -140,7 +181,7 @@ main: kit: entity: issue_to_release: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }

@@ -12,6 +12,13 @@ main: kit: entity: release_note: {
       sh: "The time at which the entity was archived."
       t: "`$ANY`"
     }
+    content: {
+      h: "Content"
+      n: "content"
+      r: false
+      sh: "The release note body as markdown."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -43,6 +50,12 @@ main: kit: entity: release_note: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -61,12 +74,46 @@ main: kit: entity: release_note: {
       sh: "The release pipeline that this note belongs to."
       t: "`$OBJECT`"
     }
+    pipelineId: {
+      h: "Pipeline Id"
+      n: "pipelineId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Identifier of the release pipeline."
+      t: "`$STRING`"
+    }
+    rangeFromReleaseId: {
+      h: "Range From Release Id"
+      n: "rangeFromReleaseId"
+      r: false
+      sh: "Oldest release (by createdAt) to include."
+      t: "`$STRING`"
+    }
+    rangeToReleaseId: {
+      h: "Range To Release Id"
+      n: "rangeToReleaseId"
+      r: false
+      sh: "Newest release (by createdAt) to include."
+      t: "`$STRING`"
+    }
     releaseCount: {
       h: "Release Count"
       n: "releaseCount"
       r: true
       sh: "The number of releases covered by this note."
       t: "`$INTEGER`"
+    }
+    releaseIds: {
+      h: "Release Ids"
+      n: "releaseIds"
+      r: false
+      sh: "Explicit release IDs to include."
+      t: "`$ARRAY`"
     }
     slugId: {
       h: "Slug Id"
@@ -109,6 +156,18 @@ main: kit: entity: release_note: {
       name: "create"
       points: [
         {
+          bf: [
+            "content"
+            "id"
+            "pipelineId"
+            "rangeFromReleaseId"
+            "rangeToReleaseId"
+            "releaseIds"
+            "title"
+          ]
+          br: [
+            "pipelineId"
+          ]
           co: {
             id: "POST releaseNoteCreate"
             source: "graphql"
@@ -165,6 +224,13 @@ main: kit: entity: release_note: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -189,7 +255,7 @@ main: kit: entity: release_note: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -351,6 +417,14 @@ main: kit: entity: release_note: {
       name: "update"
       points: [
         {
+          bf: [
+            "content"
+            "rangeFromReleaseId"
+            "rangeToReleaseId"
+            "releaseIds"
+            "title"
+          ]
+          br: false
           co: {
             id: "POST releaseNoteUpdate"
             source: "graphql"

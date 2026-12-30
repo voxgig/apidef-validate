@@ -8,6 +8,12 @@ main: kit: entity: webhook: {
     allPublicTeams: {
       h: "All Public Teams"
       n: "allPublicTeams"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the webhook receives events from all public (non-private) teams in the organization, including teams created after the webhook was set up."
       t: "`$BOOLEAN`"
@@ -36,6 +42,16 @@ main: kit: entity: webhook: {
     enabled: {
       h: "Enabled"
       n: "enabled"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the webhook is enabled."
       t: "`$BOOLEAN`"
@@ -43,6 +59,12 @@ main: kit: entity: webhook: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -57,9 +79,15 @@ main: kit: entity: webhook: {
     resourceTypes: {
       h: "Resource Types"
       n: "resourceTypes"
+      op: {
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "The resource types this webhook is subscribed to (e.g., 'Issue', 'Comment', 'Project', 'Cycle')."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     secret: {
       h: "Secret"
@@ -75,12 +103,19 @@ main: kit: entity: webhook: {
       sh: "The single team that the webhook is scoped to."
       t: "`$OBJECT`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "The identifier or key of the team associated with the Webhook."
+      t: "`$STRING`"
+    }
     teamIds: {
       h: "Team Ids"
       n: "teamIds"
       r: false
       sh: "[INTERNAL] An array of team IDs that the webhook is subscribed to."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     updatedAt: {
       h: "Updated At"
@@ -92,6 +127,12 @@ main: kit: entity: webhook: {
     url: {
       h: "Url"
       n: "url"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "The destination URL where webhook payloads will be sent via HTTP POST."
       t: "`$STRING`"
@@ -109,6 +150,20 @@ main: kit: entity: webhook: {
       name: "create"
       points: [
         {
+          bf: [
+            "allPublicTeams"
+            "enabled"
+            "id"
+            "label"
+            "resourceTypes"
+            "secret"
+            "teamId"
+            "url"
+          ]
+          br: [
+            "resourceTypes"
+            "url"
+          ]
           co: {
             id: "POST webhookCreate"
             source: "graphql"
@@ -189,7 +244,7 @@ main: kit: entity: webhook: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -346,6 +401,14 @@ main: kit: entity: webhook: {
       name: "update"
       points: [
         {
+          bf: [
+            "enabled"
+            "label"
+            "resourceTypes"
+            "secret"
+            "url"
+          ]
+          br: false
           co: {
             id: "POST webhookUpdate"
             source: "graphql"

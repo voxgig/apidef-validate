@@ -43,6 +43,12 @@ main: kit: entity: release: {
     createdAt: {
       h: "Created At"
       n: "createdAt"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The time at which the entity was created."
       t: "`$ANY`"
@@ -71,6 +77,12 @@ main: kit: entity: release: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -85,6 +97,12 @@ main: kit: entity: release: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the release."
       t: "`$STRING`"
@@ -95,6 +113,19 @@ main: kit: entity: release: {
       r: false
       sh: "The release pipeline that this release belongs to."
       t: "`$OBJECT`"
+    }
+    pipelineId: {
+      h: "Pipeline Id"
+      n: "pipelineId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the pipeline this release belongs to."
+      t: "`$STRING`"
     }
     progressHistory: {
       h: "Progress History"
@@ -123,6 +154,13 @@ main: kit: entity: release: {
       r: false
       sh: "The current stage of the release within its pipeline (e.g., Planned, In Progress, Completed, Canceled)."
       t: "`$OBJECT`"
+    }
+    stageId: {
+      h: "Stage Id"
+      n: "stageId"
+      r: false
+      sh: "The current stage of the release."
+      t: "`$STRING`"
     }
     startDate: {
       h: "Start Date"
@@ -186,6 +224,24 @@ main: kit: entity: release: {
       name: "create"
       points: [
         {
+          bf: [
+            "commitSha"
+            "completedAt"
+            "createdAt"
+            "description"
+            "id"
+            "name"
+            "pipelineId"
+            "stageId"
+            "startDate"
+            "startedAt"
+            "targetDate"
+            "version"
+          ]
+          br: [
+            "name"
+            "pipelineId"
+          ]
           co: {
             id: "POST releaseCreate"
             source: "graphql"
@@ -213,6 +269,18 @@ main: kit: entity: release: {
           }
         }
         {
+          bf: [
+            "commitSha"
+            "documents"
+            "links"
+            "name"
+            "pipelineId"
+            "releaseNotes"
+            "version"
+          ]
+          br: [
+            "pipelineId"
+          ]
           co: {
             id: "POST releaseComplete"
             source: "graphql"
@@ -243,6 +311,24 @@ main: kit: entity: release: {
           }
         }
         {
+          bf: [
+            "commitSha"
+            "debugSink"
+            "documents"
+            "issueReferences"
+            "links"
+            "name"
+            "pipelineId"
+            "pullRequestReferences"
+            "releaseNotes"
+            "repository"
+            "revertedIssueReferences"
+            "version"
+          ]
+          br: [
+            "commitSha"
+            "pipelineId"
+          ]
           co: {
             id: "POST releaseSync"
             source: "graphql"
@@ -273,6 +359,18 @@ main: kit: entity: release: {
           }
         }
         {
+          bf: [
+            "documents"
+            "links"
+            "name"
+            "pipelineId"
+            "releaseNotes"
+            "stage"
+            "version"
+          ]
+          br: [
+            "pipelineId"
+          ]
           co: {
             id: "POST releaseUpdateByPipeline"
             source: "graphql"
@@ -332,6 +430,13 @@ main: kit: entity: release: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -356,7 +461,14 @@ main: kit: entity: release: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -430,6 +542,13 @@ main: kit: entity: release: {
           cr: "unspecified"
           g: {
             params: [
+              {
+                k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
               {
                 k: "param"
                 n: "first"
@@ -581,6 +700,19 @@ main: kit: entity: release: {
       name: "update"
       points: [
         {
+          bf: [
+            "commitSha"
+            "completedAt"
+            "description"
+            "name"
+            "stageId"
+            "startDate"
+            "startedAt"
+            "targetDate"
+            "trashed"
+            "version"
+          ]
+          br: false
           co: {
             id: "POST releaseUpdate"
             source: "graphql"

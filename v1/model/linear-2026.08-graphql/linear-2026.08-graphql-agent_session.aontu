@@ -5,12 +5,32 @@ main: kit: entity: agent_session: {
   alias: field: {}
 
   fields: {
+    addedExternalUrls: {
+      h: "Added External Urls"
+      n: "addedExternalUrls"
+      r: false
+      sh: "URLs of external resources to be added to this session."
+      t: "`$ARRAY`"
+    }
     appUser: {
       h: "App User"
       n: "appUser"
       r: false
       sh: "The agent user that is associated with this agent session."
       t: "`$OBJECT`"
+    }
+    appUserId: {
+      h: "App User Id"
+      n: "appUserId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The app user (agent) to create a session for."
+      t: "`$STRING`"
     }
     archivedAt: {
       h: "Archived At"
@@ -36,6 +56,12 @@ main: kit: entity: agent_session: {
     context: {
       h: "Context"
       n: "context"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The entity contexts this session is related to, such as issues or projects referenced in direct chat sessions."
       t: "`$ANY`"
@@ -75,9 +101,29 @@ main: kit: entity: agent_session: {
       sh: "The time the agent session completed."
       t: "`$ANY`"
     }
+    externalLink: {
+      h: "External Link"
+      n: "externalLink"
+      r: false
+      sh: "The URL of an external agent-hosted page associated with this session."
+      t: "`$STRING`"
+    }
+    externalUrls: {
+      h: "External Urls"
+      n: "externalUrls"
+      r: false
+      sh: "URLs of external resources associated with this session."
+      t: "`$ARRAY`"
+    }
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -88,6 +134,13 @@ main: kit: entity: agent_session: {
       r: false
       sh: "The issue this agent session is associated with."
       t: "`$OBJECT`"
+    }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      r: false
+      sh: "The issue that this session will be associated with."
+      t: "`$STRING`"
     }
     plan: {
       h: "Plan"
@@ -102,6 +155,13 @@ main: kit: entity: agent_session: {
       r: false
       sh: "The pull request this agent session is anchored to, when started from a pull request."
       t: "`$OBJECT`"
+    }
+    removedExternalUrls: {
+      h: "Removed External Urls"
+      n: "removedExternalUrls"
+      r: false
+      sh: "URLs to be removed from this session."
+      t: "`$ARRAY`"
     }
     slugId: {
       h: "Slug Id"
@@ -159,6 +219,13 @@ main: kit: entity: agent_session: {
       sh: "The URL to the agent session page in the Linear app."
       t: "`$STRING`"
     }
+    userState: {
+      h: "User State"
+      n: "userState"
+      r: false
+      sh: "[Internal] User-specific state for the agent session."
+      t: "`$ARRAY`"
+    }
     workspaceDiff: {
       h: "Workspace Diff"
       n: "workspaceDiff"
@@ -179,6 +246,15 @@ main: kit: entity: agent_session: {
       name: "create"
       points: [
         {
+          bf: [
+            "appUserId"
+            "context"
+            "id"
+            "issueId"
+          ]
+          br: [
+            "appUserId"
+          ]
           co: {
             id: "POST agentSessionCreate"
             source: "graphql"
@@ -222,6 +298,14 @@ main: kit: entity: agent_session: {
           }
         }
         {
+          bf: [
+            "commentId"
+            "externalLink"
+            "externalUrls"
+          ]
+          br: [
+            "commentId"
+          ]
           co: {
             id: "POST agentSessionCreateOnComment"
             source: "graphql"
@@ -252,6 +336,14 @@ main: kit: entity: agent_session: {
           }
         }
         {
+          bf: [
+            "externalLink"
+            "externalUrls"
+            "issueId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST agentSessionCreateOnIssue"
             source: "graphql"
@@ -335,7 +427,7 @@ main: kit: entity: agent_session: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -444,6 +536,16 @@ main: kit: entity: agent_session: {
       name: "update"
       points: [
         {
+          bf: [
+            "addedExternalUrls"
+            "dismissedAt"
+            "externalLink"
+            "externalUrls"
+            "plan"
+            "removedExternalUrls"
+            "userState"
+          ]
+          br: false
           co: {
             id: "POST agentSessionUpdate"
             source: "graphql"
@@ -492,6 +594,13 @@ main: kit: entity: agent_session: {
           }
         }
         {
+          bf: [
+            "addedExternalUrls"
+            "externalLink"
+            "externalUrls"
+            "removedExternalUrls"
+          ]
+          br: false
           co: {
             id: "POST agentSessionUpdateExternalUrl"
             source: "graphql"

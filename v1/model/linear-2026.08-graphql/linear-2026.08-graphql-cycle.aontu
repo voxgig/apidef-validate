@@ -31,14 +31,14 @@ main: kit: entity: cycle: {
       n: "completedIssueCountHistory"
       r: true
       sh: "The number of completed issues in the cycle after each day."
-      t: "`$NUMBER`"
+      t: "`$ARRAY`"
     }
     completedScopeHistory: {
       h: "Completed Scope History"
       n: "completedScopeHistory"
       r: true
       sh: "The number of completed estimation points after each day."
-      t: "`$NUMBER`"
+      t: "`$ARRAY`"
     }
     createdAt: {
       h: "Created At"
@@ -64,6 +64,12 @@ main: kit: entity: cycle: {
     endsAt: {
       h: "Ends At"
       n: "endsAt"
+      op: {
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The end date and time of the cycle."
       t: "`$ANY`"
@@ -71,6 +77,12 @@ main: kit: entity: cycle: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -80,7 +92,7 @@ main: kit: entity: cycle: {
       n: "inProgressScopeHistory"
       r: true
       sh: "The number of in-progress estimation points after each day."
-      t: "`$NUMBER`"
+      t: "`$ARRAY`"
     }
     inheritedFrom: {
       h: "Inherited From"
@@ -129,7 +141,7 @@ main: kit: entity: cycle: {
       n: "issueCountHistory"
       r: true
       sh: "The total number of issues in the cycle after each day."
-      t: "`$NUMBER`"
+      t: "`$ARRAY`"
     }
     name: {
       h: "Name"
@@ -164,11 +176,17 @@ main: kit: entity: cycle: {
       n: "scopeHistory"
       r: true
       sh: "The total number of estimation points (scope) in the cycle after each day."
-      t: "`$NUMBER`"
+      t: "`$ARRAY`"
     }
     startsAt: {
       h: "Starts At"
       n: "startsAt"
+      op: {
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The start date and time of the cycle."
       t: "`$ANY`"
@@ -179,6 +197,19 @@ main: kit: entity: cycle: {
       r: false
       sh: "The team that the cycle belongs to."
       t: "`$OBJECT`"
+    }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The team to associate the cycle with."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -200,6 +231,20 @@ main: kit: entity: cycle: {
       name: "create"
       points: [
         {
+          bf: [
+            "completedAt"
+            "description"
+            "endsAt"
+            "id"
+            "name"
+            "startsAt"
+            "teamId"
+          ]
+          br: [
+            "endsAt"
+            "startsAt"
+            "teamId"
+          ]
           co: {
             id: "POST cycleCreate"
             source: "graphql"
@@ -227,6 +272,14 @@ main: kit: entity: cycle: {
           }
         }
         {
+          bf: [
+            "daysToShift"
+            "id"
+          ]
+          br: [
+            "daysToShift"
+            "id"
+          ]
           co: {
             id: "POST cycleShiftAll"
             source: "graphql"
@@ -286,6 +339,13 @@ main: kit: entity: cycle: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -310,7 +370,7 @@ main: kit: entity: cycle: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -424,6 +484,14 @@ main: kit: entity: cycle: {
       name: "update"
       points: [
         {
+          bf: [
+            "completedAt"
+            "description"
+            "endsAt"
+            "name"
+            "startsAt"
+          ]
+          br: false
           co: {
             id: "POST cycleUpdate"
             source: "graphql"

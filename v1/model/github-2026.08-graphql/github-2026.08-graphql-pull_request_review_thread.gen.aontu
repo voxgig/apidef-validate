@@ -5,6 +5,26 @@ main: kit: entity: pull_request_review_thread: {
   alias: field: {}
 
   fields: {
+    body: {
+      h: "Body"
+      n: "body"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Body of the thread's first comment."
+      t: "`$STRING`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     diffSide: {
       h: "Diff Side"
       n: "diffSide"
@@ -64,6 +84,12 @@ main: kit: entity: pull_request_review_thread: {
     path: {
       h: "Path"
       n: "path"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the file path of this thread."
       t: "`$STRING`"
@@ -74,6 +100,20 @@ main: kit: entity: pull_request_review_thread: {
       r: false
       sh: "Identifies the pull request associated with this thread."
       t: "`$OBJECT`"
+    }
+    pullRequestId: {
+      h: "Pull Request Id"
+      n: "pullRequestId"
+      r: false
+      sh: "The node ID of the pull request reviewing"
+      t: "`$STRING`"
+    }
+    pullRequestReviewId: {
+      h: "Pull Request Review Id"
+      n: "pullRequestReviewId"
+      r: false
+      sh: "The Node ID of the review to modify."
+      t: "`$STRING`"
     }
     repository: {
       h: "Repository"
@@ -89,6 +129,13 @@ main: kit: entity: pull_request_review_thread: {
       sh: "The user who resolved this thread"
       t: "`$OBJECT`"
     }
+    side: {
+      h: "Side"
+      n: "side"
+      r: false
+      sh: "The side of the diff on which the line resides."
+      t: "`$STRING`"
+    }
     startDiffSide: {
       h: "Start Diff Side"
       n: "startDiffSide"
@@ -103,9 +150,22 @@ main: kit: entity: pull_request_review_thread: {
       sh: "The start line in the file to which this thread refers (multi-line only)"
       t: "`$INTEGER`"
     }
+    startSide: {
+      h: "Start Side"
+      n: "startSide"
+      r: false
+      sh: "The side of the diff on which the start line resides."
+      t: "`$STRING`"
+    }
     subjectType: {
       h: "Subject Type"
       n: "subjectType"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The level at which the comments in the corresponding thread are targeted, can be a diff line or a file"
       t: "`$STRING`"
@@ -144,6 +204,21 @@ main: kit: entity: pull_request_review_thread: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "line"
+            "path"
+            "pullRequestId"
+            "pullRequestReviewId"
+            "side"
+            "startLine"
+            "startSide"
+            "subjectType"
+          ]
+          br: [
+            "body"
+          ]
           co: {
             id: "POST addPullRequestReviewThread"
             source: "graphql"
@@ -171,6 +246,13 @@ main: kit: entity: pull_request_review_thread: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "threadId"
+          ]
+          br: [
+            "threadId"
+          ]
           co: {
             id: "POST resolveReviewThread"
             source: "graphql"
@@ -201,6 +283,13 @@ main: kit: entity: pull_request_review_thread: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "threadId"
+          ]
+          br: [
+            "threadId"
+          ]
           co: {
             id: "POST unresolveReviewThread"
             source: "graphql"

@@ -5,9 +5,22 @@ main: kit: entity: label: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     color: {
       h: "Color"
       n: "color"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the label color."
       t: "`$STRING`"
@@ -43,6 +56,12 @@ main: kit: entity: label: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the label name."
       t: "`$STRING`"
@@ -53,6 +72,19 @@ main: kit: entity: label: {
       r: false
       sh: "The repository associated with this label."
       t: "`$OBJECT`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the repository."
+      t: "`$STRING`"
     }
     resourcePath: {
       h: "Resource Path"
@@ -88,6 +120,18 @@ main: kit: entity: label: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "color"
+            "description"
+            "name"
+            "repositoryId"
+          ]
+          br: [
+            "color"
+            "name"
+            "repositoryId"
+          ]
           co: {
             id: "POST createLabel"
             source: "graphql"
@@ -120,6 +164,16 @@ main: kit: entity: label: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "color"
+            "description"
+            "id"
+            "name"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST updateLabel"
             source: "graphql"

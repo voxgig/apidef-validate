@@ -15,6 +15,12 @@ main: kit: entity: organization_domain: {
     authType: {
       h: "Auth Type"
       n: "authType"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The authentication type this domain is used for."
       t: "`$STRING`"
@@ -50,6 +56,12 @@ main: kit: entity: organization_domain: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -60,6 +72,13 @@ main: kit: entity: organization_domain: {
       r: false
       sh: "The identity provider the domain belongs to."
       t: "`$OBJECT`"
+    }
+    identityProviderId: {
+      h: "Identity Provider Id"
+      n: "identityProviderId"
+      r: false
+      sh: "The identity provider to which to add the domain."
+      t: "`$STRING`"
     }
     name: {
       h: "Name"
@@ -102,6 +121,16 @@ main: kit: entity: organization_domain: {
       name: "create"
       points: [
         {
+          bf: [
+            "authType"
+            "id"
+            "identityProviderId"
+            "name"
+            "verificationEmail"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST organizationDomainCreate"
             source: "graphql"
@@ -145,6 +174,14 @@ main: kit: entity: organization_domain: {
           }
         }
         {
+          bf: [
+            "organizationDomainId"
+            "verificationCode"
+          ]
+          br: [
+            "organizationDomainId"
+            "verificationCode"
+          ]
           co: {
             id: "POST organizationDomainVerify"
             source: "graphql"
@@ -228,6 +265,10 @@ main: kit: entity: organization_domain: {
       name: "update"
       points: [
         {
+          bf: [
+            "disableOrganizationCreation"
+          ]
+          br: false
           co: {
             id: "POST organizationDomainUpdate"
             source: "graphql"

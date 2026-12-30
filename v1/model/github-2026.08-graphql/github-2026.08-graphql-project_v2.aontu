@@ -5,9 +5,22 @@ main: kit: entity: project_v2: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     closed: {
       h: "Closed"
       n: "closed"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Returns true if the project is closed."
       t: "`$BOOLEAN`"
@@ -54,9 +67,41 @@ main: kit: entity: project_v2: {
       sh: "The project's owner."
       t: "`$OBJECT`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The owner ID to create the project under."
+      t: "`$STRING`"
+    }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the Project to update."
+      t: "`$STRING`"
+    }
     public: {
       h: "Public"
       n: "public"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Returns true if the project is public."
       t: "`$BOOLEAN`"
@@ -66,6 +111,13 @@ main: kit: entity: project_v2: {
       n: "readme"
       r: false
       sh: "The project's readme."
+      t: "`$STRING`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      r: false
+      sh: "The repository to link the project to."
       t: "`$STRING`"
     }
     resourcePath: {
@@ -82,6 +134,13 @@ main: kit: entity: project_v2: {
       sh: "The project's short description."
       t: "`$STRING`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "The team to link the project to."
+      t: "`$STRING`"
+    }
     template: {
       h: "Template"
       n: "template"
@@ -92,6 +151,12 @@ main: kit: entity: project_v2: {
     title: {
       h: "Title"
       n: "title"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The project's name."
       t: "`$STRING`"
@@ -144,6 +209,17 @@ main: kit: entity: project_v2: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "ownerId"
+            "repositoryId"
+            "teamId"
+            "title"
+          ]
+          br: [
+            "ownerId"
+            "title"
+          ]
           co: {
             id: "POST createProjectV2"
             source: "graphql"
@@ -171,6 +247,18 @@ main: kit: entity: project_v2: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "includeDraftIssues"
+            "ownerId"
+            "projectId"
+            "title"
+          ]
+          br: [
+            "ownerId"
+            "projectId"
+            "title"
+          ]
           co: {
             id: "POST copyProjectV2"
             source: "graphql"
@@ -201,6 +289,13 @@ main: kit: entity: project_v2: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "statusUpdateId"
+          ]
+          br: [
+            "statusUpdateId"
+          ]
           co: {
             id: "POST deleteProjectV2StatusUpdate"
             source: "graphql"
@@ -231,6 +326,13 @@ main: kit: entity: project_v2: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "workflowId"
+          ]
+          br: [
+            "workflowId"
+          ]
           co: {
             id: "POST deleteProjectV2Workflow"
             source: "graphql"
@@ -261,6 +363,13 @@ main: kit: entity: project_v2: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+          ]
+          br: [
+            "projectId"
+          ]
           co: {
             id: "POST markProjectV2AsTemplate"
             source: "graphql"
@@ -291,6 +400,13 @@ main: kit: entity: project_v2: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+          ]
+          br: [
+            "projectId"
+          ]
           co: {
             id: "POST unmarkProjectV2AsTemplate"
             source: "graphql"
@@ -326,6 +442,13 @@ main: kit: entity: project_v2: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+          ]
+          br: [
+            "projectId"
+          ]
           co: {
             id: "POST deleteProjectV2"
             source: "graphql"
@@ -358,6 +481,18 @@ main: kit: entity: project_v2: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "closed"
+            "projectId"
+            "public"
+            "readme"
+            "shortDescription"
+            "title"
+          ]
+          br: [
+            "projectId"
+          ]
           co: {
             id: "POST updateProjectV2"
             source: "graphql"

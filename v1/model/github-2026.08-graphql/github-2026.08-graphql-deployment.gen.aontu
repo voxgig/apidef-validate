@@ -5,6 +5,20 @@ main: kit: entity: deployment: {
   alias: field: {}
 
   fields: {
+    autoMerge: {
+      h: "Auto Merge"
+      n: "autoMerge"
+      r: false
+      sh: "Attempt to automatically merge the default branch into the requested ref, defaults to true."
+      t: "`$BOOLEAN`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     commit: {
       h: "Commit"
       n: "commit"
@@ -89,12 +103,45 @@ main: kit: entity: deployment: {
       sh: "Identifies the Ref of the deployment, if the deployment was created by ref."
       t: "`$OBJECT`"
     }
+    refId: {
+      h: "Ref Id"
+      n: "refId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the ref to be deployed."
+      t: "`$STRING`"
+    }
     repository: {
       h: "Repository"
       n: "repository"
       r: false
       sh: "Identifies the repository associated with the deployment."
       t: "`$OBJECT`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the repository."
+      t: "`$STRING`"
+    }
+    requiredContexts: {
+      h: "Required Contexts"
+      n: "requiredContexts"
+      r: false
+      sh: "The status contexts to verify against commit status checks."
+      t: "`$ARRAY`"
     }
     state: {
       h: "State"
@@ -130,6 +177,21 @@ main: kit: entity: deployment: {
       name: "create"
       points: [
         {
+          bf: [
+            "autoMerge"
+            "clientMutationId"
+            "description"
+            "environment"
+            "payload"
+            "refId"
+            "repositoryId"
+            "requiredContexts"
+            "task"
+          ]
+          br: [
+            "refId"
+            "repositoryId"
+          ]
           co: {
             id: "POST createDeployment"
             source: "graphql"

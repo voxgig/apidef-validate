@@ -19,11 +19,37 @@ main: kit: entity: push_subscription: {
       sh: "The time at which the entity was created."
       t: "`$ANY`"
     }
+    data: {
+      h: "Data"
+      n: "data"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The push subscription data in stringified JSON format."
+      t: "`$STRING`"
+    }
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
+      t: "`$STRING`"
+    }
+    type: {
+      h: "Type"
+      n: "type"
+      r: false
+      sh: "The type of push subscription: 'web' for browser-based Web Push API, 'apple' for Apple Push Notification service (or 'appleDevelopment' for sandbox), or 'firebase' for Firebase Cloud Messaging (Android)."
       t: "`$STRING`"
     }
     updatedAt: {
@@ -46,6 +72,14 @@ main: kit: entity: push_subscription: {
       name: "create"
       points: [
         {
+          bf: [
+            "data"
+            "id"
+            "type"
+          ]
+          br: [
+            "data"
+          ]
           co: {
             id: "POST pushSubscriptionCreate"
             source: "graphql"

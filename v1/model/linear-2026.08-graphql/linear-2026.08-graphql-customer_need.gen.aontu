@@ -5,6 +5,13 @@ main: kit: entity: customer_need: {
   alias: field: {}
 
   fields: {
+    applyPriorityToRelatedNeeds: {
+      h: "Apply Priority To Related Needs"
+      n: "applyPriorityToRelatedNeeds"
+      r: false
+      sh: "When true and priority is also set, applies the same priority update to all other needs from the same customer on the same issue or project."
+      t: "`$BOOLEAN`"
+    }
     archivedAt: {
       h: "Archived At"
       n: "archivedAt"
@@ -19,6 +26,20 @@ main: kit: entity: customer_need: {
       sh: "The issue attachment linked to this need."
       t: "`$OBJECT`"
     }
+    attachmentId: {
+      h: "Attachment Id"
+      n: "attachmentId"
+      r: false
+      sh: "The UUID of an existing attachment to associate with this need as its source."
+      t: "`$STRING`"
+    }
+    attachmentUrl: {
+      h: "Attachment Url"
+      n: "attachmentUrl"
+      r: false
+      sh: "A URL to create an attachment from and associate with this customer need as its source."
+      t: "`$STRING`"
+    }
     body: {
       h: "Body"
       n: "body"
@@ -29,6 +50,16 @@ main: kit: entity: customer_need: {
     bodyData: {
       h: "Body Data"
       n: "bodyData"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: false
       sh: "[Internal] The body content of the need as a Prosemirror document JSON string."
       t: "`$STRING`"
@@ -40,6 +71,13 @@ main: kit: entity: customer_need: {
       sh: "An optional comment providing additional context for this need."
       t: "`$OBJECT`"
     }
+    commentId: {
+      h: "Comment Id"
+      n: "commentId"
+      r: false
+      sh: "The UUID of an existing comment to associate with this need for additional context."
+      t: "`$STRING`"
+    }
     content: {
       h: "Content"
       n: "content"
@@ -47,9 +85,22 @@ main: kit: entity: customer_need: {
       sh: "The effective Markdown content shown for this customer need."
       t: "`$STRING`"
     }
+    createAsUser: {
+      h: "Create As User"
+      n: "createAsUser"
+      r: false
+      sh: "Create the need attributed to an external user with the provided name."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The time at which the entity was created."
       t: "`$ANY`"
@@ -68,9 +119,36 @@ main: kit: entity: customer_need: {
       sh: "The customer organization this need belongs to."
       t: "`$OBJECT`"
     }
+    customerExternalId: {
+      h: "Customer External Id"
+      n: "customerExternalId"
+      r: false
+      sh: "The external system ID of the customer this need belongs to."
+      t: "`$STRING`"
+    }
+    customerId: {
+      h: "Customer Id"
+      n: "customerId"
+      r: false
+      sh: "The UUID of the customer this need belongs to."
+      t: "`$STRING`"
+    }
+    displayIconUrl: {
+      h: "Display Icon Url"
+      n: "displayIconUrl"
+      r: false
+      sh: "Avatar URL for the external user specified in `createAsUser`."
+      t: "`$STRING`"
+    }
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -82,6 +160,13 @@ main: kit: entity: customer_need: {
       sh: "The issue this need is linked to."
       t: "`$OBJECT`"
     }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      r: false
+      sh: "The issue to link this need to."
+      t: "`$STRING`"
+    }
     originalIssue: {
       h: "Original Issue"
       n: "originalIssue"
@@ -92,6 +177,16 @@ main: kit: entity: customer_need: {
     priority: {
       h: "Priority"
       n: "priority"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "Whether the customer need is important or not."
       t: "`$NUMBER`"
@@ -109,6 +204,13 @@ main: kit: entity: customer_need: {
       r: false
       sh: "The project attachment linked to this need."
       t: "`$OBJECT`"
+    }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      r: false
+      sh: "[INTERNAL] The project to link this need to."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -137,6 +239,23 @@ main: kit: entity: customer_need: {
       name: "create"
       points: [
         {
+          bf: [
+            "attachmentId"
+            "attachmentUrl"
+            "body"
+            "bodyData"
+            "commentId"
+            "createAsUser"
+            "createdAt"
+            "customerExternalId"
+            "customerId"
+            "displayIconUrl"
+            "id"
+            "issueId"
+            "priority"
+            "projectId"
+          ]
+          br: false
           co: {
             id: "POST customerNeedCreate"
             source: "graphql"
@@ -164,6 +283,12 @@ main: kit: entity: customer_need: {
           }
         }
         {
+          bf: [
+            "attachmentId"
+          ]
+          br: [
+            "attachmentId"
+          ]
           co: {
             id: "POST customerNeedCreateFromAttachment"
             source: "graphql"
@@ -223,6 +348,13 @@ main: kit: entity: customer_need: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -247,7 +379,7 @@ main: kit: entity: customer_need: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -428,6 +560,18 @@ main: kit: entity: customer_need: {
       name: "update"
       points: [
         {
+          bf: [
+            "applyPriorityToRelatedNeeds"
+            "attachmentUrl"
+            "body"
+            "bodyData"
+            "customerExternalId"
+            "customerId"
+            "issueId"
+            "priority"
+            "projectId"
+          ]
+          br: false
           co: {
             id: "POST customerNeedUpdate"
             source: "graphql"

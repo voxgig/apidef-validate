@@ -54,6 +54,13 @@ main: kit: entity: document: {
       sh: "[Internal] The cycle that the document is associated with."
       t: "`$OBJECT`"
     }
+    cycleId: {
+      h: "Cycle Id"
+      n: "cycleId"
+      r: false
+      sh: "[Internal] Related cycle for the document."
+      t: "`$STRING`"
+    }
     documentContentId: {
       h: "Document Content Id"
       n: "documentContentId"
@@ -78,6 +85,12 @@ main: kit: entity: document: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -89,12 +102,26 @@ main: kit: entity: document: {
       sh: "The initiative that the document is associated with."
       t: "`$OBJECT`"
     }
+    initiativeId: {
+      h: "Initiative Id"
+      n: "initiativeId"
+      r: false
+      sh: "[Internal] Related initiative for the document."
+      t: "`$STRING`"
+    }
     issue: {
       h: "Issue"
       n: "issue"
       r: false
       sh: "The issue that the document is associated with."
       t: "`$OBJECT`"
+    }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      r: false
+      sh: "Related issue for the document."
+      t: "`$STRING`"
     }
     lastAppliedTemplate: {
       h: "Last Applied Template"
@@ -103,12 +130,26 @@ main: kit: entity: document: {
       sh: "The last template that was applied to this document."
       t: "`$OBJECT`"
     }
+    lastAppliedTemplateId: {
+      h: "Last Applied Template Id"
+      n: "lastAppliedTemplateId"
+      r: false
+      sh: "The ID of the last template applied to the document."
+      t: "`$STRING`"
+    }
     owner: {
       h: "Owner"
       n: "owner"
       r: false
       sh: "The owner of the document."
       t: "`$OBJECT`"
+    }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The owner of the document."
+      t: "`$STRING`"
     }
     project: {
       h: "Project"
@@ -117,12 +158,33 @@ main: kit: entity: document: {
       sh: "The project that the document is associated with."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      r: false
+      sh: "Related project for the document."
+      t: "`$STRING`"
+    }
     release: {
       h: "Release"
       n: "release"
       r: false
       sh: "The release that the document is associated with."
       t: "`$OBJECT`"
+    }
+    releaseId: {
+      h: "Release Id"
+      n: "releaseId"
+      r: false
+      sh: "Related release for the document."
+      t: "`$STRING`"
+    }
+    resourceFolderId: {
+      h: "Resource Folder Id"
+      n: "resourceFolderId"
+      r: false
+      sh: "[Internal] The resource folder containing the document."
+      t: "`$STRING`"
     }
     slugId: {
       h: "Slug Id"
@@ -134,9 +196,26 @@ main: kit: entity: document: {
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the document in its parent entity's resources list."
       t: "`$NUMBER`"
+    }
+    subscriberIds: {
+      h: "Subscriber Ids"
+      n: "subscriberIds"
+      r: false
+      sh: "[INTERNAL] The identifiers of the users subscribing to this document."
+      t: "`$ARRAY`"
     }
     summary: {
       h: "Summary"
@@ -152,9 +231,22 @@ main: kit: entity: document: {
       sh: "[Internal] The team that the document is associated with."
       t: "`$OBJECT`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "[Internal] Related team for the document."
+      t: "`$STRING`"
+    }
     title: {
       h: "Title"
       n: "title"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The title of the document."
       t: "`$STRING`"
@@ -200,6 +292,27 @@ main: kit: entity: document: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "content"
+            "cycleId"
+            "icon"
+            "id"
+            "initiativeId"
+            "issueId"
+            "lastAppliedTemplateId"
+            "ownerId"
+            "projectId"
+            "releaseId"
+            "resourceFolderId"
+            "sortOrder"
+            "subscriberIds"
+            "teamId"
+            "title"
+          ]
+          br: [
+            "title"
+          ]
           co: {
             id: "POST documentCreate"
             source: "graphql"
@@ -256,6 +369,13 @@ main: kit: entity: document: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -280,7 +400,14 @@ main: kit: entity: document: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -447,6 +574,26 @@ main: kit: entity: document: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "content"
+            "cycleId"
+            "hiddenAt"
+            "icon"
+            "initiativeId"
+            "issueId"
+            "lastAppliedTemplateId"
+            "ownerId"
+            "projectId"
+            "releaseId"
+            "resourceFolderId"
+            "sortOrder"
+            "subscriberIds"
+            "teamId"
+            "title"
+            "trashed"
+          ]
+          br: false
           co: {
             id: "POST documentUpdate"
             source: "graphql"

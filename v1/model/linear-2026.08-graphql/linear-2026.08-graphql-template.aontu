@@ -57,6 +57,12 @@ main: kit: entity: template: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -85,6 +91,12 @@ main: kit: entity: template: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the template."
       t: "`$STRING`"
@@ -103,9 +115,26 @@ main: kit: entity: template: {
       sh: "The release pipeline this template is bound to."
       t: "`$OBJECT`"
     }
+    pipelineId: {
+      h: "Pipeline Id"
+      n: "pipelineId"
+      r: false
+      sh: "The identifier of the release pipeline this template is bound to."
+      t: "`$STRING`"
+    }
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the template within the templates list."
       t: "`$NUMBER`"
@@ -117,9 +146,22 @@ main: kit: entity: template: {
       sh: "The team that the template is associated with."
       t: "`$OBJECT`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "The identifier or key of the team associated with the template."
+      t: "`$STRING`"
+    }
     templateData: {
       h: "Template Data"
       n: "templateData"
+      op: {
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The template data as a JSON-encoded string containing the pre-filled attributes for the entity type (e.g., issue fields, project configuration, or document content)."
       t: "`$ANY`"
@@ -151,6 +193,23 @@ main: kit: entity: template: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "icon"
+            "id"
+            "name"
+            "pipelineId"
+            "sortOrder"
+            "teamId"
+            "templateData"
+            "type"
+          ]
+          br: [
+            "name"
+            "templateData"
+            "type"
+          ]
           co: {
             id: "POST templateCreate"
             source: "graphql"
@@ -347,6 +406,16 @@ main: kit: entity: template: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "icon"
+            "name"
+            "sortOrder"
+            "teamId"
+            "templateData"
+          ]
+          br: false
           co: {
             id: "POST templateUpdate"
             source: "graphql"

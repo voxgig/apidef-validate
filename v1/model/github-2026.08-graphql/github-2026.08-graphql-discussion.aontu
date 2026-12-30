@@ -36,6 +36,12 @@ main: kit: entity: discussion: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The main text of the discussion post."
       t: "`$STRING`"
@@ -60,6 +66,26 @@ main: kit: entity: discussion: {
       r: false
       sh: "The category for this discussion."
       t: "`$OBJECT`"
+    }
+    categoryId: {
+      h: "Category Id"
+      n: "categoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The id of the discussion category to associate with this discussion."
+      t: "`$STRING`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
     }
     closed: {
       h: "Closed"
@@ -95,6 +121,19 @@ main: kit: entity: discussion: {
       r: false
       sh: "Identifies the primary key from the database."
       t: "`$INTEGER`"
+    }
+    discussionId: {
+      h: "Discussion Id"
+      n: "discussionId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the discussion to update."
+      t: "`$STRING`"
     }
     id: {
       h: "Id"
@@ -159,6 +198,19 @@ main: kit: entity: discussion: {
       sh: "The repository associated with this node."
       t: "`$OBJECT`"
     }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The id of the repository on which to create the discussion."
+      t: "`$STRING`"
+    }
     resourcePath: {
       h: "Resource Path"
       n: "resourcePath"
@@ -176,6 +228,12 @@ main: kit: entity: discussion: {
     title: {
       h: "Title"
       n: "title"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The title of this discussion."
       t: "`$STRING`"
@@ -291,6 +349,19 @@ main: kit: entity: discussion: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "categoryId"
+            "clientMutationId"
+            "repositoryId"
+            "title"
+          ]
+          br: [
+            "body"
+            "categoryId"
+            "repositoryId"
+            "title"
+          ]
           co: {
             id: "POST createDiscussion"
             source: "graphql"
@@ -318,6 +389,14 @@ main: kit: entity: discussion: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "discussionId"
+            "reason"
+          ]
+          br: [
+            "discussionId"
+          ]
           co: {
             id: "POST closeDiscussion"
             source: "graphql"
@@ -348,6 +427,13 @@ main: kit: entity: discussion: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST markDiscussionCommentAsAnswer"
             source: "graphql"
@@ -378,6 +464,13 @@ main: kit: entity: discussion: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "discussionId"
+          ]
+          br: [
+            "discussionId"
+          ]
           co: {
             id: "POST reopenDiscussion"
             source: "graphql"
@@ -408,6 +501,13 @@ main: kit: entity: discussion: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST unmarkDiscussionCommentAsAnswer"
             source: "graphql"
@@ -443,6 +543,13 @@ main: kit: entity: discussion: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST deleteDiscussion"
             source: "graphql"
@@ -475,6 +582,16 @@ main: kit: entity: discussion: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "categoryId"
+            "clientMutationId"
+            "discussionId"
+            "title"
+          ]
+          br: [
+            "discussionId"
+          ]
           co: {
             id: "POST updateDiscussion"
             source: "graphql"

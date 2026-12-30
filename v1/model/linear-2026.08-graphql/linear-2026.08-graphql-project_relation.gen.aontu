@@ -8,6 +8,12 @@ main: kit: entity: project_relation: {
     anchorType: {
       h: "Anchor Type"
       n: "anchorType"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The type of anchor on the source project end of the relation, indicating whether it is anchored to the project itself or a specific milestone."
       t: "`$STRING`"
@@ -29,6 +35,12 @@ main: kit: entity: project_relation: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -40,6 +52,19 @@ main: kit: entity: project_relation: {
       sh: "The source project in the dependency relation."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the project that is related to another project."
+      t: "`$STRING`"
+    }
     projectMilestone: {
       h: "Project Milestone"
       n: "projectMilestone"
@@ -47,9 +72,22 @@ main: kit: entity: project_relation: {
       sh: "The specific milestone within the source project that the relation is anchored to."
       t: "`$OBJECT`"
     }
+    projectMilestoneId: {
+      h: "Project Milestone Id"
+      n: "projectMilestoneId"
+      r: false
+      sh: "The identifier of the project milestone."
+      t: "`$STRING`"
+    }
     relatedAnchorType: {
       h: "Related Anchor Type"
       n: "relatedAnchorType"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The type of anchor on the target project end of the relation, indicating whether it is anchored to the project itself or a specific milestone."
       t: "`$STRING`"
@@ -61,6 +99,19 @@ main: kit: entity: project_relation: {
       sh: "The target project in the dependency relation."
       t: "`$OBJECT`"
     }
+    relatedProjectId: {
+      h: "Related Project Id"
+      n: "relatedProjectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the related project."
+      t: "`$STRING`"
+    }
     relatedProjectMilestone: {
       h: "Related Project Milestone"
       n: "relatedProjectMilestone"
@@ -68,9 +119,22 @@ main: kit: entity: project_relation: {
       sh: "The specific milestone within the target project that the relation is anchored to."
       t: "`$OBJECT`"
     }
+    relatedProjectMilestoneId: {
+      h: "Related Project Milestone Id"
+      n: "relatedProjectMilestoneId"
+      r: false
+      sh: "The identifier of the related project milestone."
+      t: "`$STRING`"
+    }
     type: {
       h: "Type"
       n: "type"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The type of dependency relationship from the project to the related project (e.g., blocks)."
       t: "`$STRING`"
@@ -102,6 +166,23 @@ main: kit: entity: project_relation: {
       name: "create"
       points: [
         {
+          bf: [
+            "anchorType"
+            "id"
+            "projectId"
+            "projectMilestoneId"
+            "relatedAnchorType"
+            "relatedProjectId"
+            "relatedProjectMilestoneId"
+            "type"
+          ]
+          br: [
+            "anchorType"
+            "projectId"
+            "relatedAnchorType"
+            "relatedProjectId"
+            "type"
+          ]
           co: {
             id: "POST projectRelationCreate"
             source: "graphql"
@@ -182,7 +263,7 @@ main: kit: entity: project_relation: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -339,6 +420,16 @@ main: kit: entity: project_relation: {
       name: "update"
       points: [
         {
+          bf: [
+            "anchorType"
+            "projectId"
+            "projectMilestoneId"
+            "relatedAnchorType"
+            "relatedProjectId"
+            "relatedProjectMilestoneId"
+            "type"
+          ]
+          br: false
           co: {
             id: "POST projectRelationUpdate"
             source: "graphql"

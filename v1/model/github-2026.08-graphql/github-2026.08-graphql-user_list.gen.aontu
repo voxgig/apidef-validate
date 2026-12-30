@@ -5,6 +5,13 @@ main: kit: entity: user_list: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -29,6 +36,16 @@ main: kit: entity: user_list: {
     isPrivate: {
       h: "Is Private"
       n: "isPrivate"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether or not this list is private"
       t: "`$BOOLEAN`"
@@ -40,9 +57,28 @@ main: kit: entity: user_list: {
       sh: "The date and time at which this list was created or last had items added to it"
       t: "`$ANY`"
     }
+    listId: {
+      h: "List Id"
+      n: "listId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the list to update."
+      t: "`$STRING`"
+    }
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of this list"
       t: "`$STRING`"
@@ -81,6 +117,15 @@ main: kit: entity: user_list: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "description"
+            "isPrivate"
+            "name"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST createUserList"
             source: "graphql"
@@ -113,6 +158,16 @@ main: kit: entity: user_list: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "description"
+            "isPrivate"
+            "listId"
+            "name"
+          ]
+          br: [
+            "listId"
+          ]
           co: {
             id: "POST updateUserList"
             source: "graphql"

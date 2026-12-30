@@ -29,6 +29,12 @@ main: kit: entity: o_auth_application: {
     developer: {
       h: "Developer"
       n: "developer"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Name of the developer or company that built the OAuth application."
       t: "`$STRING`"
@@ -36,6 +42,16 @@ main: kit: entity: o_auth_application: {
     developerUrl: {
       h: "Developer Url"
       n: "developerUrl"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "URL of the developer's website, homepage, or documentation."
       t: "`$STRING`"
@@ -50,15 +66,32 @@ main: kit: entity: o_auth_application: {
     grantTypes: {
       h: "Grant Types"
       n: "grantTypes"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "OAuth grant types supported by this application."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     id: {
       h: "Id"
       n: "id"
       r: true
       sh: "The unique identifier of the OAuth application."
+      t: "`$STRING`"
+    }
+    idempotencyKey: {
+      h: "Idempotency Key"
+      n: "idempotencyKey"
+      r: false
+      sh: "Optional client-supplied idempotency key."
       t: "`$STRING`"
     }
     imageUrl: {
@@ -71,6 +104,12 @@ main: kit: entity: o_auth_application: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The human-readable name of the OAuth application."
       t: "`$STRING`"
@@ -78,9 +117,15 @@ main: kit: entity: o_auth_application: {
     redirectUris: {
       h: "Redirect Uris"
       n: "redirectUris"
+      op: {
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "Allowed redirect URIs for OAuth authorization flows."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     updatedAt: {
       h: "Updated At"
@@ -92,6 +137,12 @@ main: kit: entity: o_auth_application: {
     webhookEnabled: {
       h: "Webhook Enabled"
       n: "webhookEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether webhook delivery is enabled for this OAuth application."
       t: "`$BOOLEAN`"
@@ -99,9 +150,19 @@ main: kit: entity: o_auth_application: {
     webhookResourceTypes: {
       h: "Webhook Resource Types"
       n: "webhookResourceTypes"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "Resource types the OAuth application's webhooks subscribe to."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     webhookUrl: {
       h: "Webhook Url"
@@ -123,6 +184,23 @@ main: kit: entity: o_auth_application: {
       name: "create"
       points: [
         {
+          bf: [
+            "description"
+            "developer"
+            "developerUrl"
+            "grantTypes"
+            "idempotencyKey"
+            "imageUrl"
+            "name"
+            "redirectUris"
+            "webhookResourceTypes"
+            "webhookUrl"
+          ]
+          br: [
+            "developer"
+            "name"
+            "redirectUris"
+          ]
           co: {
             id: "POST oauthApplicationCreate"
             source: "graphql"
@@ -228,6 +306,19 @@ main: kit: entity: o_auth_application: {
       name: "update"
       points: [
         {
+          bf: [
+            "description"
+            "developer"
+            "developerUrl"
+            "grantTypes"
+            "imageUrl"
+            "name"
+            "redirectUris"
+            "webhookEnabled"
+            "webhookResourceTypes"
+            "webhookUrl"
+          ]
+          br: false
           co: {
             id: "POST oauthApplicationUpdate"
             source: "graphql"

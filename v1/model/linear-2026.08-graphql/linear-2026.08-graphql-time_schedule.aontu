@@ -19,6 +19,19 @@ main: kit: entity: time_schedule: {
       sh: "The time at which the entity was created."
       t: "`$ANY`"
     }
+    entries: {
+      h: "Entries"
+      n: "entries"
+      op: {
+        create: {
+          req: true
+          type: "`$ARRAY`"
+        }
+      }
+      r: false
+      sh: "The schedule entries."
+      t: "`$ARRAY`"
+    }
     externalId: {
       h: "External Id"
       n: "externalId"
@@ -36,6 +49,12 @@ main: kit: entity: time_schedule: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -50,6 +69,12 @@ main: kit: entity: time_schedule: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the schedule."
       t: "`$STRING`"
@@ -81,6 +106,17 @@ main: kit: entity: time_schedule: {
       name: "create"
       points: [
         {
+          bf: [
+            "entries"
+            "externalId"
+            "externalUrl"
+            "id"
+            "name"
+          ]
+          br: [
+            "entries"
+            "name"
+          ]
           co: {
             id: "POST timeScheduleCreate"
             source: "graphql"
@@ -161,7 +197,7 @@ main: kit: entity: time_schedule: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -318,6 +354,13 @@ main: kit: entity: time_schedule: {
       name: "update"
       points: [
         {
+          bf: [
+            "entries"
+            "externalId"
+            "externalUrl"
+            "name"
+          ]
+          br: false
           co: {
             id: "POST timeScheduleUpsertExternal"
             source: "graphql"
@@ -366,6 +409,13 @@ main: kit: entity: time_schedule: {
           }
         }
         {
+          bf: [
+            "entries"
+            "externalId"
+            "externalUrl"
+            "name"
+          ]
+          br: false
           co: {
             id: "POST timeScheduleUpdate"
             source: "graphql"

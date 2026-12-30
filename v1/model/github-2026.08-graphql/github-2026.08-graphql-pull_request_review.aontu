@@ -22,6 +22,12 @@ main: kit: entity: pull_request_review: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the pull request review body."
       t: "`$STRING`"
@@ -40,12 +46,33 @@ main: kit: entity: pull_request_review: {
       sh: "The body of this review rendered as plain text."
       t: "`$STRING`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    comments: {
+      h: "Comments"
+      n: "comments"
+      r: false
+      sh: "The review line comments."
+      t: "`$ARRAY`"
+    }
     commit: {
       h: "Commit"
       n: "commit"
       r: false
       sh: "Identifies the commit associated with this pull request review."
       t: "`$OBJECT`"
+    }
+    commitOID: {
+      h: "Commit Oid"
+      n: "commitOID"
+      r: false
+      sh: "The commit OID the review pertains to."
+      t: "`$ANY`"
     }
     createdAt: {
       h: "Created At"
@@ -60,6 +87,13 @@ main: kit: entity: pull_request_review: {
       r: true
       sh: "Check if this comment was created via an email reply."
       t: "`$BOOLEAN`"
+    }
+    event: {
+      h: "Event"
+      n: "event"
+      r: false
+      sh: "The event to perform on the pull request review."
+      t: "`$STRING`"
     }
     fullDatabaseId: {
       h: "Full Database Id"
@@ -117,6 +151,32 @@ main: kit: entity: pull_request_review: {
       sh: "Identifies the pull request associated with this pull request review."
       t: "`$OBJECT`"
     }
+    pullRequestId: {
+      h: "Pull Request Id"
+      n: "pullRequestId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the pull request to modify."
+      t: "`$STRING`"
+    }
+    pullRequestReviewId: {
+      h: "Pull Request Review Id"
+      n: "pullRequestReviewId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the pull request review to modify."
+      t: "`$STRING`"
+    }
     repository: {
       h: "Repository"
       n: "repository"
@@ -144,6 +204,13 @@ main: kit: entity: pull_request_review: {
       r: false
       sh: "Identifies when the Pull Request Review was submitted"
       t: "`$ANY`"
+    }
+    threads: {
+      h: "Threads"
+      n: "threads"
+      r: false
+      sh: "The review line comment threads."
+      t: "`$ARRAY`"
     }
     updatedAt: {
       h: "Updated At"
@@ -199,7 +266,7 @@ main: kit: entity: pull_request_review: {
       n: "viewerCannotUpdateReasons"
       r: true
       sh: "Reasons why the current viewer can not update this comment."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerDidAuthor: {
       h: "Viewer Did Author"
@@ -221,6 +288,18 @@ main: kit: entity: pull_request_review: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "comments"
+            "commitOID"
+            "event"
+            "pullRequestId"
+            "threads"
+          ]
+          br: [
+            "pullRequestId"
+          ]
           co: {
             id: "POST addPullRequestReview"
             source: "graphql"
@@ -248,6 +327,13 @@ main: kit: entity: pull_request_review: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST deletePullRequestReviewComment"
             source: "graphql"
@@ -278,6 +364,15 @@ main: kit: entity: pull_request_review: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "message"
+            "pullRequestReviewId"
+          ]
+          br: [
+            "message"
+            "pullRequestReviewId"
+          ]
           co: {
             id: "POST dismissPullRequestReview"
             source: "graphql"
@@ -308,6 +403,16 @@ main: kit: entity: pull_request_review: {
           }
         }
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "event"
+            "pullRequestId"
+            "pullRequestReviewId"
+          ]
+          br: [
+            "event"
+          ]
           co: {
             id: "POST submitPullRequestReview"
             source: "graphql"
@@ -343,6 +448,13 @@ main: kit: entity: pull_request_review: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "pullRequestReviewId"
+          ]
+          br: [
+            "pullRequestReviewId"
+          ]
           co: {
             id: "POST deletePullRequestReview"
             source: "graphql"
@@ -375,6 +487,15 @@ main: kit: entity: pull_request_review: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "pullRequestReviewId"
+          ]
+          br: [
+            "body"
+            "pullRequestReviewId"
+          ]
           co: {
             id: "POST updatePullRequestReview"
             source: "graphql"
