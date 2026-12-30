@@ -10,11 +10,28 @@ main: kit: entity: repository_custom_property: {
       n: "allowedValues"
       r: false
       sh: "The allowed values for the custom property."
+      t: "`$ARRAY`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
       t: "`$STRING`"
     }
     defaultValue: {
       h: "Default Value"
       n: "defaultValue"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "The default value of the custom property, if the property is `required`."
       t: "`$ANY`"
@@ -47,6 +64,19 @@ main: kit: entity: repository_custom_property: {
       sh: "The regex pattern that the value of the custom property must match, if the `value_type` is `string`."
       t: "`$STRING`"
     }
+    repositoryCustomPropertyId: {
+      h: "Repository Custom Property Id"
+      n: "repositoryCustomPropertyId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the source of the custom property."
+      t: "`$STRING`"
+    }
     requireExplicitValues: {
       h: "Require Explicit Values"
       n: "requireExplicitValues"
@@ -61,6 +91,19 @@ main: kit: entity: repository_custom_property: {
       sh: "Whether the custom property is required."
       t: "`$BOOLEAN`"
     }
+    sourceId: {
+      h: "Source Id"
+      n: "sourceId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the source in which a new custom property should be created in."
+      t: "`$STRING`"
+    }
     valueType: {
       h: "Value Type"
       n: "valueType"
@@ -71,6 +114,16 @@ main: kit: entity: repository_custom_property: {
     valuesEditableBy: {
       h: "Values Editable By"
       n: "valuesEditableBy"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Who can edit the values of this repository custom property."
       t: "`$STRING`"
@@ -88,6 +141,24 @@ main: kit: entity: repository_custom_property: {
       name: "create"
       points: [
         {
+          bf: [
+            "allowedValues"
+            "clientMutationId"
+            "defaultValue"
+            "description"
+            "propertyName"
+            "regex"
+            "requireExplicitValues"
+            "required"
+            "sourceId"
+            "valueType"
+            "valuesEditableBy"
+          ]
+          br: [
+            "propertyName"
+            "sourceId"
+            "valueType"
+          ]
           co: {
             id: "POST createRepositoryCustomProperty"
             source: "graphql"
@@ -115,6 +186,13 @@ main: kit: entity: repository_custom_property: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "repositoryCustomPropertyId"
+          ]
+          br: [
+            "repositoryCustomPropertyId"
+          ]
           co: {
             id: "POST promoteRepositoryCustomProperty"
             source: "graphql"
@@ -150,6 +228,13 @@ main: kit: entity: repository_custom_property: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST deleteRepositoryCustomProperty"
             source: "graphql"
@@ -182,6 +267,20 @@ main: kit: entity: repository_custom_property: {
       name: "update"
       points: [
         {
+          bf: [
+            "allowedValues"
+            "clientMutationId"
+            "defaultValue"
+            "description"
+            "regex"
+            "repositoryCustomPropertyId"
+            "requireExplicitValues"
+            "required"
+            "valuesEditableBy"
+          ]
+          br: [
+            "repositoryCustomPropertyId"
+          ]
           co: {
             id: "POST updateRepositoryCustomProperty"
             source: "graphql"

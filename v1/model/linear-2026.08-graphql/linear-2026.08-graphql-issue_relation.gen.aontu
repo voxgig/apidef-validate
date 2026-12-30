@@ -22,6 +22,12 @@ main: kit: entity: issue_relation: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -33,6 +39,19 @@ main: kit: entity: issue_relation: {
       sh: "The source issue whose relationship is being described."
       t: "`$OBJECT`"
     }
+    issueId: {
+      h: "Issue Id"
+      n: "issueId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the issue that is related to another issue."
+      t: "`$STRING`"
+    }
     relatedIssue: {
       h: "Related Issue"
       n: "relatedIssue"
@@ -40,9 +59,28 @@ main: kit: entity: issue_relation: {
       sh: "The target issue that the source issue is related to."
       t: "`$OBJECT`"
     }
+    relatedIssueId: {
+      h: "Related Issue Id"
+      n: "relatedIssueId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the related issue."
+      t: "`$STRING`"
+    }
     type: {
       h: "Type"
       n: "type"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The type of relationship between the source issue and the related issue."
       t: "`$STRING`"
@@ -67,6 +105,17 @@ main: kit: entity: issue_relation: {
       name: "create"
       points: [
         {
+          bf: [
+            "id"
+            "issueId"
+            "relatedIssueId"
+            "type"
+          ]
+          br: [
+            "issueId"
+            "relatedIssueId"
+            "type"
+          ]
           co: {
             id: "POST issueRelationCreate"
             source: "graphql"
@@ -163,7 +212,7 @@ main: kit: entity: issue_relation: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -320,6 +369,12 @@ main: kit: entity: issue_relation: {
       name: "update"
       points: [
         {
+          bf: [
+            "issueId"
+            "relatedIssueId"
+            "type"
+          ]
+          br: false
           co: {
             id: "POST issueRelationUpdate"
             source: "graphql"

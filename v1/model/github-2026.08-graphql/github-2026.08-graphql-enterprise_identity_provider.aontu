@@ -5,9 +5,22 @@ main: kit: entity: enterprise_identity_provider: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     digestMethod: {
       h: "Digest Method"
       n: "digestMethod"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "The digest algorithm used to sign SAML requests for the identity provider."
       t: "`$STRING`"
@@ -19,6 +32,19 @@ main: kit: entity: enterprise_identity_provider: {
       sh: "The enterprise this identity provider belongs to."
       t: "`$OBJECT`"
     }
+    enterpriseId: {
+      h: "Enterprise Id"
+      n: "enterpriseId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the enterprise on which to set an identity provider."
+      t: "`$STRING`"
+    }
     id: {
       h: "Id"
       n: "id"
@@ -29,6 +55,12 @@ main: kit: entity: enterprise_identity_provider: {
     idpCertificate: {
       h: "Idp Certificate"
       n: "idpCertificate"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "The x509 certificate used by the identity provider to sign assertions and responses."
       t: "`$ANY`"
@@ -45,11 +77,17 @@ main: kit: entity: enterprise_identity_provider: {
       n: "recoveryCodes"
       r: false
       sh: "Recovery codes that can be used by admins to access the enterprise if the identity provider is unavailable."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     signatureMethod: {
       h: "Signature Method"
       n: "signatureMethod"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
       r: false
       sh: "The signature algorithm used to sign SAML requests for the identity provider."
       t: "`$STRING`"
@@ -57,6 +95,12 @@ main: kit: entity: enterprise_identity_provider: {
     ssoUrl: {
       h: "Sso Url"
       n: "ssoUrl"
+      op: {
+        update: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
       r: false
       sh: "The URL endpoint for the identity provider's SAML SSO."
       t: "`$ANY`"
@@ -74,6 +118,13 @@ main: kit: entity: enterprise_identity_provider: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "enterpriseId"
+          ]
+          br: [
+            "enterpriseId"
+          ]
           co: {
             id: "POST regenerateEnterpriseIdentityProviderRecoveryCodes"
             source: "graphql"
@@ -109,6 +160,13 @@ main: kit: entity: enterprise_identity_provider: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "enterpriseId"
+          ]
+          br: [
+            "enterpriseId"
+          ]
           co: {
             id: "POST removeEnterpriseIdentityProvider"
             source: "graphql"
@@ -141,6 +199,22 @@ main: kit: entity: enterprise_identity_provider: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "digestMethod"
+            "enterpriseId"
+            "idpCertificate"
+            "issuer"
+            "signatureMethod"
+            "ssoUrl"
+          ]
+          br: [
+            "digestMethod"
+            "enterpriseId"
+            "idpCertificate"
+            "signatureMethod"
+            "ssoUrl"
+          ]
           co: {
             id: "POST setEnterpriseIdentityProvider"
             source: "graphql"

@@ -15,6 +15,12 @@ main: kit: entity: workflow_state: {
     color: {
       h: "Color"
       n: "color"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The state's UI color as a HEX string."
       t: "`$STRING`"
@@ -36,6 +42,12 @@ main: kit: entity: workflow_state: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -50,6 +62,12 @@ main: kit: entity: workflow_state: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The state's human-readable name (e.g., 'In Progress', 'Done', 'Backlog')."
       t: "`$STRING`"
@@ -57,6 +75,16 @@ main: kit: entity: workflow_state: {
     position: {
       h: "Position"
       n: "position"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The position of the state in the team's workflow."
       t: "`$NUMBER`"
@@ -67,6 +95,19 @@ main: kit: entity: workflow_state: {
       r: false
       sh: "The team that this workflow state belongs to."
       t: "`$OBJECT`"
+    }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The team associated with the state."
+      t: "`$STRING`"
     }
     type: {
       h: "Type"
@@ -95,6 +136,21 @@ main: kit: entity: workflow_state: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "id"
+            "name"
+            "position"
+            "teamId"
+            "type"
+          ]
+          br: [
+            "color"
+            "name"
+            "teamId"
+            "type"
+          ]
           co: {
             id: "POST workflowStateCreate"
             source: "graphql"
@@ -151,6 +207,13 @@ main: kit: entity: workflow_state: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -175,7 +238,7 @@ main: kit: entity: workflow_state: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -289,6 +352,13 @@ main: kit: entity: workflow_state: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "name"
+            "position"
+          ]
+          br: false
           co: {
             id: "POST workflowStateUpdate"
             source: "graphql"

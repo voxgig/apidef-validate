@@ -12,6 +12,20 @@ main: kit: entity: ref: {
       sh: "Branch protection rules for this ref"
       t: "`$OBJECT`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    force: {
+      h: "Force"
+      n: "force"
+      r: false
+      sh: "Permit updates of branch Refs that are not fast-forwards?"
+      t: "`$BOOLEAN`"
+    }
     id: {
       h: "Id"
       n: "id"
@@ -26,11 +40,41 @@ main: kit: entity: ref: {
       sh: "The ref name."
       t: "`$STRING`"
     }
+    oid: {
+      h: "Oid"
+      n: "oid"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+        update: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      sh: "The GitObjectID that the new Ref shall target."
+      t: "`$ANY`"
+    }
     prefix: {
       h: "Prefix"
       n: "prefix"
       r: true
       sh: "The ref's prefix, such as `refs/heads/` or `refs/tags/`."
+      t: "`$STRING`"
+    }
+    refId: {
+      h: "Ref Id"
+      n: "refId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the Ref to be updated."
       t: "`$STRING`"
     }
     repository: {
@@ -39,6 +83,19 @@ main: kit: entity: ref: {
       r: false
       sh: "The repository the ref belongs to."
       t: "`$OBJECT`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the Repository to create the Ref in."
+      t: "`$STRING`"
     }
     target: {
       h: "Target"
@@ -60,6 +117,17 @@ main: kit: entity: ref: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "name"
+            "oid"
+            "repositoryId"
+          ]
+          br: [
+            "name"
+            "oid"
+            "repositoryId"
+          ]
           co: {
             id: "POST createRef"
             source: "graphql"
@@ -92,6 +160,16 @@ main: kit: entity: ref: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "force"
+            "oid"
+            "refId"
+          ]
+          br: [
+            "oid"
+            "refId"
+          ]
           co: {
             id: "POST updateRef"
             source: "graphql"

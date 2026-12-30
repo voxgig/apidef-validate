@@ -12,6 +12,27 @@ main: kit: entity: issue: {
       sh: "Reason that the conversation was locked."
       t: "`$STRING`"
     }
+    agentAssignment: {
+      h: "Agent Assignment"
+      n: "agentAssignment"
+      r: false
+      sh: "Configuration for assigning Copilot to this issue."
+      t: "`$OBJECT`"
+    }
+    assigneeIds: {
+      h: "Assignee Ids"
+      n: "assigneeIds"
+      r: false
+      sh: "The Node ID of assignees for this issue."
+      t: "`$ARRAY`"
+    }
+    assignees: {
+      h: "Assignees"
+      n: "assignees"
+      r: false
+      sh: "An array of actors to assign to this issue, each with optional rationale or suggest flag."
+      t: "`$ARRAY`"
+    }
     authorAssociation: {
       h: "Author Association"
       n: "authorAssociation"
@@ -22,6 +43,16 @@ main: kit: entity: issue: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the body of the issue."
       t: "`$STRING`"
@@ -53,6 +84,13 @@ main: kit: entity: issue: {
       r: true
       sh: "The http URL for this issue body"
       t: "`$ANY`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
     }
     closed: {
       h: "Closed"
@@ -131,12 +169,47 @@ main: kit: entity: issue: {
       sh: "Is this issue read by the viewer"
       t: "`$BOOLEAN`"
     }
+    issueFields: {
+      h: "Issue Fields"
+      n: "issueFields"
+      r: false
+      sh: "An array of issue fields to set on the issue during creation"
+      t: "`$ARRAY`"
+    }
+    issueTemplate: {
+      h: "Issue Template"
+      n: "issueTemplate"
+      r: false
+      sh: "The name of an issue template in the repository, assigns labels and assignees from the template to the issue"
+      t: "`$STRING`"
+    }
     issueType: {
       h: "Issue Type"
       n: "issueType"
       r: false
       sh: "The issue type for this Issue"
       t: "`$OBJECT`"
+    }
+    issueTypeId: {
+      h: "Issue Type Id"
+      n: "issueTypeId"
+      r: false
+      sh: "The Node ID of the issue type for this issue"
+      t: "`$STRING`"
+    }
+    labelIds: {
+      h: "Label Ids"
+      n: "labelIds"
+      r: false
+      sh: "An array of Node IDs of labels for this issue."
+      t: "`$ARRAY`"
+    }
+    labels: {
+      h: "Labels"
+      n: "labels"
+      r: false
+      sh: "An array of labels to set on this issue, each with optional rationale or suggest flag."
+      t: "`$ARRAY`"
     }
     lastEditedAt: {
       h: "Last Edited At"
@@ -159,6 +232,13 @@ main: kit: entity: issue: {
       sh: "Identifies the milestone associated with the issue."
       t: "`$OBJECT`"
     }
+    milestoneId: {
+      h: "Milestone Id"
+      n: "milestoneId"
+      r: false
+      sh: "The Node ID of the milestone for this issue."
+      t: "`$STRING`"
+    }
     number: {
       h: "Number"
       n: "number"
@@ -173,12 +253,33 @@ main: kit: entity: issue: {
       sh: "The parent entity of the issue."
       t: "`$OBJECT`"
     }
+    parentIssueId: {
+      h: "Parent Issue Id"
+      n: "parentIssueId"
+      r: false
+      sh: "The Node ID of the parent issue to add this new issue to"
+      t: "`$STRING`"
+    }
     pinnedIssueComment: {
       h: "Pinned Issue Comment"
       n: "pinnedIssueComment"
       r: false
       sh: "The pinned comment for this issue."
       t: "`$OBJECT`"
+    }
+    projectIds: {
+      h: "Project Ids"
+      n: "projectIds"
+      r: false
+      sh: "An array of Node IDs for projects associated with this issue."
+      t: "`$ARRAY`"
+    }
+    projectV2Ids: {
+      h: "Project V2 Ids"
+      n: "projectV2Ids"
+      r: false
+      sh: "An array of Node IDs for Projects V2 associated with this issue."
+      t: "`$ARRAY`"
     }
     publishedAt: {
       h: "Published At"
@@ -194,6 +295,19 @@ main: kit: entity: issue: {
       sh: "The repository associated with this node."
       t: "`$OBJECT`"
     }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the repository."
+      t: "`$STRING`"
+    }
     resourcePath: {
       h: "Resource Path"
       n: "resourcePath"
@@ -204,9 +318,22 @@ main: kit: entity: issue: {
     state: {
       h: "State"
       n: "state"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the state of the issue."
       t: "`$STRING`"
+    }
+    stateInput: {
+      h: "State Input"
+      n: "stateInput"
+      r: false
+      sh: "The desired issue state, with optional rationale, state reason, or duplicate reference."
+      t: "`$OBJECT`"
     }
     stateReason: {
       h: "State Reason"
@@ -218,6 +345,12 @@ main: kit: entity: issue: {
     title: {
       h: "Title"
       n: "title"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the issue title."
       t: "`$STRING`"
@@ -339,7 +472,7 @@ main: kit: entity: issue: {
       n: "viewerCannotUpdateReasons"
       r: true
       sh: "Reasons why the current viewer can not update this comment."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerDidAuthor: {
       h: "Viewer Did Author"
@@ -382,6 +515,26 @@ main: kit: entity: issue: {
       name: "create"
       points: [
         {
+          bf: [
+            "agentAssignment"
+            "assigneeIds"
+            "body"
+            "clientMutationId"
+            "issueFields"
+            "issueTemplate"
+            "issueTypeId"
+            "labelIds"
+            "milestoneId"
+            "parentIssueId"
+            "projectIds"
+            "projectV2Ids"
+            "repositoryId"
+            "title"
+          ]
+          br: [
+            "repositoryId"
+            "title"
+          ]
           co: {
             id: "POST createIssue"
             source: "graphql"
@@ -409,6 +562,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "blockingIssueId"
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "blockingIssueId"
+            "issueId"
+          ]
           co: {
             id: "POST addBlockedBy"
             source: "graphql"
@@ -439,6 +601,16 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+            "replaceParent"
+            "subIssueId"
+            "subIssueUrl"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST addSubIssue"
             source: "graphql"
@@ -469,6 +641,17 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "actorId"
+            "clientMutationId"
+            "issueId"
+            "suggestions"
+          ]
+          br: [
+            "actorId"
+            "issueId"
+            "suggestions"
+          ]
           co: {
             id: "POST applyPendingIssueSuggestions"
             source: "graphql"
@@ -499,6 +682,18 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "confidence"
+            "duplicateIssueId"
+            "isSuggestion"
+            "issueId"
+            "rationale"
+            "stateReason"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST closeIssue"
             source: "graphql"
@@ -529,6 +724,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueField"
+            "issueId"
+          ]
+          br: [
+            "issueField"
+            "issueId"
+          ]
           co: {
             id: "POST createIssueFieldValue"
             source: "graphql"
@@ -559,6 +763,17 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+            "name"
+            "oid"
+            "repositoryId"
+          ]
+          br: [
+            "issueId"
+            "oid"
+          ]
           co: {
             id: "POST createLinkedBranch"
             source: "graphql"
@@ -589,6 +804,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "fieldId"
+            "issueId"
+          ]
+          br: [
+            "fieldId"
+            "issueId"
+          ]
           co: {
             id: "POST deleteIssueFieldValue"
             source: "graphql"
@@ -619,6 +843,13 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "linkedBranchId"
+          ]
+          br: [
+            "linkedBranchId"
+          ]
           co: {
             id: "POST deleteLinkedBranch"
             source: "graphql"
@@ -649,6 +880,13 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST pinIssue"
             source: "graphql"
@@ -679,6 +917,17 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "actorId"
+            "clientMutationId"
+            "issueId"
+            "suggestions"
+          ]
+          br: [
+            "actorId"
+            "issueId"
+            "suggestions"
+          ]
           co: {
             id: "POST rejectPendingIssueSuggestions"
             source: "graphql"
@@ -709,6 +958,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "blockingIssueId"
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "blockingIssueId"
+            "issueId"
+          ]
           co: {
             id: "POST removeBlockedBy"
             source: "graphql"
@@ -739,6 +997,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+            "subIssueId"
+          ]
+          br: [
+            "issueId"
+            "subIssueId"
+          ]
           co: {
             id: "POST removeSubIssue"
             source: "graphql"
@@ -769,6 +1036,13 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST reopenIssue"
             source: "graphql"
@@ -799,6 +1073,17 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "afterId"
+            "beforeId"
+            "clientMutationId"
+            "issueId"
+            "subIssueId"
+          ]
+          br: [
+            "issueId"
+            "subIssueId"
+          ]
           co: {
             id: "POST reprioritizeSubIssue"
             source: "graphql"
@@ -829,6 +1114,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueFields"
+            "issueId"
+          ]
+          br: [
+            "issueFields"
+            "issueId"
+          ]
           co: {
             id: "POST setIssueFieldValue"
             source: "graphql"
@@ -859,6 +1153,16 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "createLabelsIfMissing"
+            "issueId"
+            "repositoryId"
+          ]
+          br: [
+            "issueId"
+            "repositoryId"
+          ]
           co: {
             id: "POST transferIssue"
             source: "graphql"
@@ -889,6 +1193,13 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST unpinIssue"
             source: "graphql"
@@ -919,6 +1230,15 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueField"
+            "issueId"
+          ]
+          br: [
+            "issueField"
+            "issueId"
+          ]
           co: {
             id: "POST updateIssueFieldValue"
             source: "graphql"
@@ -949,6 +1269,14 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueId"
+            "issueTypeId"
+          ]
+          br: [
+            "issueId"
+          ]
           co: {
             id: "POST updateIssueIssueType"
             source: "graphql"
@@ -984,6 +1312,26 @@ main: kit: entity: issue: {
       name: "update"
       points: [
         {
+          bf: [
+            "agentAssignment"
+            "assigneeIds"
+            "assignees"
+            "body"
+            "clientMutationId"
+            "id"
+            "issueType"
+            "issueTypeId"
+            "labelIds"
+            "labels"
+            "milestoneId"
+            "projectIds"
+            "state"
+            "stateInput"
+            "title"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST updateIssue"
             source: "graphql"

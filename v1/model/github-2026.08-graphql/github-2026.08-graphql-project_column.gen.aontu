@@ -4,12 +4,45 @@ main: kit: entity: project_column: {
 
   alias: field: {}
 
+  fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      r: true
+      sh: "The name of project column."
+      t: "`$STRING`"
+    }
+    projectColumnId: {
+      h: "Project Column Id"
+      n: "projectColumnId"
+      r: true
+      sh: "The ProjectColumn ID to update."
+      t: "`$STRING`"
+    }
+  }
+
   name: "project_column"
   op: {
     create: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "contentId"
+            "note"
+            "projectColumnId"
+          ]
+          br: [
+            "projectColumnId"
+          ]
           co: {
             id: "POST addProjectCard"
             source: "graphql"
@@ -40,6 +73,13 @@ main: kit: entity: project_column: {
           }
         }
         {
+          bf: [
+            "cardId"
+            "clientMutationId"
+          ]
+          br: [
+            "cardId"
+          ]
           co: {
             id: "POST deleteProjectCard"
             source: "graphql"
@@ -75,6 +115,15 @@ main: kit: entity: project_column: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "name"
+            "projectColumnId"
+          ]
+          br: [
+            "name"
+            "projectColumnId"
+          ]
           co: {
             id: "POST updateProjectColumn"
             source: "graphql"
@@ -103,9 +152,6 @@ main: kit: entity: project_column: {
         }
       ]
     }
-  }
-
-  fields: {
   }
 
 

@@ -5,6 +5,33 @@ main: kit: entity: repository_ruleset: {
   alias: field: {}
 
   fields: {
+    bypassActors: {
+      h: "Bypass Actors"
+      n: "bypassActors"
+      r: false
+      sh: "A list of actors that are allowed to bypass rules in this ruleset."
+      t: "`$ARRAY`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    conditions: {
+      h: "Conditions"
+      n: "conditions"
+      op: {
+        create: {
+          req: true
+          type: "`$OBJECT`"
+        }
+      }
+      r: false
+      sh: "The set of conditions for this ruleset"
+      t: "`$OBJECT`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -22,6 +49,12 @@ main: kit: entity: repository_ruleset: {
     enforcement: {
       h: "Enforcement"
       n: "enforcement"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The enforcement level of this ruleset"
       t: "`$STRING`"
@@ -36,8 +69,47 @@ main: kit: entity: repository_ruleset: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Name of the ruleset."
+      t: "`$STRING`"
+    }
+    repositoryRulesetId: {
+      h: "Repository Ruleset Id"
+      n: "repositoryRulesetId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the repository ruleset to be updated."
+      t: "`$STRING`"
+    }
+    rules: {
+      h: "Rules"
+      n: "rules"
+      r: false
+      sh: "The list of rules for this ruleset"
+      t: "`$ARRAY`"
+    }
+    sourceId: {
+      h: "Source Id"
+      n: "sourceId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the source in which a new ruleset should be created in."
       t: "`$STRING`"
     }
     target: {
@@ -67,6 +139,22 @@ main: kit: entity: repository_ruleset: {
       name: "create"
       points: [
         {
+          bf: [
+            "bypassActors"
+            "clientMutationId"
+            "conditions"
+            "enforcement"
+            "name"
+            "rules"
+            "sourceId"
+            "target"
+          ]
+          br: [
+            "conditions"
+            "enforcement"
+            "name"
+            "sourceId"
+          ]
           co: {
             id: "POST createRepositoryRuleset"
             source: "graphql"
@@ -99,6 +187,19 @@ main: kit: entity: repository_ruleset: {
       name: "update"
       points: [
         {
+          bf: [
+            "bypassActors"
+            "clientMutationId"
+            "conditions"
+            "enforcement"
+            "name"
+            "repositoryRulesetId"
+            "rules"
+            "target"
+          ]
+          br: [
+            "repositoryRulesetId"
+          ]
           co: {
             id: "POST updateRepositoryRuleset"
             source: "graphql"

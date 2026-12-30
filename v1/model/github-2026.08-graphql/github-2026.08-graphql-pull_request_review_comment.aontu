@@ -15,6 +15,12 @@ main: kit: entity: pull_request_review_comment: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The comment body of this review comment."
       t: "`$STRING`"
@@ -33,12 +39,26 @@ main: kit: entity: pull_request_review_comment: {
       sh: "The comment body of this review comment rendered as plain text."
       t: "`$STRING`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     commit: {
       h: "Commit"
       n: "commit"
       r: false
       sh: "Identifies the commit associated with the comment."
       t: "`$OBJECT`"
+    }
+    commitOID: {
+      h: "Commit Oid"
+      n: "commitOID"
+      r: false
+      sh: "The SHA of the commit to comment on."
+      t: "`$ANY`"
     }
     createdAt: {
       h: "Created At"
@@ -80,6 +100,13 @@ main: kit: entity: pull_request_review_comment: {
       n: "id"
       r: true
       sh: "The Node ID of the PullRequestReviewComment object"
+      t: "`$STRING`"
+    }
+    inReplyTo: {
+      h: "In Reply To"
+      n: "inReplyTo"
+      r: false
+      sh: "The comment id to reply to."
       t: "`$STRING`"
     }
     includesCreatedEdit: {
@@ -148,9 +175,22 @@ main: kit: entity: pull_request_review_comment: {
     path: {
       h: "Path"
       n: "path"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The path to which the comment applies."
       t: "`$STRING`"
+    }
+    position: {
+      h: "Position"
+      n: "position"
+      r: false
+      sh: "The line index in the diff to comment on."
+      t: "`$INTEGER`"
     }
     publishedAt: {
       h: "Published At"
@@ -166,12 +206,39 @@ main: kit: entity: pull_request_review_comment: {
       sh: "The pull request associated with this review comment."
       t: "`$OBJECT`"
     }
+    pullRequestId: {
+      h: "Pull Request Id"
+      n: "pullRequestId"
+      r: false
+      sh: "The node ID of the pull request reviewing **Upcoming Change on 2023-10-01 UTC** **Description:** `pullRequestId` will be removed."
+      t: "`$STRING`"
+    }
     pullRequestReview: {
       h: "Pull Request Review"
       n: "pullRequestReview"
       r: false
       sh: "The pull request review associated with this review comment."
       t: "`$OBJECT`"
+    }
+    pullRequestReviewCommentId: {
+      h: "Pull Request Review Comment Id"
+      n: "pullRequestReviewCommentId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the comment to modify."
+      t: "`$STRING`"
+    }
+    pullRequestReviewId: {
+      h: "Pull Request Review Id"
+      n: "pullRequestReviewId"
+      r: false
+      sh: "The Node ID of the review to modify."
+      t: "`$STRING`"
     }
     replyTo: {
       h: "Reply To"
@@ -269,7 +336,7 @@ main: kit: entity: pull_request_review_comment: {
       n: "viewerCannotUpdateReasons"
       r: true
       sh: "Reasons why the current viewer can not update this comment."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerDidAuthor: {
       h: "Viewer Did Author"
@@ -291,6 +358,17 @@ main: kit: entity: pull_request_review_comment: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "commitOID"
+            "inReplyTo"
+            "path"
+            "position"
+            "pullRequestId"
+            "pullRequestReviewId"
+          ]
+          br: false
           co: {
             id: "POST addPullRequestReviewComment"
             source: "graphql"
@@ -318,6 +396,16 @@ main: kit: entity: pull_request_review_comment: {
           }
         }
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "pullRequestReviewId"
+            "pullRequestReviewThreadId"
+          ]
+          br: [
+            "body"
+            "pullRequestReviewThreadId"
+          ]
           co: {
             id: "POST addPullRequestReviewThreadReply"
             source: "graphql"
@@ -353,6 +441,15 @@ main: kit: entity: pull_request_review_comment: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "pullRequestReviewCommentId"
+          ]
+          br: [
+            "body"
+            "pullRequestReviewCommentId"
+          ]
           co: {
             id: "POST updatePullRequestReviewComment"
             source: "graphql"

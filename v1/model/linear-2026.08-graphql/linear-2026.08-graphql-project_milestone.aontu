@@ -33,6 +33,13 @@ main: kit: entity: project_milestone: {
       sh: "The project milestone's description in markdown format."
       t: "`$STRING`"
     }
+    descriptionData: {
+      h: "Description Data"
+      n: "descriptionData"
+      r: false
+      sh: "[Internal] The description of the project milestone as a Prosemirror document."
+      t: "`$ANY`"
+    }
     descriptionState: {
       h: "Description State"
       n: "descriptionState"
@@ -50,6 +57,12 @@ main: kit: entity: project_milestone: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -57,6 +70,12 @@ main: kit: entity: project_milestone: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the project milestone."
       t: "`$STRING`"
@@ -82,9 +101,32 @@ main: kit: entity: project_milestone: {
       sh: "The project that this milestone belongs to."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "Related project for the project milestone."
+      t: "`$STRING`"
+    }
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The order of the milestone in relation to other milestones within a project."
       t: "`$NUMBER`"
@@ -123,6 +165,19 @@ main: kit: entity: project_milestone: {
       name: "create"
       points: [
         {
+          bf: [
+            "description"
+            "descriptionData"
+            "id"
+            "name"
+            "projectId"
+            "sortOrder"
+            "targetDate"
+          ]
+          br: [
+            "name"
+            "projectId"
+          ]
           co: {
             id: "POST projectMilestoneCreate"
             source: "graphql"
@@ -179,6 +234,13 @@ main: kit: entity: project_milestone: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -203,7 +265,7 @@ main: kit: entity: project_milestone: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -365,6 +427,15 @@ main: kit: entity: project_milestone: {
       name: "update"
       points: [
         {
+          bf: [
+            "description"
+            "descriptionData"
+            "name"
+            "projectId"
+            "sortOrder"
+            "targetDate"
+          ]
+          br: false
           co: {
             id: "POST projectMilestoneUpdate"
             source: "graphql"

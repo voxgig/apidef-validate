@@ -4,12 +4,54 @@ main: kit: entity: project_card: {
 
   alias: field: {}
 
+  fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    isArchived: {
+      h: "Is Archived"
+      n: "isArchived"
+      r: false
+      sh: "Whether or not the ProjectCard should be archived"
+      t: "`$BOOLEAN`"
+    }
+    note: {
+      h: "Note"
+      n: "note"
+      r: false
+      sh: "The note of ProjectCard."
+      t: "`$STRING`"
+    }
+    projectCardId: {
+      h: "Project Card Id"
+      n: "projectCardId"
+      r: true
+      sh: "The ProjectCard ID to update."
+      t: "`$STRING`"
+    }
+  }
+
   name: "project_card"
   op: {
     create: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "projectCardId"
+            "repositoryId"
+            "title"
+          ]
+          br: [
+            "projectCardId"
+            "repositoryId"
+          ]
           co: {
             id: "POST convertProjectCardNoteToIssue"
             source: "graphql"
@@ -45,6 +87,15 @@ main: kit: entity: project_card: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "isArchived"
+            "note"
+            "projectCardId"
+          ]
+          br: [
+            "projectCardId"
+          ]
           co: {
             id: "POST updateProjectCard"
             source: "graphql"
@@ -73,9 +124,6 @@ main: kit: entity: project_card: {
         }
       ]
     }
-  }
-
-  fields: {
   }
 
 

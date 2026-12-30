@@ -8,6 +8,12 @@ main: kit: entity: triage_responsibility: {
     action: {
       h: "Action"
       n: "action"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The action to take when an issue is added to triage."
       t: "`$STRING`"
@@ -36,9 +42,22 @@ main: kit: entity: triage_responsibility: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
+    }
+    manualSelection: {
+      h: "Manual Selection"
+      n: "manualSelection"
+      r: false
+      sh: "The manual selection of users responsible for triage."
+      t: "`$OBJECT`"
     }
     team: {
       h: "Team"
@@ -47,12 +66,32 @@ main: kit: entity: triage_responsibility: {
       sh: "The team to which the triage responsibility belongs to."
       t: "`$OBJECT`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the team associated with the triage responsibility."
+      t: "`$STRING`"
+    }
     timeSchedule: {
       h: "Time Schedule"
       n: "timeSchedule"
       r: false
       sh: "The time schedule used for scheduling."
       t: "`$OBJECT`"
+    }
+    timeScheduleId: {
+      h: "Time Schedule Id"
+      n: "timeScheduleId"
+      r: false
+      sh: "The identifier of the time schedule used for scheduling triage responsibility"
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -74,6 +113,17 @@ main: kit: entity: triage_responsibility: {
       name: "create"
       points: [
         {
+          bf: [
+            "action"
+            "id"
+            "manualSelection"
+            "teamId"
+            "timeScheduleId"
+          ]
+          br: [
+            "action"
+            "teamId"
+          ]
           co: {
             id: "POST triageResponsibilityCreate"
             source: "graphql"
@@ -154,7 +204,7 @@ main: kit: entity: triage_responsibility: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -311,6 +361,12 @@ main: kit: entity: triage_responsibility: {
       name: "update"
       points: [
         {
+          bf: [
+            "action"
+            "manualSelection"
+            "timeScheduleId"
+          ]
+          br: false
           co: {
             id: "POST triageResponsibilityUpdate"
             source: "graphql"

@@ -5,6 +5,13 @@ main: kit: entity: verifiable_domain: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -75,6 +82,19 @@ main: kit: entity: verifiable_domain: {
       sh: "Whether or not the domain is verified."
       t: "`$BOOLEAN`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the owner to add the domain to"
+      t: "`$STRING`"
+    }
     punycodeEncodedDomain: {
       h: "Punycode Encoded Domain"
       n: "punycodeEncodedDomain"
@@ -116,6 +136,15 @@ main: kit: entity: verifiable_domain: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "domain"
+            "ownerId"
+          ]
+          br: [
+            "domain"
+            "ownerId"
+          ]
           co: {
             id: "POST addVerifiableDomain"
             source: "graphql"
@@ -143,6 +172,13 @@ main: kit: entity: verifiable_domain: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST approveVerifiableDomain"
             source: "graphql"
@@ -173,6 +209,13 @@ main: kit: entity: verifiable_domain: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST verifyVerifiableDomain"
             source: "graphql"

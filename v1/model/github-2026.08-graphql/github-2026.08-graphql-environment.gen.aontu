@@ -5,12 +5,32 @@ main: kit: entity: environment: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     databaseId: {
       h: "Database Id"
       n: "databaseId"
       r: false
       sh: "Identifies the primary key from the database."
       t: "`$INTEGER`"
+    }
+    environmentId: {
+      h: "Environment Id"
+      n: "environmentId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the environment."
+      t: "`$STRING`"
     }
     id: {
       h: "Id"
@@ -47,6 +67,40 @@ main: kit: entity: environment: {
       sh: "The position of the environment if it is pinned, null if it is not pinned"
       t: "`$INTEGER`"
     }
+    preventSelfReview: {
+      h: "Prevent Self Review"
+      n: "preventSelfReview"
+      r: false
+      sh: "Whether deployments to this environment can be approved by the user who created the deployment."
+      t: "`$BOOLEAN`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The node ID of the repository."
+      t: "`$STRING`"
+    }
+    reviewers: {
+      h: "Reviewers"
+      n: "reviewers"
+      r: false
+      sh: "The ids of users or teams that can approve deployments to this environment"
+      t: "`$ARRAY`"
+    }
+    waitTimer: {
+      h: "Wait Timer"
+      n: "waitTimer"
+      r: false
+      sh: "The wait timer in minutes."
+      t: "`$INTEGER`"
+    }
   }
 
   id: {
@@ -60,6 +114,15 @@ main: kit: entity: environment: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "name"
+            "repositoryId"
+          ]
+          br: [
+            "name"
+            "repositoryId"
+          ]
           co: {
             id: "POST createEnvironment"
             source: "graphql"
@@ -87,6 +150,15 @@ main: kit: entity: environment: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "environmentId"
+            "pinned"
+          ]
+          br: [
+            "environmentId"
+            "pinned"
+          ]
           co: {
             id: "POST pinEnvironment"
             source: "graphql"
@@ -117,6 +189,15 @@ main: kit: entity: environment: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "environmentId"
+            "position"
+          ]
+          br: [
+            "environmentId"
+            "position"
+          ]
           co: {
             id: "POST reorderEnvironment"
             source: "graphql"
@@ -152,6 +233,16 @@ main: kit: entity: environment: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "environmentId"
+            "preventSelfReview"
+            "reviewers"
+            "waitTimer"
+          ]
+          br: [
+            "environmentId"
+          ]
           co: {
             id: "POST updateEnvironment"
             source: "graphql"

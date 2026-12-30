@@ -12,12 +12,38 @@ main: kit: entity: customer_access_token: {
       sh: "The customer’s access token."
       t: "`$STRING`"
     }
+    email: {
+      h: "Email"
+      n: "email"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The email associated to the customer."
+      t: "`$STRING`"
+    }
     expiresAt: {
       h: "Expires At"
       n: "expiresAt"
       r: true
       sh: "The date and time when the customer access token expires."
       t: "`$ANY`"
+    }
+    password: {
+      h: "Password"
+      n: "password"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The login password to be used by the customer."
+      t: "`$STRING`"
     }
   }
 
@@ -115,6 +141,14 @@ main: kit: entity: customer_access_token: {
           }
         }
         {
+          bf: [
+            "email"
+            "password"
+          ]
+          br: [
+            "email"
+            "password"
+          ]
           co: {
             id: "POST customerAccessTokenCreate"
             source: "graphql"

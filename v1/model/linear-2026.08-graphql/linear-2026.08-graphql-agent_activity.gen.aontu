@@ -12,11 +12,37 @@ main: kit: entity: agent_activity: {
       sh: "The agent session this activity belongs to."
       t: "`$OBJECT`"
     }
+    agentSessionId: {
+      h: "Agent Session Id"
+      n: "agentSessionId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The agent session this activity belongs to."
+      t: "`$STRING`"
+    }
     archivedAt: {
       h: "Archived At"
       n: "archivedAt"
       r: false
       sh: "The time at which the entity was archived."
+      t: "`$ANY`"
+    }
+    content: {
+      h: "Content"
+      n: "content"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      sh: "The content payload of the agent activity."
       t: "`$ANY`"
     }
     contextualMetadata: {
@@ -36,6 +62,12 @@ main: kit: entity: agent_activity: {
     ephemeral: {
       h: "Ephemeral"
       n: "ephemeral"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the activity is ephemeral, and should disappear after the next agent activity."
       t: "`$BOOLEAN`"
@@ -43,6 +75,12 @@ main: kit: entity: agent_activity: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -116,6 +154,19 @@ main: kit: entity: agent_activity: {
       name: "create"
       points: [
         {
+          bf: [
+            "agentSessionId"
+            "content"
+            "contextualMetadata"
+            "ephemeral"
+            "id"
+            "signal"
+            "signalMetadata"
+          ]
+          br: [
+            "agentSessionId"
+            "content"
+          ]
           co: {
             id: "POST agentActivityCreate"
             source: "graphql"
@@ -143,6 +194,20 @@ main: kit: entity: agent_activity: {
           }
         }
         {
+          bf: [
+            "agentSessionId"
+            "content"
+            "contextualMetadata"
+            "id"
+            "queued"
+            "signal"
+            "signalMetadata"
+            "sourceCommentId"
+          ]
+          br: [
+            "agentSessionId"
+            "content"
+          ]
           co: {
             id: "POST agentActivityCreatePrompt"
             source: "graphql"
@@ -202,6 +267,13 @@ main: kit: entity: agent_activity: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -226,7 +298,7 @@ main: kit: entity: agent_activity: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }

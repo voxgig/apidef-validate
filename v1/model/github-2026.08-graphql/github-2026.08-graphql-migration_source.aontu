@@ -5,6 +5,27 @@ main: kit: entity: migration_source: {
   alias: field: {}
 
   fields: {
+    accessToken: {
+      h: "Access Token"
+      n: "accessToken"
+      r: false
+      sh: "The migration source access token."
+      t: "`$STRING`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    githubPat: {
+      h: "Github Pat"
+      n: "githubPat"
+      r: false
+      sh: "The GitHub personal access token of the user importing to the target repository."
+      t: "`$STRING`"
+    }
     id: {
       h: "Id"
       n: "id"
@@ -19,6 +40,19 @@ main: kit: entity: migration_source: {
       sh: "The migration source name."
       t: "`$STRING`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the organization that will own the migration source."
+      t: "`$STRING`"
+    }
     type: {
       h: "Type"
       n: "type"
@@ -29,6 +63,12 @@ main: kit: entity: migration_source: {
     url: {
       h: "Url"
       n: "url"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The migration source URL, for example `https://github.com` or `https://monalisa.ghe.com`."
       t: "`$STRING`"
@@ -46,6 +86,20 @@ main: kit: entity: migration_source: {
       name: "create"
       points: [
         {
+          bf: [
+            "accessToken"
+            "clientMutationId"
+            "githubPat"
+            "name"
+            "ownerId"
+            "type"
+            "url"
+          ]
+          br: [
+            "name"
+            "ownerId"
+            "type"
+          ]
           co: {
             id: "POST createMigrationSource"
             source: "graphql"

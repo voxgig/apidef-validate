@@ -33,6 +33,26 @@ main: kit: entity: discussion_comment: {
       sh: "The body rendered to text."
       t: "`$STRING`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    commentId: {
+      h: "Comment Id"
+      n: "commentId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the discussion comment to update."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -67,6 +87,19 @@ main: kit: entity: discussion_comment: {
       r: false
       sh: "The discussion this comment was created in"
       t: "`$OBJECT`"
+    }
+    discussionId: {
+      h: "Discussion Id"
+      n: "discussionId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the discussion to comment on."
+      t: "`$STRING`"
     }
     id: {
       h: "Id"
@@ -123,6 +156,13 @@ main: kit: entity: discussion_comment: {
       r: false
       sh: "The discussion comment this comment is a reply to"
       t: "`$OBJECT`"
+    }
+    replyToId: {
+      h: "Reply To Id"
+      n: "replyToId"
+      r: false
+      sh: "The Node ID of the discussion comment within this discussion to reply to."
+      t: "`$STRING`"
     }
     resourcePath: {
       h: "Resource Path"
@@ -213,7 +253,7 @@ main: kit: entity: discussion_comment: {
       n: "viewerCannotUpdateReasons"
       r: true
       sh: "Reasons why the current viewer can not update this comment."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerDidAuthor: {
       h: "Viewer Did Author"
@@ -242,6 +282,16 @@ main: kit: entity: discussion_comment: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "discussionId"
+            "replyToId"
+          ]
+          br: [
+            "body"
+            "discussionId"
+          ]
           co: {
             id: "POST addDiscussionComment"
             source: "graphql"
@@ -274,6 +324,13 @@ main: kit: entity: discussion_comment: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "id"
+          ]
           co: {
             id: "POST deleteDiscussionComment"
             source: "graphql"
@@ -306,6 +363,15 @@ main: kit: entity: discussion_comment: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "commentId"
+          ]
+          br: [
+            "body"
+            "commentId"
+          ]
           co: {
             id: "POST updateDiscussionComment"
             source: "graphql"

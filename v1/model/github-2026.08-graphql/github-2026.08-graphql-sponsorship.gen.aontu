@@ -5,6 +5,20 @@ main: kit: entity: sponsorship: {
   alias: field: {}
 
   fields: {
+    amount: {
+      h: "Amount"
+      n: "amount"
+      r: false
+      sh: "The amount to pay to the sponsorable in US dollars."
+      t: "`$INTEGER`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -33,6 +47,13 @@ main: kit: entity: sponsorship: {
       sh: "Whether this sponsorship represents a one-time payment versus a recurring sponsorship."
       t: "`$BOOLEAN`"
     }
+    isRecurring: {
+      h: "Is Recurring"
+      n: "isRecurring"
+      r: false
+      sh: "Whether the sponsorship should happen monthly/yearly or just this one time."
+      t: "`$BOOLEAN`"
+    }
     isSponsorOptedIntoEmail: {
       h: "Is Sponsor Opted Into Email"
       n: "isSponsorOptedIntoEmail"
@@ -50,8 +71,49 @@ main: kit: entity: sponsorship: {
     privacyLevel: {
       h: "Privacy Level"
       n: "privacyLevel"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The privacy level for this sponsorship."
+      t: "`$STRING`"
+    }
+    receiveEmails: {
+      h: "Receive Emails"
+      n: "receiveEmails"
+      r: false
+      sh: "Whether the sponsor should receive email updates from the sponsorable."
+      t: "`$BOOLEAN`"
+    }
+    sponsorId: {
+      h: "Sponsor Id"
+      n: "sponsorId"
+      r: false
+      sh: "The ID of the user or organization who is acting as the sponsor, paying for the sponsorship."
+      t: "`$STRING`"
+    }
+    sponsorLogin: {
+      h: "Sponsor Login"
+      n: "sponsorLogin"
+      r: false
+      sh: "The username of the user or organization who is acting as the sponsor, paying for the sponsorship."
+      t: "`$STRING`"
+    }
+    sponsorableId: {
+      h: "Sponsorable Id"
+      n: "sponsorableId"
+      r: false
+      sh: "The ID of the user or organization who is receiving the sponsorship."
+      t: "`$STRING`"
+    }
+    sponsorableLogin: {
+      h: "Sponsorable Login"
+      n: "sponsorableLogin"
+      r: false
+      sh: "The username of the user or organization who is receiving the sponsorship."
       t: "`$STRING`"
     }
     tier: {
@@ -60,6 +122,13 @@ main: kit: entity: sponsorship: {
       r: false
       sh: "The associated sponsorship tier"
       t: "`$OBJECT`"
+    }
+    tierId: {
+      h: "Tier Id"
+      n: "tierId"
+      r: false
+      sh: "The ID of one of sponsorable's existing tiers to sponsor at."
+      t: "`$STRING`"
     }
     tierSelectedAt: {
       h: "Tier Selected At"
@@ -81,6 +150,19 @@ main: kit: entity: sponsorship: {
       name: "create"
       points: [
         {
+          bf: [
+            "amount"
+            "clientMutationId"
+            "isRecurring"
+            "privacyLevel"
+            "receiveEmails"
+            "sponsorId"
+            "sponsorLogin"
+            "sponsorableId"
+            "sponsorableLogin"
+            "tierId"
+          ]
+          br: false
           co: {
             id: "POST createSponsorship"
             source: "graphql"
@@ -108,6 +190,16 @@ main: kit: entity: sponsorship: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "privacyLevel"
+            "receiveEmails"
+            "sponsorId"
+            "sponsorLogin"
+            "sponsorableId"
+            "sponsorableLogin"
+          ]
+          br: false
           co: {
             id: "POST updateSponsorshipPreferences"
             source: "graphql"

@@ -43,6 +43,12 @@ main: kit: entity: roadmap: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -50,6 +56,12 @@ main: kit: entity: roadmap: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the roadmap."
       t: "`$STRING`"
@@ -68,6 +80,13 @@ main: kit: entity: roadmap: {
       sh: "The user who owns the roadmap."
       t: "`$OBJECT`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The owner of the roadmap."
+      t: "`$STRING`"
+    }
     slugId: {
       h: "Slug Id"
       n: "slugId"
@@ -78,6 +97,16 @@ main: kit: entity: roadmap: {
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the roadmap within the workspace."
       t: "`$NUMBER`"
@@ -109,6 +138,17 @@ main: kit: entity: roadmap: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "id"
+            "name"
+            "ownerId"
+            "sortOrder"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST roadmapCreate"
             source: "graphql"
@@ -189,7 +229,7 @@ main: kit: entity: roadmap: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -346,6 +386,14 @@ main: kit: entity: roadmap: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "name"
+            "ownerId"
+            "sortOrder"
+          ]
+          br: false
           co: {
             id: "POST roadmapUpdate"
             source: "graphql"

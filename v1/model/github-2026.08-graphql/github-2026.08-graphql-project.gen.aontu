@@ -5,6 +5,20 @@ main: kit: entity: project: {
   alias: field: {}
 
   fields: {
+    body: {
+      h: "Body"
+      n: "body"
+      r: false
+      sh: "The description of project."
+      t: "`$STRING`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     closed: {
       h: "Closed"
       n: "closed"
@@ -18,6 +32,73 @@ main: kit: entity: project: {
       r: false
       sh: "Identifies the date and time when the object was closed."
       t: "`$ANY`"
+    }
+    name: {
+      h: "Name"
+      n: "name"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The name of project."
+      t: "`$STRING`"
+    }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The owner ID to create the project under."
+      t: "`$STRING`"
+    }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Project ID to update."
+      t: "`$STRING`"
+    }
+    public: {
+      h: "Public"
+      n: "public"
+      r: false
+      sh: "Whether the project is public or not."
+      t: "`$BOOLEAN`"
+    }
+    repositoryIds: {
+      h: "Repository Ids"
+      n: "repositoryIds"
+      r: false
+      sh: "A list of repository IDs to create as linked repositories for the project"
+      t: "`$ARRAY`"
+    }
+    state: {
+      h: "State"
+      n: "state"
+      r: false
+      sh: "Whether the project is open or closed."
+      t: "`$STRING`"
+    }
+    template: {
+      h: "Template"
+      n: "template"
+      r: false
+      sh: "The name of the GitHub-provided template."
+      t: "`$STRING`"
     }
     viewerCanClose: {
       h: "Viewer Can Close"
@@ -48,6 +129,18 @@ main: kit: entity: project: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "name"
+            "ownerId"
+            "repositoryIds"
+            "template"
+          ]
+          br: [
+            "name"
+            "ownerId"
+          ]
           co: {
             id: "POST createProject"
             source: "graphql"
@@ -75,6 +168,15 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "name"
+            "projectId"
+          ]
+          br: [
+            "name"
+            "projectId"
+          ]
           co: {
             id: "POST addProjectColumn"
             source: "graphql"
@@ -105,6 +207,21 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "includeWorkflows"
+            "name"
+            "public"
+            "sourceId"
+            "targetOwnerId"
+          ]
+          br: [
+            "includeWorkflows"
+            "name"
+            "sourceId"
+            "targetOwnerId"
+          ]
           co: {
             id: "POST cloneProject"
             source: "graphql"
@@ -135,6 +252,13 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "columnId"
+          ]
+          br: [
+            "columnId"
+          ]
           co: {
             id: "POST deleteProjectColumn"
             source: "graphql"
@@ -165,6 +289,19 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "columnImports"
+            "name"
+            "ownerName"
+            "public"
+          ]
+          br: [
+            "columnImports"
+            "name"
+            "ownerName"
+          ]
           co: {
             id: "POST importProject"
             source: "graphql"
@@ -195,6 +332,15 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+            "repositoryId"
+          ]
+          br: [
+            "projectId"
+            "repositoryId"
+          ]
           co: {
             id: "POST linkRepositoryToProject"
             source: "graphql"
@@ -225,6 +371,15 @@ main: kit: entity: project: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "projectId"
+            "repositoryId"
+          ]
+          br: [
+            "projectId"
+            "repositoryId"
+          ]
           co: {
             id: "POST unlinkRepositoryFromProject"
             source: "graphql"
@@ -260,6 +415,17 @@ main: kit: entity: project: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "name"
+            "projectId"
+            "public"
+            "state"
+          ]
+          br: [
+            "projectId"
+          ]
           co: {
             id: "POST updateProject"
             source: "graphql"

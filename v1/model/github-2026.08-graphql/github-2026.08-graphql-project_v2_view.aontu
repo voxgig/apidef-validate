@@ -5,6 +5,20 @@ main: kit: entity: project_v2_view: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
+    configuration: {
+      h: "Configuration"
+      n: "configuration"
+      r: false
+      sh: "The configuration for the view."
+      t: "`$OBJECT`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -36,6 +50,12 @@ main: kit: entity: project_v2_view: {
     layout: {
       h: "Layout"
       n: "layout"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The project view's layout."
       t: "`$STRING`"
@@ -43,6 +63,12 @@ main: kit: entity: project_v2_view: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The project view's name."
       t: "`$STRING`"
@@ -61,12 +87,38 @@ main: kit: entity: project_v2_view: {
       sh: "The project that contains this view."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the project to create a view in."
+      t: "`$STRING`"
+    }
     updatedAt: {
       h: "Updated At"
       n: "updatedAt"
       r: true
       sh: "Identifies the date and time when the object was last updated."
       t: "`$ANY`"
+    }
+    viewId: {
+      h: "View Id"
+      n: "viewId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the view to update."
+      t: "`$STRING`"
     }
   }
 
@@ -81,6 +133,18 @@ main: kit: entity: project_v2_view: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "configuration"
+            "layout"
+            "name"
+            "projectId"
+          ]
+          br: [
+            "layout"
+            "name"
+            "projectId"
+          ]
           co: {
             id: "POST createProjectV2View"
             source: "graphql"
@@ -113,6 +177,13 @@ main: kit: entity: project_v2_view: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "viewId"
+          ]
+          br: [
+            "viewId"
+          ]
           co: {
             id: "POST deleteProjectV2View"
             source: "graphql"
@@ -145,6 +216,17 @@ main: kit: entity: project_v2_view: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "configuration"
+            "filter"
+            "layout"
+            "name"
+            "viewId"
+          ]
+          br: [
+            "viewId"
+          ]
           co: {
             id: "POST updateProjectV2View"
             source: "graphql"

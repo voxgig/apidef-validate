@@ -22,6 +22,12 @@ main: kit: entity: initiative_relation: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -33,6 +39,19 @@ main: kit: entity: initiative_relation: {
       sh: "The parent initiative in this hierarchical relation."
       t: "`$OBJECT`"
     }
+    initiativeId: {
+      h: "Initiative Id"
+      n: "initiativeId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the parent initiative in the hierarchy."
+      t: "`$STRING`"
+    }
     relatedInitiative: {
       h: "Related Initiative"
       n: "relatedInitiative"
@@ -40,9 +59,32 @@ main: kit: entity: initiative_relation: {
       sh: "The child initiative in this hierarchical relation."
       t: "`$OBJECT`"
     }
+    relatedInitiativeId: {
+      h: "Related Initiative Id"
+      n: "relatedInitiativeId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the child initiative in the hierarchy."
+      t: "`$STRING`"
+    }
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the child initiative within its parent initiative."
       t: "`$NUMBER`"
@@ -74,6 +116,16 @@ main: kit: entity: initiative_relation: {
       name: "create"
       points: [
         {
+          bf: [
+            "id"
+            "initiativeId"
+            "relatedInitiativeId"
+            "sortOrder"
+          ]
+          br: [
+            "initiativeId"
+            "relatedInitiativeId"
+          ]
           co: {
             id: "POST initiativeRelationCreate"
             source: "graphql"
@@ -154,7 +206,7 @@ main: kit: entity: initiative_relation: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -311,6 +363,10 @@ main: kit: entity: initiative_relation: {
       name: "update"
       points: [
         {
+          bf: [
+            "sortOrder"
+          ]
+          br: false
           co: {
             id: "POST initiativeRelationUpdate"
             source: "graphql"

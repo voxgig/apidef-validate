@@ -15,6 +15,16 @@ main: kit: entity: initiative_label: {
     color: {
       h: "Color"
       n: "color"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The label's color as a HEX string (e.g., '#EB5757')."
       t: "`$STRING`"
@@ -43,6 +53,12 @@ main: kit: entity: initiative_label: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -50,6 +66,16 @@ main: kit: entity: initiative_label: {
     isGroup: {
       h: "Is Group"
       n: "isGroup"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the label is a group."
       t: "`$BOOLEAN`"
@@ -64,6 +90,12 @@ main: kit: entity: initiative_label: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The label's name."
       t: "`$STRING`"
@@ -81,6 +113,13 @@ main: kit: entity: initiative_label: {
       r: false
       sh: "The parent label group."
       t: "`$OBJECT`"
+    }
+    parentId: {
+      h: "Parent Id"
+      n: "parentId"
+      r: false
+      sh: "The identifier of the parent label."
+      t: "`$STRING`"
     }
     retiredAt: {
       h: "Retired At"
@@ -116,6 +155,18 @@ main: kit: entity: initiative_label: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "id"
+            "isGroup"
+            "name"
+            "parentId"
+            "retiredAt"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST initiativeLabelCreate"
             source: "graphql"
@@ -172,6 +223,13 @@ main: kit: entity: initiative_label: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -196,7 +254,7 @@ main: kit: entity: initiative_label: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -358,6 +416,15 @@ main: kit: entity: initiative_label: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "isGroup"
+            "name"
+            "parentId"
+            "retiredAt"
+          ]
+          br: false
           co: {
             id: "POST initiativeLabelUpdate"
             source: "graphql"

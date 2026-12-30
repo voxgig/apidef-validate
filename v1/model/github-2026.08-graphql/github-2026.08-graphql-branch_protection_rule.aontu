@@ -8,6 +8,16 @@ main: kit: entity: branch_protection_rule: {
     allowsDeletions: {
       h: "Allows Deletions"
       n: "allowsDeletions"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Can this branch be deleted."
       t: "`$BOOLEAN`"
@@ -15,6 +25,16 @@ main: kit: entity: branch_protection_rule: {
     allowsForcePushes: {
       h: "Allows Force Pushes"
       n: "allowsForcePushes"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are force pushes allowed on this branch."
       t: "`$BOOLEAN`"
@@ -22,9 +42,53 @@ main: kit: entity: branch_protection_rule: {
     blocksCreations: {
       h: "Blocks Creations"
       n: "blocksCreations"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Is branch creation a protected operation."
       t: "`$BOOLEAN`"
+    }
+    branchProtectionRuleId: {
+      h: "Branch Protection Rule Id"
+      n: "branchProtectionRuleId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the branch protection rule to be updated."
+      t: "`$STRING`"
+    }
+    bypassForcePushActorIds: {
+      h: "Bypass Force Push Actor Ids"
+      n: "bypassForcePushActorIds"
+      r: false
+      sh: "A list of User, Team, or App IDs allowed to bypass force push targeting matching branches."
+      t: "`$ARRAY`"
+    }
+    bypassPullRequestActorIds: {
+      h: "Bypass Pull Request Actor Ids"
+      n: "bypassPullRequestActorIds"
+      r: false
+      sh: "A list of User, Team, or App IDs allowed to bypass pull requests targeting matching branches."
+      t: "`$ARRAY`"
+    }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
     }
     databaseId: {
       h: "Database Id"
@@ -36,6 +100,16 @@ main: kit: entity: branch_protection_rule: {
     dismissesStaleReviews: {
       h: "Dismisses Stale Reviews"
       n: "dismissesStaleReviews"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Will new commits pushed to matching branches dismiss pull request review approvals."
       t: "`$BOOLEAN`"
@@ -50,6 +124,16 @@ main: kit: entity: branch_protection_rule: {
     isAdminEnforced: {
       h: "Is Admin Enforced"
       n: "isAdminEnforced"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Can admins override branch protection."
       t: "`$BOOLEAN`"
@@ -57,6 +141,16 @@ main: kit: entity: branch_protection_rule: {
     lockAllowsFetchAndMerge: {
       h: "Lock Allows Fetch And Merge"
       n: "lockAllowsFetchAndMerge"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether users can pull changes from upstream when the branch is locked."
       t: "`$BOOLEAN`"
@@ -64,6 +158,16 @@ main: kit: entity: branch_protection_rule: {
     lockBranch: {
       h: "Lock Branch"
       n: "lockBranch"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether to set the branch as read-only."
       t: "`$BOOLEAN`"
@@ -71,9 +175,22 @@ main: kit: entity: branch_protection_rule: {
     pattern: {
       h: "Pattern"
       n: "pattern"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "Identifies the protection rule pattern."
       t: "`$STRING`"
+    }
+    pushActorIds: {
+      h: "Push Actor Ids"
+      n: "pushActorIds"
+      r: false
+      sh: "A list of User, Team, or App IDs allowed to push to matching branches."
+      t: "`$ARRAY`"
     }
     repository: {
       h: "Repository"
@@ -82,9 +199,32 @@ main: kit: entity: branch_protection_rule: {
       sh: "The repository associated with this branch protection rule."
       t: "`$OBJECT`"
     }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The global relay id of the repository in which a new branch protection rule should be created in."
+      t: "`$STRING`"
+    }
     requireLastPushApproval: {
       h: "Require Last Push Approval"
       n: "requireLastPushApproval"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the most recent push must be approved by someone other than the person who pushed it"
       t: "`$BOOLEAN`"
@@ -101,18 +241,35 @@ main: kit: entity: branch_protection_rule: {
       n: "requiredDeploymentEnvironments"
       r: false
       sh: "List of required deployment environments that must be deployed successfully to update matching branches"
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     requiredStatusCheckContexts: {
       h: "Required Status Check Contexts"
       n: "requiredStatusCheckContexts"
       r: false
       sh: "List of required status check contexts that must pass for commits to be accepted to matching branches."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
+    }
+    requiredStatusChecks: {
+      h: "Required Status Checks"
+      n: "requiredStatusChecks"
+      r: false
+      sh: "The list of required status checks"
+      t: "`$ARRAY`"
     }
     requiresApprovingReviews: {
       h: "Requires Approving Reviews"
       n: "requiresApprovingReviews"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are approving reviews required to update matching branches."
       t: "`$BOOLEAN`"
@@ -120,6 +277,16 @@ main: kit: entity: branch_protection_rule: {
     requiresCodeOwnerReviews: {
       h: "Requires Code Owner Reviews"
       n: "requiresCodeOwnerReviews"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are reviews from code owners required to update matching branches."
       t: "`$BOOLEAN`"
@@ -127,6 +294,16 @@ main: kit: entity: branch_protection_rule: {
     requiresCommitSignatures: {
       h: "Requires Commit Signatures"
       n: "requiresCommitSignatures"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are commits required to be signed."
       t: "`$BOOLEAN`"
@@ -134,6 +311,16 @@ main: kit: entity: branch_protection_rule: {
     requiresConversationResolution: {
       h: "Requires Conversation Resolution"
       n: "requiresConversationResolution"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are conversations required to be resolved before merging."
       t: "`$BOOLEAN`"
@@ -141,6 +328,16 @@ main: kit: entity: branch_protection_rule: {
     requiresDeployments: {
       h: "Requires Deployments"
       n: "requiresDeployments"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Does this branch require deployment to specific environments before merging"
       t: "`$BOOLEAN`"
@@ -148,6 +345,16 @@ main: kit: entity: branch_protection_rule: {
     requiresLinearHistory: {
       h: "Requires Linear History"
       n: "requiresLinearHistory"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are merge commits prohibited from being pushed to this branch."
       t: "`$BOOLEAN`"
@@ -155,6 +362,16 @@ main: kit: entity: branch_protection_rule: {
     requiresStatusChecks: {
       h: "Requires Status Checks"
       n: "requiresStatusChecks"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are status checks required to update matching branches."
       t: "`$BOOLEAN`"
@@ -162,6 +379,16 @@ main: kit: entity: branch_protection_rule: {
     requiresStrictStatusChecks: {
       h: "Requires Strict Status Checks"
       n: "requiresStrictStatusChecks"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Are branches required to be up to date before merging."
       t: "`$BOOLEAN`"
@@ -169,6 +396,16 @@ main: kit: entity: branch_protection_rule: {
     restrictsPushes: {
       h: "Restricts Pushes"
       n: "restrictsPushes"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Is pushing to matching branches restricted."
       t: "`$BOOLEAN`"
@@ -176,9 +413,26 @@ main: kit: entity: branch_protection_rule: {
     restrictsReviewDismissals: {
       h: "Restricts Review Dismissals"
       n: "restrictsReviewDismissals"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Is dismissal of pull request reviews restricted."
       t: "`$BOOLEAN`"
+    }
+    reviewDismissalActorIds: {
+      h: "Review Dismissal Actor Ids"
+      n: "reviewDismissalActorIds"
+      r: false
+      sh: "A list of User, Team, or App IDs allowed to dismiss reviews on pull requests targeting matching branches."
+      t: "`$ARRAY`"
     }
   }
 
@@ -193,6 +447,41 @@ main: kit: entity: branch_protection_rule: {
       name: "create"
       points: [
         {
+          bf: [
+            "allowsDeletions"
+            "allowsForcePushes"
+            "blocksCreations"
+            "bypassForcePushActorIds"
+            "bypassPullRequestActorIds"
+            "clientMutationId"
+            "dismissesStaleReviews"
+            "isAdminEnforced"
+            "lockAllowsFetchAndMerge"
+            "lockBranch"
+            "pattern"
+            "pushActorIds"
+            "repositoryId"
+            "requireLastPushApproval"
+            "requiredApprovingReviewCount"
+            "requiredDeploymentEnvironments"
+            "requiredStatusCheckContexts"
+            "requiredStatusChecks"
+            "requiresApprovingReviews"
+            "requiresCodeOwnerReviews"
+            "requiresCommitSignatures"
+            "requiresConversationResolution"
+            "requiresDeployments"
+            "requiresLinearHistory"
+            "requiresStatusChecks"
+            "requiresStrictStatusChecks"
+            "restrictsPushes"
+            "restrictsReviewDismissals"
+            "reviewDismissalActorIds"
+          ]
+          br: [
+            "pattern"
+            "repositoryId"
+          ]
           co: {
             id: "POST createBranchProtectionRule"
             source: "graphql"
@@ -225,6 +514,40 @@ main: kit: entity: branch_protection_rule: {
       name: "update"
       points: [
         {
+          bf: [
+            "allowsDeletions"
+            "allowsForcePushes"
+            "blocksCreations"
+            "branchProtectionRuleId"
+            "bypassForcePushActorIds"
+            "bypassPullRequestActorIds"
+            "clientMutationId"
+            "dismissesStaleReviews"
+            "isAdminEnforced"
+            "lockAllowsFetchAndMerge"
+            "lockBranch"
+            "pattern"
+            "pushActorIds"
+            "requireLastPushApproval"
+            "requiredApprovingReviewCount"
+            "requiredDeploymentEnvironments"
+            "requiredStatusCheckContexts"
+            "requiredStatusChecks"
+            "requiresApprovingReviews"
+            "requiresCodeOwnerReviews"
+            "requiresCommitSignatures"
+            "requiresConversationResolution"
+            "requiresDeployments"
+            "requiresLinearHistory"
+            "requiresStatusChecks"
+            "requiresStrictStatusChecks"
+            "restrictsPushes"
+            "restrictsReviewDismissals"
+            "reviewDismissalActorIds"
+          ]
+          br: [
+            "branchProtectionRuleId"
+          ]
           co: {
             id: "POST updateBranchProtectionRule"
             source: "graphql"

@@ -50,6 +50,16 @@ main: kit: entity: custom_view: {
     feedItemFilterData: {
       h: "Feed Item Filter Data"
       n: "feedItemFilterData"
+      op: {
+        create: {
+          req: false
+          type: "`$OBJECT`"
+        }
+        update: {
+          req: false
+          type: "`$OBJECT`"
+        }
+      }
       r: false
       sh: "The filter applied to feed items in the custom view."
       t: "`$ANY`"
@@ -57,6 +67,16 @@ main: kit: entity: custom_view: {
     filterData: {
       h: "Filter Data"
       n: "filterData"
+      op: {
+        create: {
+          req: false
+          type: "`$OBJECT`"
+        }
+        update: {
+          req: false
+          type: "`$OBJECT`"
+        }
+      }
       r: true
       sh: "The structured filter applied to issues in the custom view."
       t: "`$ANY`"
@@ -71,6 +91,12 @@ main: kit: entity: custom_view: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -78,9 +104,26 @@ main: kit: entity: custom_view: {
     initiativeFilterData: {
       h: "Initiative Filter Data"
       n: "initiativeFilterData"
+      op: {
+        create: {
+          req: false
+          type: "`$OBJECT`"
+        }
+        update: {
+          req: false
+          type: "`$OBJECT`"
+        }
+      }
       r: false
       sh: "The filter applied to initiatives in the custom view."
       t: "`$ANY`"
+    }
+    initiativeId: {
+      h: "Initiative Id"
+      n: "initiativeId"
+      r: false
+      sh: "The id of the initiative associated with the custom view."
+      t: "`$STRING`"
     }
     modelName: {
       h: "Model Name"
@@ -92,6 +135,12 @@ main: kit: entity: custom_view: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the custom view, displayed in the sidebar and navigation."
       t: "`$STRING`"
@@ -117,16 +166,50 @@ main: kit: entity: custom_view: {
       sh: "The user who owns the custom view."
       t: "`$OBJECT`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The owner of the custom view."
+      t: "`$STRING`"
+    }
     projectFilterData: {
       h: "Project Filter Data"
       n: "projectFilterData"
+      op: {
+        create: {
+          req: false
+          type: "`$OBJECT`"
+        }
+        update: {
+          req: false
+          type: "`$OBJECT`"
+        }
+      }
       r: false
       sh: "The filter applied to projects in the custom view."
       t: "`$ANY`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      r: false
+      sh: "The id of the project associated with the custom view."
+      t: "`$STRING`"
+    }
     shared: {
       h: "Shared"
       n: "shared"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the custom view is shared with everyone in the organization."
       t: "`$BOOLEAN`"
@@ -144,6 +227,13 @@ main: kit: entity: custom_view: {
       r: false
       sh: "The team that the custom view is scoped to."
       t: "`$OBJECT`"
+    }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      r: false
+      sh: "The id of the team associated with the custom view."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -179,6 +269,25 @@ main: kit: entity: custom_view: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "feedItemFilterData"
+            "filterData"
+            "icon"
+            "id"
+            "initiativeFilterData"
+            "initiativeId"
+            "name"
+            "ownerId"
+            "projectFilterData"
+            "projectId"
+            "shared"
+            "teamId"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST customViewCreate"
             source: "graphql"
@@ -235,6 +344,13 @@ main: kit: entity: custom_view: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -259,7 +375,14 @@ main: kit: entity: custom_view: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -426,6 +549,22 @@ main: kit: entity: custom_view: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "description"
+            "feedItemFilterData"
+            "filterData"
+            "icon"
+            "initiativeFilterData"
+            "initiativeId"
+            "name"
+            "ownerId"
+            "projectFilterData"
+            "projectId"
+            "shared"
+            "teamId"
+          ]
+          br: false
           co: {
             id: "POST customViewUpdate"
             source: "graphql"

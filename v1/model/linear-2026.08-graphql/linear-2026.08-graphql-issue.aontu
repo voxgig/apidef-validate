@@ -12,6 +12,20 @@ main: kit: entity: issue: {
       sh: "[Internal] The activity summary information for this issue."
       t: "`$ANY`"
     }
+    addedLabelIds: {
+      h: "Added Label Ids"
+      n: "addedLabelIds"
+      r: false
+      sh: "The identifiers of the issue labels to be added to this issue."
+      t: "`$ARRAY`"
+    }
+    addedReleaseIds: {
+      h: "Added Release Ids"
+      n: "addedReleaseIds"
+      r: false
+      sh: "The identifiers of the releases to be added to this issue."
+      t: "`$ARRAY`"
+    }
     addedToCycleAt: {
       h: "Added To Cycle At"
       n: "addedToCycleAt"
@@ -61,6 +75,13 @@ main: kit: entity: issue: {
       sh: "The user to whom the issue is assigned."
       t: "`$OBJECT`"
     }
+    assigneeId: {
+      h: "Assignee Id"
+      n: "assigneeId"
+      r: false
+      sh: "The identifier of the user to assign the issue to."
+      t: "`$STRING`"
+    }
     autoArchivedAt: {
       h: "Auto Archived At"
       n: "autoArchivedAt"
@@ -74,6 +95,13 @@ main: kit: entity: issue: {
       r: false
       sh: "The time at which the issue was automatically closed by the auto pruning process."
       t: "`$ANY`"
+    }
+    autoClosedByParentClosing: {
+      h: "Auto Closed By Parent Closing"
+      n: "autoClosedByParentClosing"
+      r: false
+      sh: "Whether the issue was automatically closed because its parent issue was closed."
+      t: "`$BOOLEAN`"
     }
     botActor: {
       h: "Bot Actor"
@@ -103,9 +131,22 @@ main: kit: entity: issue: {
       sh: "The time at which the issue was moved into completed state."
       t: "`$ANY`"
     }
+    createAsUser: {
+      h: "Create As User"
+      n: "createAsUser"
+      r: false
+      sh: "Create issue as a user with the provided name."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The time at which the entity was created."
       t: "`$ANY`"
@@ -131,12 +172,26 @@ main: kit: entity: issue: {
       sh: "The cycle that the issue is associated with."
       t: "`$OBJECT`"
     }
+    cycleId: {
+      h: "Cycle Id"
+      n: "cycleId"
+      r: false
+      sh: "The cycle associated with the issue."
+      t: "`$STRING`"
+    }
     delegate: {
       h: "Delegate"
       n: "delegate"
       r: false
       sh: "The agent user that is delegated to work on this issue."
       t: "`$OBJECT`"
+    }
+    delegateId: {
+      h: "Delegate Id"
+      n: "delegateId"
+      r: false
+      sh: "The identifier of the agent user to delegate the issue to."
+      t: "`$STRING`"
     }
     description: {
       h: "Description"
@@ -145,11 +200,25 @@ main: kit: entity: issue: {
       sh: "The issue's description in markdown format."
       t: "`$STRING`"
     }
+    descriptionData: {
+      h: "Description Data"
+      n: "descriptionData"
+      r: false
+      sh: "[Internal] The issue description as a Prosemirror document."
+      t: "`$ANY`"
+    }
     descriptionState: {
       h: "Description State"
       n: "descriptionState"
       r: false
       sh: "[Internal] The issue's description content as YJS state."
+      t: "`$STRING`"
+    }
+    displayIconUrl: {
+      h: "Display Icon Url"
+      n: "displayIconUrl"
+      r: false
+      sh: "Provide an external user avatar URL."
       t: "`$STRING`"
     }
     documentContent: {
@@ -169,6 +238,16 @@ main: kit: entity: issue: {
     estimate: {
       h: "Estimate"
       n: "estimate"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
       r: false
       sh: "The estimate of the complexity of the issue."
       t: "`$NUMBER`"
@@ -190,6 +269,12 @@ main: kit: entity: issue: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -204,6 +289,16 @@ main: kit: entity: issue: {
     inheritsSharedAccess: {
       h: "Inherits Shared Access"
       n: "inheritsSharedAccess"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this issue inherits shared access from its parent issue."
       t: "`$BOOLEAN`"
@@ -218,9 +313,19 @@ main: kit: entity: issue: {
     labelIds: {
       h: "Label Ids"
       n: "labelIds"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "Identifiers of the labels associated with this issue."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     lastAppliedTemplate: {
       h: "Last Applied Template"
@@ -228,6 +333,13 @@ main: kit: entity: issue: {
       r: false
       sh: "The last template that was applied to this issue."
       t: "`$OBJECT`"
+    }
+    lastAppliedTemplateId: {
+      h: "Last Applied Template Id"
+      n: "lastAppliedTemplateId"
+      r: false
+      sh: "The ID of the last template applied to the issue."
+      t: "`$STRING`"
     }
     number: {
       h: "Number"
@@ -243,16 +355,40 @@ main: kit: entity: issue: {
       sh: "The parent of the issue."
       t: "`$OBJECT`"
     }
+    parentId: {
+      h: "Parent Id"
+      n: "parentId"
+      r: false
+      sh: "The identifier of the parent issue."
+      t: "`$STRING`"
+    }
+    preserveSortOrderOnCreate: {
+      h: "Preserve Sort Order On Create"
+      n: "preserveSortOrderOnCreate"
+      r: false
+      sh: "Whether the passed sort order should be preserved."
+      t: "`$BOOLEAN`"
+    }
     previousIdentifiers: {
       h: "Previous Identifiers"
       n: "previousIdentifiers"
       r: true
       sh: "Previous identifiers of the issue if it has been moved between teams."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     priority: {
       h: "Priority"
       n: "priority"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
       r: true
       sh: "The priority of the issue."
       t: "`$NUMBER`"
@@ -267,6 +403,16 @@ main: kit: entity: issue: {
     prioritySortOrder: {
       h: "Priority Sort Order"
       n: "prioritySortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The order of the item in relation to other items in the workspace, when ordered by priority."
       t: "`$NUMBER`"
@@ -278,12 +424,26 @@ main: kit: entity: issue: {
       sh: "The project that the issue is associated with."
       t: "`$OBJECT`"
     }
+    projectId: {
+      h: "Project Id"
+      n: "projectId"
+      r: false
+      sh: "The project associated with the issue."
+      t: "`$STRING`"
+    }
     projectMilestone: {
       h: "Project Milestone"
       n: "projectMilestone"
       r: false
       sh: "The project milestone that the issue is associated with."
       t: "`$OBJECT`"
+    }
+    projectMilestoneId: {
+      h: "Project Milestone Id"
+      n: "projectMilestoneId"
+      r: false
+      sh: "The project milestone associated with the issue."
+      t: "`$STRING`"
     }
     reactionData: {
       h: "Reaction Data"
@@ -298,6 +458,34 @@ main: kit: entity: issue: {
       r: false
       sh: "The recurring issue template that created this issue."
       t: "`$OBJECT`"
+    }
+    referenceCommentId: {
+      h: "Reference Comment Id"
+      n: "referenceCommentId"
+      r: false
+      sh: "The comment the issue is referencing."
+      t: "`$STRING`"
+    }
+    releaseIds: {
+      h: "Release Ids"
+      n: "releaseIds"
+      r: false
+      sh: "The identifiers of the releases to associate with this issue."
+      t: "`$ARRAY`"
+    }
+    removedLabelIds: {
+      h: "Removed Label Ids"
+      n: "removedLabelIds"
+      r: false
+      sh: "The identifiers of the issue labels to be removed from this issue."
+      t: "`$ARRAY`"
+    }
+    removedReleaseIds: {
+      h: "Removed Release Ids"
+      n: "removedReleaseIds"
+      r: false
+      sh: "The identifiers of the releases to be removed from this issue."
+      t: "`$ARRAY`"
     }
     slaBreachesAt: {
       h: "Sla Breaches At"
@@ -341,6 +529,13 @@ main: kit: entity: issue: {
       sh: "The user who snoozed the issue."
       t: "`$OBJECT`"
     }
+    snoozedById: {
+      h: "Snoozed By Id"
+      n: "snoozedById"
+      r: false
+      sh: "The identifier of the user who snoozed the issue."
+      t: "`$STRING`"
+    }
     snoozedUntilAt: {
       h: "Snoozed Until At"
       n: "snoozedUntilAt"
@@ -351,6 +546,16 @@ main: kit: entity: issue: {
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The order of the item in relation to other items in the organization."
       t: "`$NUMBER`"
@@ -361,6 +566,20 @@ main: kit: entity: issue: {
       r: false
       sh: "The comment that this issue was created from, when an issue is created from an existing comment."
       t: "`$OBJECT`"
+    }
+    sourceCommentId: {
+      h: "Source Comment Id"
+      n: "sourceCommentId"
+      r: false
+      sh: "The comment the issue is created from."
+      t: "`$STRING`"
+    }
+    sourcePullRequestCommentId: {
+      h: "Source Pull Request Comment Id"
+      n: "sourcePullRequestCommentId"
+      r: false
+      sh: "[Internal] The pull request comment the issue is created from."
+      t: "`$STRING`"
     }
     startedAt: {
       h: "Started At"
@@ -383,12 +602,26 @@ main: kit: entity: issue: {
       sh: "The workflow state (issue status) that the issue is currently in."
       t: "`$OBJECT`"
     }
+    stateId: {
+      h: "State Id"
+      n: "stateId"
+      r: false
+      sh: "The team state of the issue."
+      t: "`$STRING`"
+    }
     subIssueSortOrder: {
       h: "Sub Issue Sort Order"
       n: "subIssueSortOrder"
       r: false
       sh: "The order of the item in the sub-issue list."
       t: "`$NUMBER`"
+    }
+    subscriberIds: {
+      h: "Subscriber Ids"
+      n: "subscriberIds"
+      r: false
+      sh: "The identifiers of the users subscribing to this ticket."
+      t: "`$ARRAY`"
     }
     suggestionsGeneratedAt: {
       h: "Suggestions Generated At"
@@ -411,9 +644,39 @@ main: kit: entity: issue: {
       sh: "The team that the issue belongs to."
       t: "`$OBJECT`"
     }
+    teamId: {
+      h: "Team Id"
+      n: "teamId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the team associated with the issue."
+      t: "`$STRING`"
+    }
+    templateId: {
+      h: "Template Id"
+      n: "templateId"
+      r: false
+      sh: "The identifier of a template the issue should be created from."
+      t: "`$STRING`"
+    }
     title: {
       h: "Title"
       n: "title"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The issue's title."
       t: "`$STRING`"
@@ -453,6 +716,13 @@ main: kit: entity: issue: {
       sh: "Issue URL."
       t: "`$STRING`"
     }
+    useDefaultTemplate: {
+      h: "Use Default Template"
+      n: "useDefaultTemplate"
+      r: false
+      sh: "Whether to use the default template for the team."
+      t: "`$BOOLEAN`"
+    }
   }
 
   id: {
@@ -466,6 +736,47 @@ main: kit: entity: issue: {
       name: "create"
       points: [
         {
+          bf: [
+            "assigneeId"
+            "completedAt"
+            "createAsUser"
+            "createdAt"
+            "cycleId"
+            "delegateId"
+            "description"
+            "descriptionData"
+            "displayIconUrl"
+            "dueDate"
+            "estimate"
+            "id"
+            "inheritsSharedAccess"
+            "labelIds"
+            "lastAppliedTemplateId"
+            "parentId"
+            "preserveSortOrderOnCreate"
+            "priority"
+            "prioritySortOrder"
+            "projectId"
+            "projectMilestoneId"
+            "referenceCommentId"
+            "releaseIds"
+            "slaBreachesAt"
+            "slaStartedAt"
+            "slaType"
+            "sortOrder"
+            "sourceCommentId"
+            "sourcePullRequestCommentId"
+            "stateId"
+            "subIssueSortOrder"
+            "subscriberIds"
+            "teamId"
+            "templateId"
+            "title"
+            "useDefaultTemplate"
+          ]
+          br: [
+            "teamId"
+          ]
           co: {
             id: "POST issueCreate"
             source: "graphql"
@@ -553,7 +864,7 @@ main: kit: entity: issue: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -643,6 +954,13 @@ main: kit: entity: issue: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -667,7 +985,14 @@ main: kit: entity: issue: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -757,6 +1082,13 @@ main: kit: entity: issue: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -781,7 +1113,7 @@ main: kit: entity: issue: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
               {
                 k: "param"
@@ -1399,6 +1731,43 @@ main: kit: entity: issue: {
           }
         }
         {
+          bf: [
+            "addedLabelIds"
+            "addedReleaseIds"
+            "assigneeId"
+            "autoClosedByParentClosing"
+            "cycleId"
+            "delegateId"
+            "description"
+            "descriptionData"
+            "dueDate"
+            "estimate"
+            "inheritsSharedAccess"
+            "labelIds"
+            "lastAppliedTemplateId"
+            "parentId"
+            "priority"
+            "prioritySortOrder"
+            "projectId"
+            "projectMilestoneId"
+            "releaseIds"
+            "removedLabelIds"
+            "removedReleaseIds"
+            "slaBreachesAt"
+            "slaStartedAt"
+            "slaType"
+            "snoozedById"
+            "snoozedUntilAt"
+            "sortOrder"
+            "stateId"
+            "subIssueSortOrder"
+            "subscriberIds"
+            "teamId"
+            "title"
+            "trashed"
+            "trusted"
+          ]
+          br: false
           co: {
             id: "POST issueUpdate"
             source: "graphql"

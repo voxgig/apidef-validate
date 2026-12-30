@@ -22,6 +22,16 @@ main: kit: entity: comment: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The comment content in markdown format."
       t: "`$STRING`"
@@ -29,6 +39,16 @@ main: kit: entity: comment: {
     bodyData: {
       h: "Body Data"
       n: "bodyData"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "[Internal] The comment content as a ProseMirror document."
       t: "`$STRING`"
@@ -40,12 +60,46 @@ main: kit: entity: comment: {
       sh: "The bot that created the comment."
       t: "`$OBJECT`"
     }
+    createAsUser: {
+      h: "Create As User"
+      n: "createAsUser"
+      r: false
+      sh: "Create comment as a user with the provided name."
+      t: "`$STRING`"
+    }
+    createOnSyncedSlackThread: {
+      h: "Create On Synced Slack Thread"
+      n: "createOnSyncedSlackThread"
+      r: false
+      sh: "Flag to indicate this comment should be created on the issue's synced Slack comment thread."
+      t: "`$BOOLEAN`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "The time at which the entity was created."
       t: "`$ANY`"
+    }
+    displayIconUrl: {
+      h: "Display Icon Url"
+      n: "displayIconUrl"
+      r: false
+      sh: "Provide an external user avatar URL."
+      t: "`$STRING`"
+    }
+    doNotSubscribeToIssue: {
+      h: "Do Not Subscribe To Issue"
+      n: "doNotSubscribeToIssue"
+      r: false
+      sh: "Flag to prevent auto subscription to the issue the comment is created on."
+      t: "`$BOOLEAN`"
     }
     documentContent: {
       h: "Document Content"
@@ -92,6 +146,12 @@ main: kit: entity: comment: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -173,6 +233,13 @@ main: kit: entity: comment: {
       sh: "The post that the comment is associated with."
       t: "`$OBJECT`"
     }
+    postId: {
+      h: "Post Id"
+      n: "postId"
+      r: false
+      sh: "The post to associate the comment with."
+      t: "`$STRING`"
+    }
     project: {
       h: "Project"
       n: "project"
@@ -243,6 +310,20 @@ main: kit: entity: comment: {
       sh: "The user that resolved the comment thread."
       t: "`$OBJECT`"
     }
+    resolvingUserId: {
+      h: "Resolving User Id"
+      n: "resolvingUserId"
+      r: false
+      sh: "[INTERNAL] The user who resolved this thread."
+      t: "`$STRING`"
+    }
+    subscriberIds: {
+      h: "Subscriber Ids"
+      n: "subscriberIds"
+      r: false
+      sh: "[INTERNAL] The identifiers of the users subscribing to this comment thread."
+      t: "`$ARRAY`"
+    }
     threadSummary: {
       h: "Thread Summary"
       n: "threadSummary"
@@ -284,6 +365,27 @@ main: kit: entity: comment: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "bodyData"
+            "createAsUser"
+            "createOnSyncedSlackThread"
+            "createdAt"
+            "displayIconUrl"
+            "doNotSubscribeToIssue"
+            "documentContentId"
+            "id"
+            "initiativeId"
+            "initiativeUpdateId"
+            "issueId"
+            "parentId"
+            "postId"
+            "projectId"
+            "projectUpdateId"
+            "quotedText"
+            "subscriberIds"
+          ]
+          br: false
           co: {
             id: "POST commentCreate"
             source: "graphql"
@@ -340,6 +442,13 @@ main: kit: entity: comment: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -364,7 +473,7 @@ main: kit: entity: comment: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -533,6 +642,16 @@ main: kit: entity: comment: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "bodyData"
+            "doNotSubscribeToIssue"
+            "quotedText"
+            "resolvingCommentId"
+            "resolvingUserId"
+            "subscriberIds"
+          ]
+          br: false
           co: {
             id: "POST commentUpdate"
             source: "graphql"

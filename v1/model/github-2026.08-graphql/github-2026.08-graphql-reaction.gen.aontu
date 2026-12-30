@@ -5,6 +5,13 @@ main: kit: entity: reaction: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     content: {
       h: "Content"
       n: "content"
@@ -40,6 +47,19 @@ main: kit: entity: reaction: {
       sh: "The reactable piece of content"
       t: "`$OBJECT`"
     }
+    subjectId: {
+      h: "Subject Id"
+      n: "subjectId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the subject to modify."
+      t: "`$STRING`"
+    }
     user: {
       h: "User"
       n: "user"
@@ -60,6 +80,15 @@ main: kit: entity: reaction: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "content"
+            "subjectId"
+          ]
+          br: [
+            "content"
+            "subjectId"
+          ]
           co: {
             id: "POST addReaction"
             source: "graphql"
@@ -92,6 +121,15 @@ main: kit: entity: reaction: {
       name: "remove"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "content"
+            "subjectId"
+          ]
+          br: [
+            "content"
+            "subjectId"
+          ]
           co: {
             id: "POST removeReaction"
             source: "graphql"

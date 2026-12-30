@@ -5,9 +5,26 @@ main: kit: entity: issue_type: {
   alias: field: {}
 
   fields: {
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     color: {
       h: "Color"
       n: "color"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The issue type's color."
       t: "`$STRING`"
@@ -29,15 +46,53 @@ main: kit: entity: issue_type: {
     isEnabled: {
       h: "Is Enabled"
       n: "isEnabled"
+      op: {
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "The issue type's enabled state."
       t: "`$BOOLEAN`"
     }
+    issueTypeId: {
+      h: "Issue Type Id"
+      n: "issueTypeId"
+      op: {
+        update: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID of the issue type to update"
+      t: "`$STRING`"
+    }
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The issue type's name."
+      t: "`$STRING`"
+    }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The ID for the organization on which the issue type is created"
       t: "`$STRING`"
     }
   }
@@ -53,6 +108,19 @@ main: kit: entity: issue_type: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "color"
+            "description"
+            "isEnabled"
+            "name"
+            "ownerId"
+          ]
+          br: [
+            "isEnabled"
+            "name"
+            "ownerId"
+          ]
           co: {
             id: "POST createIssueType"
             source: "graphql"
@@ -85,6 +153,17 @@ main: kit: entity: issue_type: {
       name: "update"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "color"
+            "description"
+            "isEnabled"
+            "issueTypeId"
+            "name"
+          ]
+          br: [
+            "issueTypeId"
+          ]
           co: {
             id: "POST updateIssueType"
             source: "graphql"

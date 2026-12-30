@@ -19,6 +19,13 @@ main: kit: entity: check_suite: {
       sh: "The name of the branch for this check suite."
       t: "`$OBJECT`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     commit: {
       h: "Commit"
       n: "commit"
@@ -54,6 +61,19 @@ main: kit: entity: check_suite: {
       sh: "Identifies the primary key from the database."
       t: "`$INTEGER`"
     }
+    headSha: {
+      h: "Head Sha"
+      n: "headSha"
+      op: {
+        create: {
+          req: true
+          type: "`$ANY`"
+        }
+      }
+      r: false
+      sh: "The SHA of the head commit."
+      t: "`$ANY`"
+    }
     id: {
       h: "Id"
       n: "id"
@@ -74,6 +94,19 @@ main: kit: entity: check_suite: {
       r: false
       sh: "The repository associated with this check suite."
       t: "`$OBJECT`"
+    }
+    repositoryId: {
+      h: "Repository Id"
+      n: "repositoryId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The Node ID of the repository."
+      t: "`$STRING`"
     }
     resourcePath: {
       h: "Resource Path"
@@ -123,6 +156,15 @@ main: kit: entity: check_suite: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "headSha"
+            "repositoryId"
+          ]
+          br: [
+            "headSha"
+            "repositoryId"
+          ]
           co: {
             id: "POST createCheckSuite"
             source: "graphql"
@@ -150,6 +192,15 @@ main: kit: entity: check_suite: {
           }
         }
         {
+          bf: [
+            "checkSuiteId"
+            "clientMutationId"
+            "repositoryId"
+          ]
+          br: [
+            "checkSuiteId"
+            "repositoryId"
+          ]
           co: {
             id: "POST rerequestCheckSuite"
             source: "graphql"

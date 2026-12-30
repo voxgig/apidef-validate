@@ -15,6 +15,16 @@ main: kit: entity: initiative_update: {
     body: {
       h: "Body"
       n: "body"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The update content in markdown format."
       t: "`$STRING`"
@@ -22,6 +32,16 @@ main: kit: entity: initiative_update: {
     bodyData: {
       h: "Body Data"
       n: "bodyData"
+      op: {
+        create: {
+          req: false
+          type: "`$ANY`"
+        }
+        update: {
+          req: false
+          type: "`$ANY`"
+        }
+      }
       r: true
       sh: "[Internal] The content of the update as a Prosemirror document."
       t: "`$STRING`"
@@ -64,6 +84,16 @@ main: kit: entity: initiative_update: {
     health: {
       h: "Health"
       n: "health"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The health of the initiative at the time this update was posted."
       t: "`$STRING`"
@@ -71,6 +101,12 @@ main: kit: entity: initiative_update: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -89,9 +125,28 @@ main: kit: entity: initiative_update: {
       sh: "The initiative that this status update was posted to."
       t: "`$OBJECT`"
     }
+    initiativeId: {
+      h: "Initiative Id"
+      n: "initiativeId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The initiative to associate the update with."
+      t: "`$STRING`"
+    }
     isDiffHidden: {
       h: "Is Diff Hidden"
       n: "isDiffHidden"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether the diff between this update and the previous one should be hidden in the UI."
       t: "`$BOOLEAN`"
@@ -151,6 +206,17 @@ main: kit: entity: initiative_update: {
       name: "create"
       points: [
         {
+          bf: [
+            "body"
+            "bodyData"
+            "health"
+            "id"
+            "initiativeId"
+            "isDiffHidden"
+          ]
+          br: [
+            "initiativeId"
+          ]
           co: {
             id: "POST initiativeUpdateCreate"
             source: "graphql"
@@ -207,6 +273,13 @@ main: kit: entity: initiative_update: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -231,7 +304,7 @@ main: kit: entity: initiative_update: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -345,6 +418,12 @@ main: kit: entity: initiative_update: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "bodyData"
+            "health"
+          ]
+          br: false
           co: {
             id: "POST initiativeUpdateUpdate"
             source: "graphql"

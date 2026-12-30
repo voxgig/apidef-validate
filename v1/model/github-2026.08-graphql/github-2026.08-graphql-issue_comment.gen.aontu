@@ -33,6 +33,13 @@ main: kit: entity: issue_comment: {
       sh: "The body rendered to text."
       t: "`$STRING`"
     }
+    clientMutationId: {
+      h: "Client Mutation Id"
+      n: "clientMutationId"
+      r: false
+      sh: "A unique identifier for the client performing the mutation."
+      t: "`$STRING`"
+    }
     createdAt: {
       h: "Created At"
       n: "createdAt"
@@ -220,7 +227,7 @@ main: kit: entity: issue_comment: {
       n: "viewerCannotUpdateReasons"
       r: true
       sh: "Reasons why the current viewer can not update this comment."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     viewerDidAuthor: {
       h: "Viewer Did Author"
@@ -242,6 +249,13 @@ main: kit: entity: issue_comment: {
       name: "create"
       points: [
         {
+          bf: [
+            "clientMutationId"
+            "issueCommentId"
+          ]
+          br: [
+            "issueCommentId"
+          ]
           co: {
             id: "POST pinIssueComment"
             source: "graphql"
@@ -272,6 +286,13 @@ main: kit: entity: issue_comment: {
           }
         }
         {
+          bf: [
+            "clientMutationId"
+            "issueCommentId"
+          ]
+          br: [
+            "issueCommentId"
+          ]
           co: {
             id: "POST unpinIssueComment"
             source: "graphql"
@@ -307,6 +328,15 @@ main: kit: entity: issue_comment: {
       name: "update"
       points: [
         {
+          bf: [
+            "body"
+            "clientMutationId"
+            "id"
+          ]
+          br: [
+            "body"
+            "id"
+          ]
           co: {
             id: "POST updateIssueComment"
             source: "graphql"

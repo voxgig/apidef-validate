@@ -15,6 +15,12 @@ main: kit: entity: release_stage: {
     color: {
       h: "Color"
       n: "color"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The display color of the stage as a HEX string (e.g., '#0f783c'), used for visual representation in the UI."
       t: "`$STRING`"
@@ -29,6 +35,16 @@ main: kit: entity: release_stage: {
     frozen: {
       h: "Frozen"
       n: "frozen"
+      op: {
+        create: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+        update: {
+          req: false
+          type: "`$BOOLEAN`"
+        }
+      }
       r: true
       sh: "Whether this stage is frozen."
       t: "`$BOOLEAN`"
@@ -36,6 +52,12 @@ main: kit: entity: release_stage: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -43,6 +65,12 @@ main: kit: entity: release_stage: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the stage."
       t: "`$STRING`"
@@ -54,9 +82,28 @@ main: kit: entity: release_stage: {
       sh: "The release pipeline that this stage belongs to."
       t: "`$OBJECT`"
     }
+    pipelineId: {
+      h: "Pipeline Id"
+      n: "pipelineId"
+      op: {
+        create: {
+          req: true
+          type: "`$STRING`"
+        }
+      }
+      r: false
+      sh: "The identifier of the pipeline this stage belongs to."
+      t: "`$STRING`"
+    }
     position: {
       h: "Position"
       n: "position"
+      op: {
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The position of the stage within its pipeline, used for ordering stages in the UI."
       t: "`$NUMBER`"
@@ -88,6 +135,22 @@ main: kit: entity: release_stage: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "frozen"
+            "id"
+            "name"
+            "pipelineId"
+            "position"
+            "type"
+          ]
+          br: [
+            "color"
+            "name"
+            "pipelineId"
+            "position"
+            "type"
+          ]
           co: {
             id: "POST releaseStageCreate"
             source: "graphql"
@@ -144,6 +207,13 @@ main: kit: entity: release_stage: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -168,7 +238,7 @@ main: kit: entity: release_stage: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
@@ -282,6 +352,13 @@ main: kit: entity: release_stage: {
       name: "update"
       points: [
         {
+          bf: [
+            "color"
+            "frozen"
+            "name"
+            "position"
+          ]
+          br: false
           co: {
             id: "POST releaseStageUpdate"
             source: "graphql"

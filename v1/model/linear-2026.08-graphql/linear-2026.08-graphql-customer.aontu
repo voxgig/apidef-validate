@@ -29,20 +29,46 @@ main: kit: entity: customer: {
     domains: {
       h: "Domains"
       n: "domains"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "The email domains associated with this customer (e.g., 'acme.com')."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     externalIds: {
       h: "External Ids"
       n: "externalIds"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "Identifiers for this customer in external systems (e.g., CRM IDs from Intercom, Salesforce, or HubSpot)."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -71,6 +97,12 @@ main: kit: entity: customer: {
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The display name of the customer organization."
       t: "`$STRING`"
@@ -82,6 +114,13 @@ main: kit: entity: customer: {
       sh: "The workspace member assigned as the owner of this customer."
       t: "`$OBJECT`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The identifier of the user to assign as the owner of the customer."
+      t: "`$STRING`"
+    }
     revenue: {
       h: "Revenue"
       n: "revenue"
@@ -92,6 +131,16 @@ main: kit: entity: customer: {
     size: {
       h: "Size"
       n: "size"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
       r: false
       sh: "The number of employees or seats at the customer organization."
       t: "`$NUMBER`"
@@ -117,12 +166,26 @@ main: kit: entity: customer: {
       sh: "The current lifecycle status of the customer."
       t: "`$OBJECT`"
     }
+    statusId: {
+      h: "Status Id"
+      n: "statusId"
+      r: false
+      sh: "The identifier of the customer status to set."
+      t: "`$STRING`"
+    }
     tier: {
       h: "Tier"
       n: "tier"
       r: false
       sh: "The tier or segment assigned to this customer for prioritization (e.g., Enterprise, Pro, Free)."
       t: "`$OBJECT`"
+    }
+    tierId: {
+      h: "Tier Id"
+      n: "tierId"
+      r: false
+      sh: "The identifier of the customer tier to assign."
+      t: "`$STRING`"
     }
     updatedAt: {
       h: "Updated At"
@@ -151,6 +214,23 @@ main: kit: entity: customer: {
       name: "create"
       points: [
         {
+          bf: [
+            "domains"
+            "externalIds"
+            "id"
+            "logoUrl"
+            "mainSourceId"
+            "name"
+            "ownerId"
+            "revenue"
+            "size"
+            "slackChannelId"
+            "statusId"
+            "tierId"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST customerCreate"
             source: "graphql"
@@ -178,6 +258,21 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "domains"
+            "externalId"
+            "id"
+            "logoUrl"
+            "name"
+            "ownerId"
+            "revenue"
+            "size"
+            "slackChannelId"
+            "statusId"
+            "tierId"
+            "tierName"
+          ]
+          br: false
           co: {
             id: "POST customerUpsert"
             source: "graphql"
@@ -237,6 +332,13 @@ main: kit: entity: customer: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -261,7 +363,14 @@ main: kit: entity: customer: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sorts"
+                or: "sorts"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -485,6 +594,20 @@ main: kit: entity: customer: {
           }
         }
         {
+          bf: [
+            "domains"
+            "externalIds"
+            "logoUrl"
+            "mainSourceId"
+            "name"
+            "ownerId"
+            "revenue"
+            "size"
+            "slackChannelId"
+            "statusId"
+            "tierId"
+          ]
+          br: false
           co: {
             id: "POST customerUpdate"
             source: "graphql"

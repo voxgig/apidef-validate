@@ -54,6 +54,13 @@ main: kit: entity: initiative: {
       sh: "The user who created the initiative."
       t: "`$OBJECT`"
     }
+    customIdentifier: {
+      h: "Custom Identifier"
+      n: "customIdentifier"
+      r: false
+      sh: "[Internal] Sets or clears the custom identifier override for the initiative."
+      t: "`$STRING`"
+    }
     description: {
       h: "Description"
       n: "description"
@@ -71,6 +78,12 @@ main: kit: entity: initiative: {
     frequencyResolution: {
       h: "Frequency Resolution"
       n: "frequencyResolution"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The resolution of the reminder frequency."
       t: "`$STRING`"
@@ -99,6 +112,12 @@ main: kit: entity: initiative: {
     id: {
       h: "Id"
       n: "id"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The unique identifier of the entity."
       t: "`$STRING`"
@@ -120,9 +139,19 @@ main: kit: entity: initiative: {
     labelIds: {
       h: "Label Ids"
       n: "labelIds"
+      op: {
+        create: {
+          req: false
+          type: "`$ARRAY`"
+        }
+        update: {
+          req: false
+          type: "`$ARRAY`"
+        }
+      }
       r: true
       sh: "The IDs of the initiative labels associated with this initiative."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     lastUpdate: {
       h: "Last Update"
@@ -138,9 +167,22 @@ main: kit: entity: initiative: {
       sh: "[ALPHA] The team that leads the initiative."
       t: "`$OBJECT`"
     }
+    leadTeamId: {
+      h: "Lead Team Id"
+      n: "leadTeamId"
+      r: false
+      sh: "[ALPHA] The team that leads the initiative."
+      t: "`$STRING`"
+    }
     name: {
       h: "Name"
       n: "name"
+      op: {
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The name of the initiative."
       t: "`$STRING`"
@@ -159,6 +201,13 @@ main: kit: entity: initiative: {
       sh: "The user who owns the initiative."
       t: "`$OBJECT`"
     }
+    ownerId: {
+      h: "Owner Id"
+      n: "ownerId"
+      r: false
+      sh: "The owner of the initiative."
+      t: "`$STRING`"
+    }
     parentInitiative: {
       h: "Parent Initiative"
       n: "parentInitiative"
@@ -171,11 +220,21 @@ main: kit: entity: initiative: {
       n: "previousIdentifiers"
       r: true
       sh: "[Internal] Identifiers (default and custom) that this initiative has previously held."
-      t: "`$STRING`"
+      t: "`$ARRAY`"
     }
     priority: {
       h: "Priority"
       n: "priority"
+      op: {
+        create: {
+          req: false
+          type: "`$INTEGER`"
+        }
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
       r: true
       sh: "The priority of the initiative."
       t: "`$INTEGER`"
@@ -183,6 +242,16 @@ main: kit: entity: initiative: {
     prioritySortOrder: {
       h: "Priority Sort Order"
       n: "prioritySortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the initiative within the workspace when ordered by priority."
       t: "`$NUMBER`"
@@ -197,6 +266,16 @@ main: kit: entity: initiative: {
     sortOrder: {
       h: "Sort Order"
       n: "sortOrder"
+      op: {
+        create: {
+          req: false
+          type: "`$NUMBER`"
+        }
+        update: {
+          req: false
+          type: "`$NUMBER`"
+        }
+      }
       r: true
       sh: "The sort order of the initiative within the workspace."
       t: "`$NUMBER`"
@@ -211,6 +290,16 @@ main: kit: entity: initiative: {
     status: {
       h: "Status"
       n: "status"
+      op: {
+        create: {
+          req: false
+          type: "`$STRING`"
+        }
+        update: {
+          req: false
+          type: "`$STRING`"
+        }
+      }
       r: true
       sh: "The lifecycle status of the initiative."
       t: "`$STRING`"
@@ -260,6 +349,12 @@ main: kit: entity: initiative: {
     updateRemindersHour: {
       h: "Update Reminders Hour"
       n: "updateRemindersHour"
+      op: {
+        update: {
+          req: false
+          type: "`$INTEGER`"
+        }
+      }
       r: false
       sh: "The hour at which to prompt for updates."
       t: "`$NUMBER`"
@@ -298,6 +393,26 @@ main: kit: entity: initiative: {
       name: "create"
       points: [
         {
+          bf: [
+            "color"
+            "content"
+            "description"
+            "icon"
+            "id"
+            "labelIds"
+            "leadTeamId"
+            "name"
+            "ownerId"
+            "priority"
+            "prioritySortOrder"
+            "sortOrder"
+            "status"
+            "targetDate"
+            "targetDateResolution"
+          ]
+          br: [
+            "name"
+          ]
           co: {
             id: "POST initiativeCreate"
             source: "graphql"
@@ -354,6 +469,13 @@ main: kit: entity: initiative: {
               }
               {
                 k: "param"
+                n: "filter"
+                or: "filter"
+                r: false
+                t: "`$OBJECT`"
+              }
+              {
+                k: "param"
                 n: "first"
                 or: "first"
                 r: false
@@ -378,7 +500,14 @@ main: kit: entity: initiative: {
                 n: "order_by"
                 or: "orderBy"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
+              }
+              {
+                k: "param"
+                n: "sort"
+                or: "sort"
+                r: false
+                t: "`$ARRAY`"
               }
             ]
           }
@@ -659,6 +788,30 @@ main: kit: entity: initiative: {
           }
         }
         {
+          bf: [
+            "color"
+            "content"
+            "customIdentifier"
+            "description"
+            "frequencyResolution"
+            "icon"
+            "labelIds"
+            "leadTeamId"
+            "name"
+            "ownerId"
+            "priority"
+            "prioritySortOrder"
+            "sortOrder"
+            "status"
+            "targetDate"
+            "targetDateResolution"
+            "trashed"
+            "updateReminderFrequency"
+            "updateReminderFrequencyInWeeks"
+            "updateRemindersDay"
+            "updateRemindersHour"
+          ]
+          br: false
           co: {
             id: "POST initiativeUpdate"
             source: "graphql"
@@ -778,7 +931,7 @@ main: kit: entity: initiative: {
                 n: "mode"
                 or: "mode"
                 r: false
-                t: "`$ANY`"
+                t: "`$STRING`"
               }
             ]
           }
