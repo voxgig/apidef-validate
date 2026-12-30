@@ -2189,3 +2189,41 @@ The goldens of three definitions change:
 - `make port-diff` compares 15 cases and finds no difference. The three
   GraphQL cases are dumped by the TypeScript port only, as expected.
 - `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
+
+## 2026-12-30 — apidef 11.10.0 and go/v0.48.0
+
+The pins move from 11.9.0 to 11.10.0, and from go/v0.47.0 to go/v0.48.0. The
+release changes these things:
+
+- An array that doesn't say what it holds is a page's records, and a list whose
+  answer is one record or a page of names is a `load` (voxgig/apidef#335).
+- Of several arrays in one answer, the one that the route names is read
+  (voxgig/apidef#336).
+- A page is a list whatever else it states about itself (voxgig/apidef#337).
+- `transform.page` names the place of the next page for more APIs, and the
+  parameters that ask for a page (voxgig/apidef#339).
+- A guide can state what no answer says of a link to a file
+  (voxgig/apidef#340).
+- A read of one record reports the values that it leaves out, and a view is read
+  whole (voxgig/apidef#341).
+
+One read changes in these definitions. Codat's `GET
+/companies/{companyId}/dataStatus` gives its whole answer, one entry for each
+kind of data, where it gave the entry under `company` alone.
+
+The other changes are names of paging parameters, in nine definitions:
+
+- 444 lists name their page size, as `param.limit`: GitHub 261, GitLab 98,
+  Cloudsmith 45, Statuspage 15, LearnWorlds 9, Codat 6, Shortcut 6, Taxonomy 3
+  and DingConnect 1.
+- Five of Shortcut's lists name `next` as the parameter that takes a cursor.
+- Statuspage's `GET /pages/{page_id}/subscribers` starts at page zero, as its
+  `page` parameter's default says.
+
+### Verification
+
+- v1 `npm test` on 11.10.0 passes 23/23, strictly, with nothing skipped.
+- On go/v0.48.0, `go vet ./...` is clean and `go test ./...` passes.
+- `make port-diff` compares 15 cases and finds no difference. The three
+  GraphQL cases are dumped by the TypeScript port only, as expected.
+- `v1/package-lock.json` and `v1/go/go.mod` move only the apidef entries.
