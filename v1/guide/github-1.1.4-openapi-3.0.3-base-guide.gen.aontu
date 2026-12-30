@@ -174,6 +174,9 @@ guide: {
     path: "/repos/{owner}/{repo}/actions/artifacts/{artifact_id}": {  # ent=artifact;orig=actions;tag=action;cmp/resolve=action;path=t/p/;path-over-tag
       rename: param: "artifact_id": *"id"  # end-id;GET;parent=true/artifact
       op: load: method: *GET  # end-param
+      op: load: link: "archive_download_url": slot: *"archive"|top
+      op: load: link: "archive_download_url": dir: *"read"|top
+      op: load: link: "archive_download_url": expires: *"expires_at"|top
       op: remove: method: *DELETE  # not-load
     }
     path: "/repos/{owner}/{repo}/actions/runs/{run_id}/artifacts": {  # ent=artifact;orig=actions;tag=action;cmp/resolve=action;path=t/p/t/;path-over-tag;has-cmp=actions
@@ -824,15 +827,27 @@ guide: {
       op: load: method: *GET  # end-param
       op: remove: method: *DELETE  # not-load
       op: update: method: *PUT  # not-load
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: update: link: "content.download_url": active: *false
+      op: update: link: "content.download_url": slot: *""|top
+      op: update: link: "content.download_url": dir: *"read"|top
     }
   }
 
   entity: content_file: {
     path: "/repos/{owner}/{repo}/readme": {  # ent=content_file;orig=content-file;cmp/resolve=content_file;path=p/t/;cmp-primary;cmp-infreq
       op: load: method: *GET  # not-list
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "download_url": active: *false
+      op: load: link: "download_url": slot: *""|top
+      op: load: link: "download_url": dir: *"read"|top
     }
     path: "/repos/{owner}/{repo}/readme/{dir}": {  # ent=content_file;orig=content-file;cmp/resolve=content_file;path=t/p/;cmp-primary;cmp-infreq
       op: load: method: *GET  # end-param
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "download_url": active: *false
+      op: load: link: "download_url": slot: *""|top
+      op: load: link: "download_url": dir: *"read"|top
     }
   }
 
@@ -1261,6 +1276,10 @@ guide: {
     path: "/repos/{owner}/{repo}/license": {  # ent=full_repository;orig=full-repository;cmp/resolve=license_content;view-of-item=full_repository
       action: "license": {}  # ent;full_repository;verb-on-parent;license;GET
       op: load: method: *GET  # view
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "download_url": active: *false
+      op: load: link: "download_url": slot: *"license"|top
+      op: load: link: "download_url": dir: *"read"|top
     }
     path: "/repos/{owner}/{repo}/merge-upstream": {  # ent=full_repository;orig=full-repository;cmp/resolve=merged_upstream;verb-of-item=full_repository
       action: "merge_upstream": {}  # ent;full_repository;verb-on-parent;merge-upstream;POST
@@ -2789,6 +2808,10 @@ guide: {
   entity: release: {
     path: "/repos/{owner}/{repo}/releases": {  # ent=release;cmp/resolve=release;path=p/t/;path-primary
       op: create: method: *POST  # not-load
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: create: link: "upload_url": active: *false
+      op: create: link: "upload_url": slot: *""|top
+      op: create: link: "upload_url": dir: *"write"|top
       op: list: method: *GET  # array
     }
     path: "/repos/{owner}/{repo}/releases/generate-notes": {  # ent=release;cmp/resolve=release_notes_content;verb-of-item=release;resplit-from-cmp=release
@@ -2798,15 +2821,31 @@ guide: {
     path: "/repos/{owner}/{repo}/releases/latest": {  # ent=release;cmp/resolve=release;path=t/;cmp-primary;cmp-infreq
       action: "latest": {}  # ent;release;no-param;latest;GET
       op: load: method: *GET  # not-list
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "upload_url": active: *false
+      op: load: link: "upload_url": slot: *"latest"|top
+      op: load: link: "upload_url": dir: *"write"|top
     }
     path: "/repos/{owner}/{repo}/releases/tags/{tag}": {  # ent=release;cmp/resolve=release;path=t/p/;cmp-record=release;collection-action=tag
       action: "tag": {}  # ent;release;collection;tag;GET
       op: load: method: *GET  # end-param
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "upload_url": active: *false
+      op: load: link: "upload_url": slot: *"tag"|top
+      op: load: link: "upload_url": dir: *"write"|top
     }
     path: "/repos/{owner}/{repo}/releases/{release_id}": {  # ent=release;tag=repo;cmp/resolve=repo;path=t/p/;path-over-tag
       rename: param: "release_id": *"id"  # end-id;GET;parent=true/release
       op: load: method: *GET  # end-param
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "upload_url": active: *false
+      op: load: link: "upload_url": slot: *""|top
+      op: load: link: "upload_url": dir: *"write"|top
       op: patch: method: *PATCH  # not-load
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: patch: link: "upload_url": active: *false
+      op: patch: link: "upload_url": slot: *""|top
+      op: patch: link: "upload_url": dir: *"write"|top
       op: remove: method: *DELETE  # not-load
     }
   }
@@ -2815,11 +2854,23 @@ guide: {
     path: "/repos/{owner}/{repo}/releases/assets/{asset_id}": {  # ent=release_asset;orig=release-asset;tag=repo;cmp/resolve=repo;path=t/p/;cmp-record=release-asset
       rename: param: "asset_id": *"id"  # end-id;GET;parent=true/asset
       op: load: method: *GET  # end-param
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: load: link: "browser_download_url": active: *false
+      op: load: link: "browser_download_url": slot: *"browser"|top
+      op: load: link: "browser_download_url": dir: *"read"|top
       op: patch: method: *PATCH  # not-load
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: patch: link: "browser_download_url": active: *false
+      op: patch: link: "browser_download_url": slot: *"browser"|top
+      op: patch: link: "browser_download_url": dir: *"read"|top
       op: remove: method: *DELETE  # not-load
     }
     path: "/repos/{owner}/{repo}/releases/{release_id}/assets": {  # ent=release_asset;orig=release-asset;cmp/resolve=release_asset;path=t/p/t/;cmp-primary;cmp-infreq;has-cmp=release-asset
       op: create: method: *POST  # not-load
+      # Not a link to a file by the heuristic (link-weak). Set `active: true` on it in guide.aontu to make it one.
+      op: create: link: "browser_download_url": active: *false
+      op: create: link: "browser_download_url": slot: *"browser"|top
+      op: create: link: "browser_download_url": dir: *"read"|top
       op: list: method: *GET  # array
     }
   }
@@ -3611,7 +3662,7 @@ guide: {
 
   entity: stargazer: {
     path: "/repos/{owner}/{repo}/stargazers": {  # ent=stargazer;orig=activity;tag=activity;cmp/resolve=activity;path=p/t/;path-over-tag
-      op: load: method: *GET  # not-list
+      op: list: method: *GET  # array
     }
   }
 
